@@ -19,27 +19,28 @@ Buffer has no upload endpoint: a video must sit at a public URL that Buffer can 
    ```bash
    git config user.name "Tiny Office agents"; git config user.email "agents@tinyoffice.invalid"
    mkdir -p videos
-   cp /path/to/YYYY-MM-DD.mp4 /path/to/YYYY-MM-DD.json videos/
+   cp /path/to/YYYY-MM-DD-<slot>.mp4 /path/to/YYYY-MM-DD-<slot>.json videos/
    # keep the repo small: Buffer has fetched anything older than 7 days
    python3 <skill>/scripts/prune_videos.py videos 7
    git add videos && git commit -q -m "video YYYY-MM-DD" && git push -q
    SHA=$(git rev-parse HEAD)
    ```
 4. URLs:
-   - Primary: `https://cdn.jsdelivr.net/gh/<owner>/tinyoffice-media@<SHA>/videos/YYYY-MM-DD.mp4`
-   - Fallback: `https://raw.githubusercontent.com/<owner>/tinyoffice-media/<SHA>/videos/YYYY-MM-DD.mp4`
+   - Primary: `https://cdn.jsdelivr.net/gh/<owner>/tinyoffice-media@<SHA>/videos/YYYY-MM-DD-<slot>.mp4`
+   - Fallback: `https://raw.githubusercontent.com/<owner>/tinyoffice-media/<SHA>/videos/YYYY-MM-DD-<slot>.mp4`
    Using the commit SHA (not "main") makes the URL permanent and skips CDN caching problems.
 
 ## 3. Schedule with Buffer
 
 1. Load the Buffer tools: ToolSearch with query "buffer". Read each tool's input schema before the first call: field names and enums matter and can change.
 2. List the channels and map them by service: tiktok, youtube, instagram. Free plan: 3 channels, at most 10 scheduled posts per channel at a time.
-3. One post per channel per day. Before creating, list that channel's posts for today (scheduled or sent). If one exists, skip the channel.
-4. Create one post per channel:
+3. Up to 3 posts per channel per day, one per slot (formats.md, section 1). Before creating, list that channel's posts for today (scheduled or sent); a slot that already has a post on that channel is skipped there.
+   Brake: if Buffer shows views and a channel's last 6 posts older than 24 hours all have under 10 views while another channel's posts do better, post only slot c on that channel for the next 3 days and write "тормоз: <канал>" in the report (practice, not a platform rule).
+4. For each open slot, create one post per channel:
    - text: the caption for that platform (see captions.md)
    - assets: the video URL as a video asset
    - schedulingType: automatic (never "notification": nobody is there to tap it)
-   - mode: customScheduled, dueAt: today between 12:00 and 18:30 America/Los_Angeles, a different minute per channel, never exactly :00 or :30, and a different time than yesterday. If the window has passed, use now + 30 minutes.
+   - mode: customScheduled, dueAt: inside the slot's window (America/Los_Angeles), a different minute per channel, never exactly :00 or :30, not yesterday's minute, never earlier than now + 30 minutes. A slot whose window ends within 30 minutes is skipped today.
    - YouTube: title (under 90 characters, ending with " #shorts"), category Science & Technology (category id 28), privacy public
    - Instagram: post type Reel
    - TikTok: privacy public; if there is an AI-generated content flag, set it
@@ -64,7 +65,7 @@ Never loop on the same error. Two tries, then report.
 ## 5. Platform safety
 
 Platforms restrict accounts that act like bots. Everything here goes through Buffer, an official publishing partner, at a human pace, and the account says openly that AI runs it. Keep it that way:
-- one video per channel per day, at varied times
+- up to 3 original videos per channel per day, one per slot, at varied times
 - no automated likes, follows, comments, replies, DMs or cold outreach
 - no engagement bait ("comment AI and I'll DM you") and no fake urgency
 - no reposting the same video; every video is made from that day's data

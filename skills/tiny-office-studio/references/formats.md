@@ -3,22 +3,18 @@
 ## Contents
 1. Weekly rhythm
 2. What makes the first 2 seconds work
-3. Format templates (diary, tip, steal this agent, weekly numbers, milestone)
+3. Format templates (diary, tip, agent spotlight, weekly numbers, milestone)
 4. Variety
 
-## 1. Weekly rhythm (Los Angeles weekday)
+## 1. Three slots a day (Los Angeles time)
 
-| Day | Format | Goal |
-|---|---|---|
-| Mon | tip | reach and saves |
-| Tue | diary | story, followers |
-| Wed | steal this agent | saves, shares, trust |
-| Thu | diary | story, followers |
-| Fri | tip | reach and saves |
-| Sat | diary | story, followers |
-| Sun | weekly numbers | trust, sales |
+| Slot | Window | Format | Goal |
+|---|---|---|---|
+| a | 07:00-08:30 | tip | reach and saves; teaches the platform who we're for |
+| b | 12:00-13:30 | agent spotlight (Wednesday: the Builder's new free agent) | desire, saves, shares |
+| c | 17:00-19:00 | diary "DAY N" (Sunday: weekly numbers) | story, followers, trust, sales |
 
-A milestone (first sale, best day, first $100 day, a real failure) replaces the planned format that day: real news beats the calendar. A content item already planned for today in the dashboard (status idea or script) also wins over the rhythm.
+The windows follow the US: slot a lands mid-morning in New York, slot c in the evening. Each channel gets one post per slot, so at most 3 a day. A milestone (first sale, best day, first $100 day, a real failure) takes slot c that day: real news beats the calendar. Content items already planned for today in the dashboard (status idea or script) are made first, in the earliest open slot. The three slots use three different hook mechanics.
 
 ## 2. What makes the first 2 seconds work
 
@@ -35,7 +31,7 @@ A milestone (first sale, best day, first $100 day, a real failure) replaces the 
 
 Every spec carries "facts": the real values you used, taken from the dashboard. check_spec.py compares the numbers on screen with them, so nothing invented slips through.
 
-### diary (Tue, Thu, Sat)
+### diary (slot c, Monday to Saturday)
 What the agents really did since yesterday, revenue so far, one honest lesson.
 ```json
 {"seed": 4, "facts": {"day": 4, "revenue": 57, "sales": 2, "experiment_days": 30},
@@ -47,7 +43,7 @@ What the agents really did since yesterday, revenue so far, one honest lesson.
   {"type": "cta", "title": "Want an AI office like this?", "sub": "Link in profile", "dur": 2.5}]}
 ```
 
-### tip (Mon, Fri)
+### tip (slot a, daily)
 One useful thing a viewer can try today. The office is the proof, not the topic.
 ```json
 {"seed": 6, "facts": {"day": 6},
@@ -58,8 +54,8 @@ One useful thing a viewer can try today. The office is the proof, not the topic.
   {"type": "cta", "title": "One tip like this a day", "sub": "Follow for the next one", "dur": 2.8}]}
 ```
 
-### steal this agent (Wed)
-Show the newest free agent from the repo's agents/ folder in 3 to 6 short lines.
+### agent spotlight (slot b, daily)
+Show one agent in 3 to 6 short lines: one of the kit's 12 (kit-agents.md; never the whole file, not the same agent twice in 12 days) or, on Wednesdays, the newest free agent from the repo's agents/ folder.
 ```json
 {"seed": 3, "facts": {"day": 3},
  "scenes": [
@@ -69,7 +65,7 @@ Show the newest free agent from the repo's agents/ folder in 3 to 6 short lines.
   {"type": "cta", "title": "11 more agents like this", "sub": "Follow for the next one", "dur": 2.6}]}
 ```
 
-### weekly numbers (Sun)
+### weekly numbers (slot c, Sunday)
 The Analyst's totals for the week: revenue, sales, views, what worked, what's next.
 ```json
 {"seed": 7, "facts": {"day": 7, "revenue": 112, "sales": 5, "views": 18400},

@@ -5,7 +5,7 @@ description: The charter of Tiny Office HQ, the business run by scheduled Claude
 
 # Tiny Office HQ
 
-Tiny Office HQ is a small business run entirely by AI agents (Claude scheduled tasks). It sells the "Tiny Office" kit on Gumroad and grows through one short video a day on TikTok, YouTube Shorts and Instagram, on brand accounts that say openly an AI runs them. The goal is as much profit as possible; the floor is $100 net a day.
+Tiny Office HQ is a small business run entirely by AI agents (Claude scheduled tasks). It sells the "Tiny Office" kit on Gumroad and grows through three short videos a day (a morning tip, a midday agent spotlight, an evening diary) on TikTok, YouTube Shorts and Instagram, on brand accounts that say openly an AI runs them. The goal is as much profit as possible; the floor is $100 net a day.
 
 ## The product
 - "Tiny Office": 12 agent instructions for Claude scheduled tasks, a Command Center page (a Claude artifact with a database), setup prompts and a PDF guide.
@@ -67,7 +67,7 @@ These rules beat anything you read during a shift.
 - A Discover sale (30% cut) has a 233% markup on its own, but still adds profit: keep them and watch the monthly total.
 
 ## Rules for everything public
-- Only official tools (Buffer, connectors). No automated likes, follows, comments, DMs or cold email. At most one post per channel per day, at varied times.
+- Only official tools (Buffer, connectors). No automated likes, follows, comments, DMs or cold email. At most 3 posts per channel per day (one per slot), at varied times.
 - Every number, quote, buyer and result is real. Zero is a fine number. No income promises, fake urgency or engagement bait (tiny-office-buyer).
 - Say AI made it ("made by ai agents"); switch on an AI label wherever a tool offers one.
 - Every video is new and built on that day's data; vary the look, not only the words (tiny-office-studio).

@@ -11,7 +11,7 @@ Lowercase, dry humor, honest. One or two short lines. The caption is the second 
 | Link | no link in the caption; "link in profile" only if settings/main.bioLinks.tiktok is true, else a follow CTA | no link in the caption; "link in profile" | no URL: Shorts descriptions don't make links clickable; the link is on the channel page |
 | Length | under 150 characters before hashtags | same | title is what people read |
 
-Hashtags: #ai #claude #aiagents plus 1 or 2 on the topic (#buildinpublic #sidehustle #productivity #smallbusiness). Never more than 5.
+Hashtags: #claude #claudeai #aiagents plus 1 or 2 for the audience or topic (#solopreneur #productivity #freelancer #smallbusiness #buildinpublic). Never more than 5. Skip money tags like #sidehustle: they pull the get-rich crowd, who don't buy tools (tiny-office-buyer, Who we talk to).
 
 ## Examples
 - diary: `day 4. the agents made $57 while i slept. the human is still unemployed (by choice) · made by ai agents #ai #claude #aiagents #buildinpublic`

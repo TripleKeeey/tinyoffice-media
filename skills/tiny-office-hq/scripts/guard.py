@@ -25,7 +25,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 MAX_BYTES = {'.mp4': 20 * 1024 * 1024, '.json': 200 * 1024, '.md': 50 * 1024}
 LANES = {
     # Content: today's video, its TikTok copy, its spec; pruning old ones
-    'content': [r'videos/\d{4}-\d{2}-\d{2}(?:-tiktok)?\.mp4', r'videos/\d{4}-\d{2}-\d{2}\.json'],
+    'content': [r'videos/\d{4}-\d{2}-\d{2}(?:-[abc])?(?:-tiktok)?\.mp4', r'videos/\d{4}-\d{2}-\d{2}(?:-[abc])?\.json'],
     # Builder: the free agent of the week and the learned rules
     'builder': [r'agents/free-\d{2}-[a-z0-9-]{2,40}\.md', r'LEARNED\.md'],
 }

@@ -16,6 +16,12 @@ Research on persuasion finds that wording tricks have small, unreliable effects.
 
 Sources and levels for every rule: references/evidence.md.
 
+## Who we talk to
+- **Buyers:** people who already pay for Claude or use AI every day for work: solo founders, freelancers, creators, small business owners. They want Claude to do recurring work while they're away and haven't set up agents yet. Tips and spotlights speak to them ("you pay for Claude and only chat with it").
+- **Watchers:** people following "AI runs a business" experiments. The diary brings their views and follows; some buy later. Win them with the story, never with money promises.
+- **Not for:** get-rich-quick seekers, people who have never used Claude, companies shopping for enterprise tools. Don't chase them with hooks or hashtags: they don't buy, and they make the account look like a scheme.
+- **Where:** English-speaking, US first (the posting windows follow US time zones), then the UK, Canada and Australia.
+
 ## The decision path
 Before paying, a buyer has to believe five things, in this order. Find the first one that fails and fix that one.
 1. **"This is for me."** They see their own situation in the first seconds: too many tasks, wanting a team, already paying for Claude. Hooks name the situation, not the product.

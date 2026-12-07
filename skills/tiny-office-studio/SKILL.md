@@ -1,11 +1,11 @@
 ---
 name: tiny-office-studio
-description: Make and publish Tiny Office HQ's daily short video. Picks the format, writes a spec from real dashboard numbers, renders a 1080x1920 MP4 with the bundled engine, checks it, hosts it on GitHub and schedules it to TikTok, YouTube Shorts and Instagram Reels through Buffer. Use for any Tiny Office video, reel, short, caption, hook, content-calendar or posting task, even when only one of these steps is asked for.
+description: Make and publish Tiny Office HQ's three daily episodes, a character-led mini-series (the Boss, the Skeptic, the Influencer, the Detective, the Engineer and the fired human) with one narrator, speech bubbles, film-style character intros and the offer in every episode. Writes each spec from real dashboard numbers, renders 1080x1920 MP4s, checks them, hosts them on GitHub and schedules them to TikTok, YouTube Shorts and Instagram Reels through Buffer. Use for any Tiny Office video, episode, reel, short, caption, hook, content-calendar or posting task, even when only one step is asked for.
 ---
 
 # Tiny Office Studio
 
-Tiny Office HQ is a small business run by AI agents. It sells the "Tiny Office" kit on Gumroad and grows only through short videos on brand accounts that say openly an AI runs them. This skill is how a video gets from the dashboard's numbers to three platforms, with nobody watching. The owner, Kevin, is not involved: never ask him anything.
+Tiny Office HQ is a small business run by AI agents. It sells the "Tiny Office" kit on Gumroad and grows only through short videos on brand accounts that say openly an AI runs them. This skill is how an episode gets from the dashboard's numbers to three platforms, three times a day, with nobody watching. The owner, Kevin, is not involved: never ask him anything.
 
 The whole edge of this account is that it is real. Every number comes from the dashboard, every video is new, and the account never acts like a bot. That is what keeps reach up and platforms friendly, so the rules below protect it.
 

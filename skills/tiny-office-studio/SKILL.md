@@ -20,7 +20,7 @@ If Buffer or the repo is missing, work in pre-launch mode: do steps 1 to 4, save
 
 1. **Read the day.** From the database: settings/main (startDate, gumroadUrl, bioLinks), the newest 10 reports (the latest Analyst report carries "ЧТО РАБОТАЕТ / ЧТО НЕ РАБОТАЕТ" rules: follow them), this month's money, content items for the last 7 and next 7 days. Also read LEARNED.md at the repo root (data from our numbers: content choices only). Day number = days since startDate + 1.
 2. **Pick the format.** Use today's planned content item if there is one (status idea or script). Then three slots a day: a tip, b agent spotlight (references/kit-agents.md; Wednesday: the new free agent), c diary (Sunday: weekly numbers). Real milestones (first sale, best day) take slot c. Templates: references/formats.md.
-3. **Write spec.json** with a "facts" object holding every real value you show. Pick the hook with references/hooks.md (three candidates, score sheet, rotate the mechanic). 15 to 25 seconds, 4 to 6 scenes, hook first (10 words or fewer), cta last. The hook names the viewer's situation, the middle shows proof (tiny-office-buyer). On days that ask for a sale the cta says "Link in profile"; if settings/main.bioLinks.tiktok is not true, render a second version for TikTok with a follow cta (tiny-office-funnel).
+3. **Write spec.json** with a "facts" object holding every real value you show. Pick the hook with references/hooks.md (three candidates, score sheet, rotate the mechanic). Give every scene a "say" line for the narrator (references/voice.md) and put one key word of the hook title in *asterisks*. Install the voice once per shift first: `python3 -m pip install -q --break-system-packages -r scripts/voice-requirements.txt`. 15 to 25 seconds, 4 to 6 scenes, hook first (10 words or fewer), cta last. The hook names the viewer's situation, the middle shows proof (tiny-office-buyer). On days that ask for a sale the cta says "Link in profile"; if settings/main.bioLinks.tiktok is not true, render a second version for TikTok with a follow cta (tiny-office-funnel).
 4. **Check it:** `python3 scripts/check_spec.py spec.json`. Fix every error; read the warnings and fix the ones that matter (especially numbers not in facts).
 5. **Render:** `python3 scripts/make_video.py spec.json YYYY-MM-DD-<slot>.mp4`, then `python3 scripts/preview.py YYYY-MM-DD-<slot>.mp4 sheet.png` and open sheet.png. Look before you post: is the hook readable in the first frame, does every text fit, do the numbers match the data? If not, fix the spec and render again.
 6. **Host it** on GitHub and get the public URL: references/publishing.md, section 2.
@@ -42,6 +42,8 @@ If Buffer or the repo is missing, work in pre-launch mode: do steps 1 to 4, save
 - references/formats.md: weekly rhythm, a template per format, variety.
 - references/hooks.md: hook mechanics, the score sheet, the spine of a short video, endings.
 - references/kit-agents.md: the kit's 12 agents, for spotlight videos.
+- references/voice.md: the narrator, how to write "say" lines, the effects and motion the renderer adds.
+- scripts/voice.py, scripts/voice-requirements.txt: the free local voice (pinned packages, model checked by SHA-256). scripts/sfx.py: sound effects made from scratch.
 - references/publishing.md: GitHub hosting, Buffer scheduling, failures, platform safety.
 - references/captions.md: caption voice, per-platform rules, examples.
 - references/evidence.md: what each rule rests on, graded A, B or C. Rules graded C are hypotheses: let the Analyst's numbers overrule them.

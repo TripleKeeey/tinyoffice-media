@@ -23,6 +23,7 @@ import json, math, os, subprocess, sys, wave, struct, random
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
 
 
 def _find(*cands):
@@ -65,6 +66,10 @@ def pop(t):  # overshoot pop for titles
 
 
 _BG = None
+_T = 0.0          # seconds since the video started; set by render() for every frame
+_SPARKS = []      # slow drifting dots that keep the background alive
+
+
 def set_theme(i):
     global BLUE, PINK, ACC, _BG
     BLUE, PINK, ACC = THEMES[int(i) % len(THEMES)]
@@ -83,7 +88,15 @@ def background():
                 for k in range(4):
                     if x + k < W: px[x + k, y] = c
         _BG = g
-    return _BG.copy()
+    im = _BG.copy()
+    if _SPARKS:
+        dr = ImageDraw.Draw(im, 'RGBA')
+        for x0, y0, r, sp, ph in _SPARKS:
+            y = (y0 - sp * _T) % (H + 80) - 40
+            x = x0 + 14 * math.sin(_T * 0.7 + ph)
+            a = int(70 + 50 * math.sin(_T * 1.3 + ph))
+            dr.ellipse((x - r, y - r, x + r, y + r), fill=(255, 255, 255, a))
+    return im
 
 
 def wrap(draw, text, fnt, width):
@@ -104,6 +117,42 @@ def text_block(draw, text, fnt, x, y, width, fill, lh=1.12, align='left', alpha=
     for i, ln in enumerate(lines):
         tx = x if align == 'left' else x + (width - draw.textlength(ln, font=fnt)) / 2
         draw.text((tx, y + i * asc), ln, font=fnt, fill=fill + (alpha,) if len(fill) == 3 else fill)
+    return y + len(lines) * asc
+
+
+def kinetic_title(dr, text, fnt, x, y, width, t, start=0.0, stagger=0.07, lh=1.08):
+    """Words pop in one by one and slide up a little. *Starred* words sit on an accent marker."""
+    words, marks, span = [], [], False
+    for w in str(text).split():
+        opens = w.startswith('*'); closes = w.rstrip('.,!?;:').endswith('*') and (len(w.strip('*.,!?;:')) > 0)
+        clean = w.replace('*', '')
+        if not clean:
+            continue
+        words.append(clean); marks.append(span or opens)
+        if opens and not closes: span = True
+        if closes: span = False
+    space = dr.textlength(' ', font=fnt)
+    lines, cur, curw = [], [], 0.0
+    for i, w in enumerate(words):
+        ww = dr.textlength(w, font=fnt)
+        if cur and curw + space + ww > width:
+            lines.append(cur); cur, curw = [], 0.0
+        cur.append((i, w, ww)); curw += (space if len(cur) > 1 else 0) + ww
+    if cur: lines.append(cur)
+    asc = fnt.size * lh
+    for li, line in enumerate(lines):
+        xx = x
+        for i, w, ww in line:
+            p = ease((t - start - i * stagger) / 0.18)
+            if p > 0:
+                a = int(255 * p); dy = int(26 * (1 - p)); yy = y + li * asc + dy
+                if marks[i]:
+                    pad = fnt.size * 0.12
+                    dr.rounded_rectangle((xx - pad, yy + fnt.size * 0.08, xx + ww + pad, yy + fnt.size * 1.12), radius=int(fnt.size * 0.18), fill=ACC + (a,))
+                    dr.text((xx, yy), w, font=fnt, fill=WHITE + (a,))
+                else:
+                    dr.text((xx, yy), w, font=fnt, fill=INK + (a,))
+            xx += ww + space
     return y + len(lines) * asc
 
 
@@ -144,8 +193,9 @@ def scene_hook(sc, t, d):
         x = SAFE_L; y = 330
         dr.rounded_rectangle((x, y, x + w, y + 110), radius=55, fill=ACC + (int(255 * ease(t / 0.3)),))
         dr.text((x + 35, y + 55), kick, font=f, fill=WHITE, anchor='lm')
-    size = int(118 * max(0.2, k))
-    y2 = text_block(dr, sc.get('title', ''), F_TITLE(max(20, size)), SAFE_L, 500, SAFE_R - SAFE_L, INK, lh=1.05)
+    ft = F_TITLE(118)
+    if len(wrap(dr, str(sc.get('title', '')).replace('*', ''), ft, SAFE_R - SAFE_L)) > 4: ft = F_TITLE(100)
+    y2 = kinetic_title(dr, sc.get('title', ''), ft, SAFE_L, 500, SAFE_R - SAFE_L, t, start=0.1, lh=1.05)
     chip = sc.get('chip')
     if chip and t > 0.6:
         a = int(255 * ease((t - 0.6) / 0.3))
@@ -213,7 +263,9 @@ def scene_stat(sc, t, d):
     text_block(dr, sc.get('label', ''), F_BOLD(64), SAFE_L, 420, SAFE_R - SAFE_L, MUTE)
     val = float(sc.get('value', 0)); cur = val * ease(t / max(0.4, d * 0.6))
     s = sc.get('prefix', '') + (f'{cur:,.0f}' if abs(val) >= 10 or val == int(val) else f'{cur:,.2f}') + sc.get('suffix', '')
-    f = F_TITLE(260)
+    tc = max(0.4, d * 0.6)
+    punch = 1 + (0.09 * math.exp(-(t - tc) * 9) if t >= tc else 0)
+    f = F_TITLE(int(260 * punch))
     while dr.textlength(s, font=f) > SAFE_R - SAFE_L and f.size > 120: f = F_TITLE(f.size - 10)
     dr.text((SAFE_L, 560), s, font=f, fill=INK)
     note = sc.get('note')
@@ -253,8 +305,7 @@ def scene_code(sc, t, d):
 
 def scene_cta(sc, t, d):
     im = background(); dr = ImageDraw.Draw(im, 'RGBA')
-    k = pop(t / 0.45)
-    text_block(dr, sc.get('title', ''), F_TITLE(int(96 * max(0.3, k))), SAFE_L, 420, SAFE_R - SAFE_L, INK)
+    kinetic_title(dr, sc.get('title', ''), F_TITLE(96), SAFE_L, 420, SAFE_R - SAFE_L, t, start=0.0, stagger=0.06)
     sub = sc.get('sub', 'Link in bio')
     if t > 0.4:
         pill(dr, SAFE_L, 820, sub, F_BOLD(64), ACC, WHITE)
@@ -352,37 +403,131 @@ def music(path, seconds, seed=0):
 
 # ---------------- render ----------------
 
+def sfx_events(scenes, durs):
+    """Every sound has a visible cause: whoosh on a cut, pop when a title lands, clicks per item, ticks for counting."""
+    ev, t0 = [], 0.0
+    for i, (sc, d) in enumerate(zip(scenes, durs)):
+        typ = sc.get('type')
+        if i > 0: ev.append((max(0.0, t0 - 0.1), 'whoosh', -0.5 if i % 2 else 0.5))
+        if typ == 'hook':
+            if sc.get('kicker'): ev.append((t0 + 0.04, 'pop', -0.2))
+            ev.append((t0 + 0.14, 'pop', 0.1))
+            if sc.get('chip'): ev.append((t0 + 0.62, 'pop', 0.3))
+        elif typ == 'office' and sc.get('caption'):
+            ev.append((t0 + 0.06, 'pop', 0.0))
+        elif typ in ('list', 'chat'):
+            items = [it for it in (sc.get('items') or []) if isinstance(it, (list, tuple, str))][:5 if typ == 'list' else 6]
+            step = (d - 0.8) / max(1, len(items)); base = 0.3 if typ == 'list' else 0.25
+            for k in range(len(items)): ev.append((t0 + base + k * step, 'click', -0.3 + 0.15 * k))
+        elif typ == 'stat':
+            T = max(0.4, d * 0.6); k = 0.0
+            while k < T and len(ev) < 300: ev.append((t0 + k, 'tick', 0.2)); k += 0.09
+            ev.append((t0 + T, 'ding', 0.0))
+            if sc.get('note'): ev.append((t0 + 0.5, 'pop', -0.2))
+        elif typ == 'code':
+            n = len(sc.get('lines') or []); T = max(0.5, d * 0.7); last = 1
+            for f in range(int(d * FPS)):
+                shown = int(n * ease((f / FPS) / T)) + 1
+                if last < shown <= n: ev.append((t0 + f / FPS, 'tick', 0.1)); last = shown
+        elif typ == 'cta':
+            ev.append((t0 + 0.06, 'pop', 0.0)); ev.append((t0 + 0.42, 'hit', 0.0))
+        t0 += d
+    return ev
+
+
+LEAD, TAIL = 0.25, 0.45   # silence before and after each spoken line, in seconds
+
+
+def voice_track(spec, scenes):
+    """Speak each scene's "say" line. Returns (wav path or None, durations, info). Never raises:
+    without the voice packages or model the video is still made, with music only."""
+    lines = [sc.get('say') if isinstance(sc.get('say'), str) else '' for sc in scenes]
+    durs = [float(sc.get('dur', 3)) for sc in scenes]
+    if not any(l.strip() for l in lines):
+        return None, durs, 'none'
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import voice as V
+        import numpy as np
+        name = spec.get('voice') if spec.get('voice') in V.ALLOWED_VOICES else V.VOICE
+        clips = V.synth(lines, voice=name)
+    except Exception as e:
+        return None, durs, f'off: {e}'[:200]
+    durs = [min(12.0, max(d, (len(c) / V.SR + LEAD + TAIL) if len(c) else 0)) for d, c in zip(durs, clips)]
+    track = np.zeros(int(sum(durs) * V.SR) + V.SR, dtype='float32')
+    t = 0.0
+    for d, c in zip(durs, clips):
+        if len(c):
+            i = int((t + LEAD) * V.SR)
+            c = c[:max(0, int((d - LEAD) * V.SR))]
+            track[i:i + len(c)] += c[:len(track) - i]
+        t += d
+    path = os.path.join(os.path.dirname(os.path.abspath(spec.get('_out', '.'))) or '.', '.voice.wav')
+    V.write_wav(path, track)
+    return path, durs, name
+
+
 def render(spec, out):
     scenes = spec['scenes']
     set_theme(spec['theme'] if isinstance(spec.get('theme'), int) else int(spec.get('seed', 1)) - 1)
-    total = sum(float(s.get('dur', 3)) for s in scenes)
+    spec['_out'] = out
+    vwav, durs, voice_info = voice_track(spec, scenes)
+    total = sum(durs)
+    rnd = random.Random(int(spec.get('seed', 0)) * 7 + 1)
+    _SPARKS[:] = [(rnd.uniform(40, W - 40), rnd.uniform(0, H), rnd.uniform(3, 7), rnd.uniform(12, 30), rnd.uniform(0, 6.3)) for _ in range(14)]
     wav = out + '.music.wav'
     music(wav, total, int(spec.get('seed', 0)))
+    swav = out + '.sfx.wav'
+    import sfx
+    sfx.track(swav, total, sfx_events(scenes, durs), seed=int(spec.get('seed', 0)))
     cmd = ['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
-           '-i', wav, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-pix_fmt', 'yuv420p',
-           '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', out]
+           '-i', wav]
+    if vwav:   # music ducks under the voice; effects stay crisp; the mix is levelled to -14 LUFS (the platforms' loudness)
+        cmd += ['-i', vwav, '-i', swav, '-filter_complex',
+                '[1:a]aformat=sample_rates=44100:channel_layouts=stereo,volume=0.55[m];'
+                '[2:a]aformat=sample_rates=44100:channel_layouts=stereo,asplit=2[v1][v2];'
+                '[3:a]aformat=sample_rates=44100:channel_layouts=stereo,volume=0.8[s];'
+                '[m][v1]sidechaincompress=threshold=0.02:ratio=8:attack=20:release=400[md];'
+                '[md][s][v2]amix=inputs=3:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]',
+                '-map', '0:v', '-map', '[a]']
+    else:
+        cmd += ['-i', swav, '-filter_complex',
+                '[1:a]aformat=sample_rates=44100:channel_layouts=stereo[m];'
+                '[2:a]aformat=sample_rates=44100:channel_layouts=stereo[s];'
+                '[m][s]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]',
+                '-map', '0:v', '-map', '[a]']
+    cmd += ['-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-pix_fmt', 'yuv420p',
+            '-c:a', 'aac', '-b:a', '160k', '-ar', '44100', '-shortest', '-movflags', '+faststart', out]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
-    prev = None
+    global _T
+    prev = None; start = 0.0
     for si, sc in enumerate(scenes):
-        d = float(sc.get('dur', 3)); fn = SCENES[sc['type']]
+        d = durs[si]; fn = SCENES[sc['type']]
         frames = int(round(d * FPS))
         for i in range(frames):
             t = i / FPS
+            _T = start + t
             img = fn(sc, t, d)
-            ImageDraw.Draw(img).text((SAFE_L, 228), spec.get('label', 'made by AI agents · tiny office'), font=F_BOLD(34), fill=MUTE)
+            dr = ImageDraw.Draw(img)
+            dr.text((SAFE_L, 228), spec.get('label', 'made by AI agents · tiny office'), font=F_BOLD(34), fill=MUTE)
+            dr.rectangle((0, 0, int(W * min(1.0, _T / max(total, 0.1))), 9), fill=ACC)   # progress bar
             img = img.convert('RGB')
-            if prev is not None and i < 6:  # short crossfade from the last scene
-                img = Image.blend(prev, img, (i + 1) / 7)
+            if prev is not None and i < 6:  # a quick upward swipe from the last scene, under the whoosh
+                q = ease((i + 1) / 6)
+                frame = Image.new('RGB', (W, H))
+                frame.paste(prev, (0, -int(H * q))); frame.paste(img, (0, H - int(H * q)))
+                img = frame
             p.stdin.write(img.tobytes())
             last = img
-        prev = last
+        prev = last; start += d
     p.stdin.close(); p.wait()
-    os.remove(wav)
+    os.remove(wav); os.remove(swav)
+    if vwav and os.path.exists(vwav): os.remove(vwav)
     if p.returncode != 0: raise SystemExit('ffmpeg failed')
-    return total
+    return total, voice_info
 
 
 if __name__ == '__main__':
     spec = json.load(open(sys.argv[1]))
-    secs = render(spec, sys.argv[2])
-    print(json.dumps({'ok': True, 'out': sys.argv[2], 'seconds': secs, 'bytes': os.path.getsize(sys.argv[2])}))
+    secs, voice_info = render(spec, sys.argv[2])
+    print(json.dumps({'ok': True, 'out': sys.argv[2], 'seconds': round(secs, 2), 'bytes': os.path.getsize(sys.argv[2]), 'voice': voice_info}))

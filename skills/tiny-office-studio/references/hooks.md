@@ -21,6 +21,7 @@ Within 3 seconds, with the sound off, a stranger:
 ## 2. Three layers, all in the first 1-2 seconds
 - **Picture:** the hook scene with its kicker pill ("DAY 6", "TIP", "FREE AGENT") and a chip with the key number when there is one. Nothing else first: no logo, no greeting.
 - **Title:** the point in the first words, 10 words or fewer.
+- **Voice:** the narrator's first line (voice.md): 14 words or fewer, the stake in other words than the title.
 - **Caption:** its first line restates the stake in other words (captions.md). It is the second chance for viewers who read before they watch.
 
 ## 3. Mechanics: pick one, rotate daily

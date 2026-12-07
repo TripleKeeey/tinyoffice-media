@@ -65,13 +65,17 @@ TIME = re.compile(r'\b\d{1,2}:\d{2}\s*(?:am|pm)?|\b\d{1,2}\s*(?:am|pm)\b', re.I)
 
 def texts(scene):
     out = []
-    for k in ('kicker', 'title', 'chip', 'caption', 'label', 'note', 'sub', 'prefix', 'suffix'):
+    for k in ('kicker', 'title', 'chip', 'caption', 'label', 'note', 'sub', 'prefix', 'suffix', 'say'):
         if isinstance(scene.get(k), str):
             out.append(scene[k])
     for it in scene.get('items', []) or []:
         out += [str(x) for x in (it if isinstance(it, (list, tuple)) else [it])]
     out += [str(x) for x in scene.get('lines', []) or []]
     return out
+
+
+def facts_has_numbers(spec):
+    return any(isinstance(v, (int, float)) for v in (spec.get('facts') or {}).values())
 
 
 def norm(n):
@@ -159,6 +163,32 @@ def main(path):
             errors.append('the first scene must be a hook: the first 2 seconds decide if anyone stays')
         if scenes[-1].get('type') != 'cta':
             errors.append('the last scene must be a cta: one clear next step')
+    voices = {'af_heart', 'af_bella', 'am_michael', 'am_puck', 'bf_emma'}
+    if 'voice' in spec and spec['voice'] not in voices:
+        errors.append(f'voice must be one of {sorted(voices)}')
+    spoken = 0.0
+    for i, sc in enumerate(scenes):
+        say = sc.get('say')
+        if say is None:
+            continue
+        if not isinstance(say, str) or not say.strip():
+            errors.append(f'scene {i + 1}: "say" must be a non-empty string')
+            continue
+        words = len(say.split()); need = words / 2.7 + 0.7
+        spoken += max(float(sc.get('dur', 3)) if isinstance(sc.get('dur', 3), (int, float)) else 3, need)
+        if sc.get('type') == 'hook' and words > 16:
+            errors.append(f'scene {i + 1}: the spoken hook has {words} words; it must land in about 4 seconds (14 or fewer)')
+        elif sc.get('type') == 'hook' and words > 14:
+            warnings.append(f'scene {i + 1}: the spoken hook has {words} words; 14 or fewer lands faster')
+        if re.search(r'\b(?:one|two|three|four|five|six|seven|eight|nine|ten|hundred|thousand)\b', say, re.I) and facts_has_numbers(spec):
+            warnings.append(f'scene {i + 1}: write numbers in "say" as digits, so they can be checked against facts')
+    if spoken:
+        rest = sum(float(sc.get('dur', 3)) for sc in scenes if sc.get('say') is None and isinstance(sc.get('dur', 3), (int, float)))
+        est = spoken + rest
+        if est > 32:
+            errors.append(f'with the voice the video runs about {est:.0f}s; shorten the "say" lines (target 15 to 25)')
+        elif est > 26:
+            warnings.append(f'with the voice the video runs about {est:.0f}s; 15 to 25 seconds is the target')
     if 'theme' in spec and not (isinstance(spec['theme'], int) and not isinstance(spec['theme'], bool) and 0 <= spec['theme'] <= 3):
         errors.append('theme must be 0, 1, 2 or 3 (or left out: it rotates with the seed)')
     if total and not (12 <= total <= 30):

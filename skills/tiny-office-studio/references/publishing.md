@@ -14,7 +14,7 @@ Buffer has no upload endpoint: a video must sit at a public URL that Buffer can 
 ## 2. Host the video
 
 1. Find the owner: Claude Code Remote tool list_repos with query "tinyoffice-media".
-2. Attach it: add_repo with that owner, repo "tinyoffice-media", access "push". Run the clone command it returns.
+2. Attach it: add_repo with that owner, repo "tinyoffice-media", access "push". Run the clone command it returns, with `--depth 1` added (only the newest commit is needed; it keeps the clone fast as old videos pile up in the history).
 3. In the clone:
    ```bash
    git config user.name "Tiny Office agents"; git config user.email "agents@tinyoffice.invalid"
@@ -40,16 +40,19 @@ Buffer has no upload endpoint: a video must sit at a public URL that Buffer can 
    - assets: the video URL as a video asset
    - schedulingType: automatic (never "notification": nobody is there to tap it)
    - mode: customScheduled, dueAt: today between 12:00 and 18:30 America/Los_Angeles, a different minute per channel, never exactly :00 or :30, and a different time than yesterday. If the window has passed, use now + 30 minutes.
-   - YouTube: title (under 90 characters, ending with " #shorts"), category Science & Technology, privacy public
+   - YouTube: title (under 90 characters, ending with " #shorts"), category Science & Technology (category id 28), privacy public
    - Instagram: post type Reel
    - TikTok: privacy public; if there is an AI-generated content flag, set it
-5. Read back each created post (get the post by id) and record ids and due times.
+5. Read back each created post (get the post by id) and record ids and due times. If a post shows an error, handle it with the table in section 4.
+6. Next shift, before creating new posts: get yesterday's posts by their ids (they are in yesterday's content item notes) and note any that ended with an error, with the error text, in your report.
 
 ## 4. When something fails
 
 | Problem | What to do |
 |---|---|
 | Buffer cannot fetch the media | Retry once with the fallback raw.githubusercontent.com URL |
+| TikTok refuses the video URL (the error mentions the URL, a domain, ownership or verification) | Retry once with the fallback URL. If it is refused again, skip TikTok today, write "tiktok: url refused" in the content item notes, and post to the other channels. No alert: Kevin can't fix it. Claude fixes it when Kevin asks |
+| The same channel ended with an error two days in a row | Alert "Нужен Кевин: <канал> не публикует. Напиши Claude в чате: «проверь публикации»" (one alert per problem) |
 | A field or value is rejected | Read the schema again, fix, retry once |
 | Video too long or too big | Shorten the spec (fewer or shorter scenes), re-render, retry once |
 | A channel is disconnected or needs re-auth | Skip it, post to the others, write an alert titled "Нужен Кевин: переподключи <канал> в Buffer" |

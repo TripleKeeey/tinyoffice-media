@@ -21,6 +21,17 @@ import json, math, os, subprocess, sys, wave, struct, random
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def _find(*cands):
+    for c in cands:
+        p = os.path.normpath(os.path.join(HERE, c))
+        if os.path.isdir(p):
+            return p
+    return os.path.join(HERE, cands[0])
+
+FONT_DIR = _find('fonts', '../assets/fonts')   # engine/fonts in the repo, assets/fonts in the skill
+ART_DIR = _find('assets', '../assets/art')     # engine/assets in the repo, assets/art in the skill
 W, H, FPS = 1080, 1920, 30
 INK = (42, 34, 51); MUTE = (118, 105, 127); ACC = (255, 46, 136); WHITE = (255, 255, 255)
 BLUE = (221, 233, 255); PINK = (255, 214, 231); POWDER = (248, 243, 247)
@@ -30,7 +41,7 @@ SAFE_L, SAFE_R, SAFE_T, SAFE_B = 80, W - 140, 220, H - 420
 
 
 def font(name, size):
-    return ImageFont.truetype(os.path.join(HERE, 'fonts', name), size)
+    return ImageFont.truetype(os.path.join(FONT_DIR, name), size)
 
 F_TITLE = lambda s: font('Fredoka-SemiBold.ttf', s)
 F_BOLD = lambda s: font('NunitoSans-ExtraBold.ttf', s)
@@ -133,8 +144,8 @@ def scene_hook(sc, t, d):
 _OFFICE = {}
 def office_img(name):
     if name not in _OFFICE:
-        p = os.path.join(HERE, 'assets', name + '.png')
-        if not os.path.exists(p): p = os.path.join(HERE, 'assets', 'office.png')
+        p = os.path.join(ART_DIR, name + '.png')
+        if not os.path.exists(p): p = os.path.join(ART_DIR, 'office.png')
         _OFFICE[name] = Image.open(p).convert('RGBA')
     return _OFFICE[name]
 

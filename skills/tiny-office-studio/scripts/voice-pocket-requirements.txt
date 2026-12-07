@@ -1,0 +1,6 @@
+# The brand voice (Kyutai Pocket TTS, CPU). Optional: if this install fails, voice.py falls back to Kokoro.
+# CPU build of PyTorch from the official PyTorch index (no GPU libraries); pocket-tts pinned.
+# Model files come from Hugging Face and are checked by SHA-256 in voice.py.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0+cpu
+pocket-tts==4.0.1

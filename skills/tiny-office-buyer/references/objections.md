@@ -4,6 +4,7 @@ Every answer must be true for the current kit (check the live Gumroad page, sett
 
 | What the buyer thinks | Honest answer | Best place |
 |---|---|---|
+| "I could build this myself with one prompt." | You can, if you have the evenings. A one-prompt agent asks questions nobody answers, invents numbers and forgets yesterday. The kit is what's left after the testing: those rules, a dashboard with a database, setup prompts. $19 is less than an hour of your time. | diary videos (proof it runs), page |
 | "I can't code." | No code. You attach one file and paste two prompts; Claude builds the rest. | tip video, page |
 | "Does it cost extra every month?" | One payment for the kit. It needs a paid Claude plan, and each agent shift uses some of that plan's usage, like a chat. Start with 3 to 5 agents. | page, numbers video |
 | "Will it work on my phone?" | You use the office from the Claude app on your phone. Setup is easiest on a computer. | tip video |

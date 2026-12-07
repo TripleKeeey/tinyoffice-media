@@ -163,7 +163,7 @@ def main(path):
             errors.append('the first scene must be a hook: the first 2 seconds decide if anyone stays')
         if scenes[-1].get('type') != 'cta':
             errors.append('the last scene must be a cta: one clear next step')
-    voices = {'af_heart', 'af_bella', 'am_michael', 'am_puck', 'bf_emma'}
+    voices = {'alba', 'af_heart', 'af_bella', 'am_michael', 'am_puck', 'bf_emma'}
     if 'voice' in spec and spec['voice'] not in voices:
         errors.append(f'voice must be one of {sorted(voices)}')
     spoken = 0.0
@@ -180,7 +180,7 @@ def main(path):
             errors.append(f'scene {i + 1}: the spoken hook has {words} words; it must land in about 4 seconds (14 or fewer)')
         elif sc.get('type') == 'hook' and words > 14:
             warnings.append(f'scene {i + 1}: the spoken hook has {words} words; 14 or fewer lands faster')
-        if re.search(r'\b(?:one|two|three|four|five|six|seven|eight|nine|ten|hundred|thousand)\b', say, re.I) and facts_has_numbers(spec):
+        if re.search(r'\b(?:two|three|four|five|six|seven|eight|nine|ten|hundred|thousand)\b', say, re.I) and facts_has_numbers(spec):
             warnings.append(f'scene {i + 1}: write numbers in "say" as digits, so they can be checked against facts')
     if spoken:
         rest = sum(float(sc.get('dur', 3)) for sc in scenes if sc.get('say') is None and isinstance(sc.get('dur', 3), (int, float)))

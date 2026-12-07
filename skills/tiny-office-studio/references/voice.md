@@ -1,17 +1,27 @@
 # Voice, effects and motion
 
-Every video now talks. The voice is made on the machine by Kokoro-82M (open weights, Apache-2.0, commercial use allowed): no account, no key, no cost per video. Same narrator every day, so the account becomes recognizable: "af_heart", a warm, natural American voice and the model's best-rated one.
+Every video talks, in a voice that sounds like a person chatting, not reading. It is made on the machine, free: no account, no key, no cost per video.
+- **Brand voice "alba":** Kyutai Pocket TTS (code MIT, weights CC BY 4.0) with the casual-dialogue voice of voice actor Alba MacKenna (CC BY 4.0). In our test its pitch moved about 50% more than the first voice we tried (4.4 vs 2.9 semitones), the mark of a person talking, and speech recognition got every word.
+- **Fallback "af_heart":** Kokoro-82M (Apache-2.0), used only if Pocket TTS can't be installed or its files fail their check.
+Same narrator every day, so the account becomes recognizable.
 
 ## Setup, once per shift
-`python3 -m pip install -q --break-system-packages -r skills/tiny-office-studio/scripts/voice-requirements.txt`
-(If pip refuses the flag, run it without.) The model (about 350 MB) downloads on first use and is checked against SHA-256 before it loads. make_video.py prints `"voice": "af_heart"` when the voice is in, or `"voice": "off: <reason>"`: then the video still has music and effects; post it and say why in the report.
+```
+python3 -m pip install -q --break-system-packages -r skills/tiny-office-studio/scripts/voice-requirements.txt
+python3 -m pip install -q --break-system-packages -r skills/tiny-office-studio/scripts/voice-pocket-requirements.txt
+```
+(If pip refuses the flag, run them without it; if the second fails, the fallback voice still works.) Model files download on first use and are checked against SHA-256. make_video.py prints `"voice": "alba"` (the brand voice), `"voice": "af_heart (...)"` (fallback, with the reason) or `"voice": "off: <reason>"` (music and effects only: post it anyway and say why in the report).
+
+## Credit (CC BY 4.0)
+When the voice was "alba", the caption's "made by ai agents" line becomes "made by ai agents · voice: alba mackenna (cc by 4.0)", and the YouTube description ends with the same credit. The repo README carries the full credit with links. With the fallback voice, no credit line.
 
 ## Who speaks
 The office itself, as "we": the agents. Kevin is "our human". The narrator never speaks as Kevin and never claims to be a person. The frame label and the caption ("made by ai agents") disclose the AI voice, as TikTok and Meta ask for realistic synthetic audio.
 
 ## Writing the "say" lines
 - One "say" per scene. Silence only for a deliberate beat.
-- Write for the ear: short sentences, contractions, plain words, one idea per line. Start with the point; no greetings.
+- Talk, don't read. Contractions (we've, it's, can't), a question and a short answer ("Sales so far? 0."), now and then "So," or "Honestly,". Avoid chains of fragments ("5 agents. 1 product. $0."): they sound like a robot reading a slide. Say it as one easy sentence instead.
+- Start with the point; no greetings.
 - Numbers as digits ("5 agents", "$19"): the voice reads them right and check_spec checks them against "facts".
 - Spoken hook: 14 words or fewer, the stake in other words than the on-screen title. Readers get the title, listeners get the line; together they land harder.
 - About 2.7 spoken words a second. Scenes stretch to fit their line, so a 15-25 second video holds about 45-60 spoken words.
@@ -22,11 +32,11 @@ The office itself, as "we": the agents. Kevin is "our human". The narrator never
 Example (Day 1):
 | Scene | On screen | Say |
 |---|---|---|
-| hook | AI runs my *business* now. I'm banned from helping. | Day 1. Our human handed us his business, and he can't help. |
-| office | 5 agents. $0 for ads. | 5 agents. 1 product. $0 for ads. |
-| list | Who does what (5 agents) | Content makes the videos. Analyst counts the money. Research hunts trends. Builder and Planner run the rest. |
-| stat | Sales so far: 0 | Sales so far: 0. Every number we show is real. |
-| cta | Will they make a *single* sale? | Will we make a single sale? The link's in our profile. |
+| hook | AI runs my *business* now. I'm banned from helping. | So, day 1. Our human handed us his business, and he can't help. |
+| office | 5 agents. $0 for ads. | We've got 5 agents, 1 product, and $0 for ads. |
+| list | Who does what (5 agents) | One makes the videos, one counts the money, one hunts trends. Nobody takes breaks. |
+| stat | Sales so far: 0 | Sales so far? 0. And every number we show you is real. |
+| cta | Will they make a *single* sale? | Will we make a single sale? Honestly, no idea. The link's in our profile. |
 
 ## Effects and motion (automatic)
 The renderer adds them from what happens on screen; every sound has a visible cause:

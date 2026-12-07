@@ -451,6 +451,7 @@ def voice_track(spec, scenes):
         import numpy as np
         name = spec.get('voice') if spec.get('voice') in V.ALLOWED_VOICES else V.VOICE
         clips = V.synth(lines, voice=name)
+        name = V.LAST_ENGINE
     except Exception as e:
         return None, durs, f'off: {e}'[:200]
     durs = [min(12.0, max(d, (len(c) / V.SR + LEAD + TAIL) if len(c) else 0)) for d, c in zip(durs, clips)]

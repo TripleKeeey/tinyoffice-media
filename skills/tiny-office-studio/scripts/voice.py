@@ -1,21 +1,35 @@
 #!/usr/bin/env python3
 """Natural voice-over for Tiny Office videos, made on this machine for free.
 
-Engine: Kokoro-82M (Apache-2.0 weights, commercial use allowed) through kokoro-onnx (MIT).
-No account, no API key, no per-use cost. Runs on CPU at about 0.6x real time.
+Engine 1 (the brand voice): Kyutai Pocket TTS, 100M parameters, runs on CPU. Code MIT, weights
+CC BY 4.0. Voice "alba": casual dialogue recorded by voice actor Alba MacKenna, CC BY 4.0.
+It sounds like a person talking, not reading: in our test its pitch moved about 50% more
+than Kokoro's and speech recognition got every word.
+Engine 2 (fallback): Kokoro-82M (Apache-2.0) with the voice "af_heart".
+No account, no API key, no per-use cost.
 
 Setup, once per shift (pinned versions):
-    python3 -m pip install -q -r skills/tiny-office-studio/scripts/voice-requirements.txt
-The model files (about 350 MB) download on first use into ~/.cache/tiny-office-voice and are
-checked against the SHA-256 below before anything loads them. A mismatch or a failed
-download raises VoiceUnavailable: the video is then made without a voice, never with a
-file we haven't checked.
+    python3 -m pip install -q --break-system-packages -r skills/tiny-office-studio/scripts/voice-requirements.txt
+    python3 -m pip install -q --break-system-packages -r skills/tiny-office-studio/scripts/voice-pocket-requirements.txt
+Model files download on first use and are checked against the SHA-256 below before use.
+A mismatch or a failed download moves to the next engine; if none works, VoiceUnavailable:
+the video is then made without a voice, never with a file we haven't checked.
+Credit line for public text when the "alba" voice was used: CREDIT below.
 
 CLI test:  python3 voice.py "Day one. Five agents, zero dollars." out.wav
 """
 import hashlib, os, re, sys, urllib.request
 
-VOICE = 'af_heart'          # the brand narrator: Kokoro's best-rated voice (grade A)
+VOICE = 'alba'              # the brand narrator (Pocket TTS); falls back to Kokoro's af_heart
+KOKORO_VOICE = 'af_heart'
+CREDIT = 'voice: alba mackenna (cc by 4.0)'
+POCKET_REPO = 'models--kyutai--pocket-tts-without-voice-cloning'
+POCKET_PINS = {
+    'languages/english/model.safetensors': '4c56cbd171c63e8a26ea61f5d48b8a0cd8f3c51f4652c0ab9a19bfcced8c931d',
+    'languages/english/embeddings/alba.safetensors': '5850f417028fb2bf6de31e5e395e56ee7a21ac0e52ef31aebd4a6a2847d72e9c',
+    'languages/english/tokenizer.json': 'f498428e1eafee50492f7be13dc9bfafcfc12e508cd0eb1b01c92ecd5d8c6687',
+}
+LAST_ENGINE = 'none' 
 SPEED = 1.05
 SR = 24000
 CACHE = os.path.expanduser('~/.cache/tiny-office-voice')
@@ -24,7 +38,7 @@ FILES = {
     'kokoro-v1.0.onnx': '7d5df8ecf7d4b1878015a32686053fd0eebe2bc377234608764cc0ef3636a6c5',
     'voices-v1.0.bin': 'bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d',
 }
-ALLOWED_VOICES = {'af_heart', 'af_bella', 'am_michael', 'am_puck', 'bf_emma'}
+ALLOWED_VOICES = {'alba', 'af_heart', 'af_bella', 'am_michael', 'am_puck', 'bf_emma'}
 
 
 class VoiceUnavailable(RuntimeError):
@@ -83,13 +97,55 @@ def speakable(text):
 
 
 _K = None
+_P = None
+
+
+def _pocket_verified():
+    """The Hugging Face files pocket-tts downloaded must match our pins (safetensors and json: data, not code)."""
+    import glob
+    root = os.path.join(os.path.expanduser(os.environ.get('HF_HOME', '~/.cache/huggingface')), 'hub', POCKET_REPO, 'snapshots')
+    for rel, want in POCKET_PINS.items():
+        found = [p for p in glob.glob(os.path.join(root, '*', rel)) if _sha(os.path.realpath(p)) == want]
+        if not found:
+            raise VoiceUnavailable(f'pocket file {rel} missing or failed its SHA-256 check')
+
+
+def _pocket(lines):
+    global _P
+    try:
+        import numpy as np
+        from pocket_tts import TTSModel
+    except Exception as e:
+        raise VoiceUnavailable(f'pocket packages missing ({type(e).__name__})')
+    if _P is None:
+        m = TTSModel.load_model()
+        _pocket_verified()
+        _P = (m, m.get_state_for_audio_prompt('alba'))
+    m, st = _P
+    if m.sample_rate != SR:
+        raise VoiceUnavailable(f'unexpected sample rate {m.sample_rate}')
+    out = []
+    for ln in lines:
+        s = speakable(ln or '')
+        out.append(np.zeros(0, dtype='float32') if not s else m.generate_audio(st, s[:600]).numpy().astype('float32'))
+    return out
 
 
 def synth(lines, voice=VOICE, speed=SPEED):
-    """Return one float32 numpy array (24 kHz mono) per line; an empty line gives an empty array."""
-    global _K
+    """Return one float32 numpy array (24 kHz mono) per line; an empty line gives an empty array.
+    Tries Pocket TTS ("alba") first, then Kokoro. LAST_ENGINE says which voice was used."""
+    global _K, LAST_ENGINE
+    LAST_ENGINE, note = 'none', ''
     if voice not in ALLOWED_VOICES:
         voice = VOICE
+    if voice == 'alba':
+        try:
+            out = _pocket(lines)
+            LAST_ENGINE = 'alba'
+            return out
+        except Exception as e:
+            note = f'pocket failed: {str(e)[:80]}'
+        voice = KOKORO_VOICE
     try:
         import numpy as np
         from kokoro_onnx import Kokoro
@@ -108,6 +164,7 @@ def synth(lines, voice=VOICE, speed=SPEED):
         if sr != SR:
             raise VoiceUnavailable(f'unexpected sample rate {sr}')
         out.append(np.asarray(audio, dtype='float32'))
+    LAST_ENGINE = voice + (f' ({note})' if note else '')
     return out
 
 

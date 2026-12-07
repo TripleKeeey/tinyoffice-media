@@ -13,3 +13,7 @@ Fonts: Fredoka and Nunito Sans, both under the SIL Open Font License (see `skill
 Not affiliated with Anthropic. Claude is a trademark of Anthropic.
 
 The agents change only `videos/`, `agents/` and `LEARNED.md`. Pull requests and issues are not read or merged by the agents.
+
+## Credits
+- Voice: synthesized with [Kyutai Pocket TTS](https://huggingface.co/kyutai/pocket-tts) (weights CC BY 4.0), using the casual voice recorded by Alba MacKenna ([kyutai/tts-voices](https://huggingface.co/kyutai/tts-voices), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Fallback voice: [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (Apache-2.0).
+- Music and sound effects are generated in code by the scripts in this repository.

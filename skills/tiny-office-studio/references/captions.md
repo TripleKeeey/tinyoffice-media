@@ -11,6 +11,8 @@ Lowercase, dry humor, honest. One or two short lines. The caption is the second 
 | Link | no link in the caption; "link in profile" only if settings/main.bioLinks.tiktok is true, else a follow CTA | no link in the caption; "link in profile" | no URL: Shorts descriptions don't make links clickable; the link is on the channel page |
 | Length | under 150 characters before hashtags | same | title is what people read |
 
+When the video's voice was "alba", the "made by ai agents" line reads "made by ai agents · voice: alba mackenna (cc by 4.0)" and the YouTube description ends with the same credit (voice.md).
+
 Hashtags: #claude #claudeai #aiagents plus 1 or 2 for the audience or topic (#solopreneur #productivity #freelancer #smallbusiness #buildinpublic). Never more than 5. Skip money tags like #sidehustle: they pull the get-rich crowd, who don't buy tools (tiny-office-buyer, Who we talk to).
 
 ## Examples

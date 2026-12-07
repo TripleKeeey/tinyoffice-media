@@ -79,11 +79,11 @@ NICK = {'planner': 'THE BOSS', 'analyst': 'THE SKEPTIC', 'content': 'THE INFLUEN
         'builder': 'THE ENGINEER', 'human': 'THE HUMAN', 'chief': 'THE CHIEF', 'inbox': 'THE GATEKEEPER', 'sales': 'THE CLOSER',
         'marketing': 'THE HYPE', 'finance': 'THE ACCOUNTANT', 'ops': 'THE FIXER', 'coach': 'THE COACH', 'network': 'THE CONNECTOR'}
 VOICE_CAST = {   # (pocket voice, semitones, tempo): every character sounds different
-    'planner': ('javert', -1.0, 1.3), 'analyst': ('caro_davy', 0.0, 1.32), 'content': ('marius', 1.0, 1.18),
-    'research': ('alba', -2.0, 1.12), 'builder': ('marius', -3.0, 1.22), 'human': ('alba', 0.0, 1.15),
-    'narrator': ('alba', 0.0, 1.15), 'chief': ('javert', 0.0, 1.3), 'inbox': ('caro_davy', 1.0, 1.3),
-    'sales': ('marius', 0.0, 1.18), 'marketing': ('marius', 2.0, 1.2), 'finance': ('caro_davy', -1.0, 1.3),
-    'ops': ('javert', 1.0, 1.3), 'coach': ('javert', 2.0, 1.32), 'network': ('alba', 1.0, 1.15)}
+    'planner': ('javert', 0.0, 1.1), 'analyst': ('caro_davy', 0.0, 1.08), 'content': ('marius', 0.0, 1.08),
+    'research': ('alba', 0.0, 1.0), 'builder': ('javert', 0.0, 1.16), 'human': ('alba', 0.0, 1.05),
+    'narrator': ('alba', 0.0, 1.05), 'chief': ('javert', 0.0, 1.08), 'inbox': ('caro_davy', 0.0, 1.08),
+    'sales': ('marius', 0.0, 1.08), 'marketing': ('marius', 0.0, 1.12), 'finance': ('caro_davy', 0.0, 1.06),
+    'ops': ('javert', 0.0, 1.12), 'coach': ('javert', 0.0, 1.14), 'network': ('alba', 0.0, 1.05)}
 ACTION_PROP = {'flash': 'camera', 'post': 'phone', 'check': 'clipboard', 'alarm': 'stopwatch', 'chart': 'chart',
                'stamp': None, 'magnify': 'magnifier', 'tabs': 'magnifier', 'hammer': 'hammer', 'ship': 'box',
                'type': 'phone', 'mail': 'envelope', 'coins': 'coin', 'megaphone': 'megaphone'}
@@ -963,7 +963,8 @@ def scene_slam(sc, t, d, ctx):
     sub = S(sc.get('sub'), 40)
     if sub and t > 0.16:
         kk = back((t - 0.16) / 0.2)
-        f2 = F_BLACK(64); w = dr.textlength(sub, font=f2) + 80
+        f2, _ = fit(dr, sub, F_BLACK, SAFE_R - SAFE_L - 40, 1, 64, 40)
+        w = dr.textlength(sub, font=f2) + 80
         x = (W - w) / 2
         dr.rounded_rectangle((x, 1060 - 40 * (1 - kk), x + w, 1170 - 40 * (1 - kk)), radius=55, fill=WHITE, outline=INK, width=7)
         dr.text((W / 2, 1115 - 40 * (1 - kk)), sub, font=f2, fill=INK, anchor='mm')
@@ -1277,7 +1278,7 @@ def _align(clip, sr, text):
     return [(w, st, en, key) for st, en, w, key in bounds], s0, s1
 
 
-def _squeeze(clip, sr, keep=0.11):
+def _squeeze(clip, sr, keep=0.2):
     """Shorten every pause longer than `keep` seconds to `keep`: no dead air between words."""
     hop = max(1, sr // 100)
     n = len(clip) // hop
@@ -1330,7 +1331,7 @@ def voices(spec, scenes):
     if not any(l.strip() for l in lines):
         return [None] * len(scenes), 24000, 'none'
     mult = spec.get('voice_speed', 1.0)
-    mult = clamp(float(mult), 0.9, 1.2) if isinstance(mult, (int, float)) and not isinstance(mult, bool) else 1.0
+    mult = clamp(float(mult), 0.9, 1.1) if isinstance(mult, (int, float)) and not isinstance(mult, bool) else 1.0
     try:
         import voice as V
         plan, cast = {}, []
@@ -1503,6 +1504,10 @@ def apply_camera(img, s, dx, dy, rot):
 
 def camera_at(k, t, d, punches, shakes, first):
     s = (1.03 + 0.06 * ease_io(t / d)) if k % 2 == 0 else (1.09 - 0.06 * ease_io(t / d))
+    if d > 1.6:                                   # long beat: a second push half-way, so nothing sits still
+        u = t - d / 2
+        if 0 <= u < 0.5:
+            s += 0.05 * (ease(u / 0.08) if u < 0.08 else math.exp(-(u - 0.08) / 0.2))
     if first:
         s += 0.06 * (1 - ease(t / 0.35))
     for tp in punches:

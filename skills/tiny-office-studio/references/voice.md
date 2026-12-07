@@ -10,14 +10,14 @@ Every character sounds different (make_video.py VOICE_CAST: base voice, pitch sh
 
 | Character | Voice | Licence | Feel |
 |---|---|---|---|
-| THE BOSS (planner) | javert, 1 semitone down | CC0 (voice donations) | deep, pompous |
+| THE BOSS (planner) | javert | CC0 (voice donations) | deep, pompous |
 | THE SKEPTIC (analyst) | caro_davy | CC0 (voice-zero) | flat, deadpan |
-| THE INFLUENCER (content) | marius, 1 up | CC0 (voice donations) | bright, excited |
-| THE DETECTIVE (research) | alba, 2 down | CC BY 4.0 | low, noir |
-| THE ENGINEER (builder) | marius, 3 down | CC0 | big, loud |
+| THE INFLUENCER (content) | marius | CC0 (voice donations) | bright, excited |
+| THE DETECTIVE (research) | alba | CC BY 4.0 | casual, low-key |
+| THE ENGINEER (builder) | javert, a little faster | CC0 | big, loud |
 | THE HUMAN, narrator | alba | CC BY 4.0 | casual |
 
-Pauses inside a line are squeezed to about 0.1 s and each voice runs at about 3.3 to 3.6 words a second (pacing.md). Never add voices from the ears/ or expresso/ sets of kyutai/tts-voices: they are non-commercial. The make_video.py output lists the voices used, e.g. "alba, caro_davy, javert, marius"; a Kokoro name there means a Pocket voice failed and its fallback spoke.
+**No processing tricks.** Pitch shifting and heavy speed-up are what make a synthetic voice sound synthetic, so the engine does neither: no pitch change, speed 1.0 to 1.16, pauses inside a line kept at about 0.2 s. Write lines the way people talk (contractions, short sentences, one idea) and keep them short: the natural pace is about 3 words a second, so the cuts, not the voice, carry the speed. The character's lines also do the work a voice can't: the Skeptic's deadpan is in the words. Never add voices from the ears/ or expresso/ sets of kyutai/tts-voices: they are non-commercial. The make_video.py output lists the voices used, e.g. "alba, caro_davy, javert, marius"; a Kokoro name there means a Pocket voice failed and its fallback spoke.
 
 ## Setup, once per shift
 ```

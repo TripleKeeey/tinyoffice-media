@@ -206,6 +206,14 @@ def main(path):
             for b in BANNED:
                 if b in low:
                     errors.append(f'scene {n}: "{b}" reads as an income promise; remove it')
+    # the offer: every video says what Tiny Office is, one thing it does for the viewer, and how to try it
+    alltext = ' '.join(tx for sc in scenes for tx in texts(sc)).lower()
+    if scenes and not re.search(r'tiny office|12 agents|your (own )?(ai )?(office|team)|the (same )?team', alltext):
+        errors.append('no beat says what we sell: name Tiny Office, "12 agents" or "the same team for your business" at least once')
+    if scenes and not re.search(r'\byour\b|\bfor you\b', alltext):
+        errors.append('no beat speaks to the viewer: one line must say what an agent does for *your* business')
+    if scenes and not re.search(r'link in profile|follow for|try (it|the team)|\$\d', alltext):
+        errors.append('no invitation to try: the cta needs "Link in profile" (or a follow cta) and the price')
     if scenes:
         if scenes[0].get('type') not in FIRST:
             errors.append('the first beat must show the hook from frame 0: team, hook, talk, slam or intro')

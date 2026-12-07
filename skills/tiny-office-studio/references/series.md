@@ -39,10 +39,14 @@ Episode number = day number. Templates for all three: formats.md.
 - Read the content items of the last 7 days: their notes end with "next: <tomorrow's hook>". Pay it off today, and end today's notes with a new "next: ...".
 - A real event always wins: the first sale, a refund, a bad day, a channel problem. The cast reacts in character; the numbers stay exact.
 
-## Selling inside the story
-- Every video shows at least one real function: what an agent does for a business owner.
-- Once per video, in the card or the cta: "12 agents, a dashboard, setup prompts: Tiny Office, $19". The price comes from settings/main.price.
-- The cta follows the funnel rule: "Link in profile" on days that ask for the sale, otherwise "Follow for episode N+1".
+## Selling inside the story (check_spec.py refuses a spec that skips any of these)
+The series is the demo, so every video walks the buyer's decision path (tiny-office-buyer): this is for me → it works → I can do it → it's safe → try it now.
+1. **What we are**, in one beat: "5 Claude agents run this business. $0 for ads." A slam or the hook title.
+2. **What it does for you**: at least one line in the second person about a job the viewer hates ("Sorts *your* email, drafts replies"). In a Spotlight that is the card; in an Episode, the team card or one talk line.
+3. **Proof**: a real number from the dashboard, said plainly ("Sales so far: zero"). Zero is proof too: it shows the numbers are real.
+4. **How easy**: "12 agents, 2 prompts, 15 minutes" (facts from settings and the kit). No code.
+5. **The offer**: the price and "Link in profile" (or the follow cta where links don't work). Say it, don't hint: "Try the team: $19, link in profile. Or watch us fail." The price comes from settings/main.price.
+The jokes carry the viewer between these five; they never replace them.
 
 ## Guardrails
 - AI disclosure stays: the "made by AI agents" label and "made by ai agents" in every caption.

@@ -16,15 +16,61 @@ import argparse
 import json
 import re
 import sys
+import unicodedata
+
+# --- public-text safety: shared logic, kept identical in tiny-office-studio/scripts/check_spec.py ---
+HIDDEN = re.compile('[\u00ad\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff]')
+NONLATIN = re.compile('[\u0370-\u03ff\u0400-\u04ff]')
+CONFUSABLE = str.maketrans({'а': 'a', 'е': 'e', 'о': 'o', 'р': 'p', 'с': 'c', 'у': 'y', 'х': 'x', 'і': 'i', 'ј': 'j',
+                            'ѕ': 's', 'ԁ': 'd', 'ӏ': 'l', 'ο': 'o', 'α': 'a', 'ε': 'e', 'ι': 'i', 'κ': 'k', 'ν': 'v',
+                            'τ': 't', 'ρ': 'p', 'А': 'A', 'В': 'B', 'Е': 'E', 'К': 'K', 'М': 'M', 'Н': 'H', 'О': 'O',
+                            'Р': 'P', 'С': 'C', 'Т': 'T', 'Х': 'X'})
+TLD = r'(?:com|io|ai|co|net|org|gg|me|app|ly|ee|link|shop|store|xyz|info|biz|site|online|to|so|tv|us)'
+SAFE_DOMAINS = {'claude.ai', 'claude.com', 'anthropic.com', 'support.claude.com'}
+URL_RE = re.compile(r'(?:https?://|www\.)\S+|\b[\w-]+(?:\.[\w-]+)*\.' + TLD + r'\b(?:/\S*)?', re.I)
+OBF_RE = re.compile(r'\b[\w-]+\s*(?:\[\.\]|\(\.\)|\{\.\}|\(dot\)|\[dot\]|\s+dot\s+)\s*' + TLD + r'\b'
+                    r'|\b[\w-]+\s+\.\s+(?:com|net|org|ly|io|ai|me|gg|app)\b', re.I)
+SHORT_RE = re.compile(r'\b(?:bit\s*\.?\s*ly|t\s*\.\s*me|wa\s*\.\s*me|linktr\s*\.?\s*ee|tinyurl|goo\s*\.\s*gl|cutt\s*\.\s*ly|paypal\s*\.\s*me)\b', re.I)
+EMAIL_RE = re.compile(r'\b[\w.+-]+@[\w-]+\.[\w.-]+\b')
+PHONE_RE = re.compile(r'(?:\+?\d[\s().-]{0,3}){9,}\d')
+
+
+def clean(text):
+    """What a reader sees: compatibility forms folded, hidden characters dropped, look-alike letters mapped."""
+    return HIDDEN.sub('', unicodedata.normalize('NFKC', text)).translate(CONFUSABLE)
+
+
+def link_problems(raw):
+    """Links, contacts and tricks that must never appear in short public text."""
+    found = []
+    if HIDDEN.search(raw):
+        found.append('hidden characters (zero-width or direction marks): possible tampering')
+    if NONLATIN.search(raw):
+        found.append('Cyrillic or Greek letters in English text: look-alike letters can hide words and links')
+    text = clean(raw)
+    for m in URL_RE.finditer(text):
+        dom = re.sub(r'^(?:https?://)?(?:www\.)?', '', m.group(0).lower()).split('/')[0].rstrip('.,;:!?)')
+        if dom not in SAFE_DOMAINS or m.group(0).lower().startswith(('http', 'www')):
+            found.append(f'a link "{m.group(0)[:40]}": banned in public text')
+    for rx, what in ((OBF_RE, 'a disguised link'), (SHORT_RE, 'a link shortener'), (EMAIL_RE, 'an email address'),
+                     (PHONE_RE, 'a phone number')):
+        m = rx.search(text)
+        if m:
+            found.append(f'{what} "{m.group(0)[:40]}": banned in public text')
+    return found
+# --- end public-text safety ---
 
 ERR_PATTERNS = [
     # income promises: a buyer cannot be promised money
     (r"\byou(?:'ll| will| can| could| would)?\s+(?:make|earn)\b", 'income promise ("you can make/earn"): banned, show our real numbers instead'),
     (r"\b(?:make|earn|making|earning)\s+\$\s?\d", 'income promise ("make $..."): banned'),
     (r'\bpassive income\b', '"passive income" reads as an income promise: banned'),
-    (r'\bget rich\b|\bfinancial freedom\b|\bquit your (?:job|9.?to.?5)\b', 'income promise: banned'),
+    (r'\bget rich\b|\bfinancial freedom\b|\bfinancially free\b|\bquit your (?:job|9.?to.?5)\b', 'income promise: banned'),
+    (r'\b(?:make|earn|making|earning) (?:money|cash|\$+) (?:while|in) (?:you|your) sleep', 'income promise ("money while you sleep"): banned'),
+    (r'\b(?:six|seven|6|7)[- ]figures?\b', 'income promise ("six figures"): banned'),
     # engagement bait: the agents never answer comments or DMs, so it is also a broken promise
-    (r'\bcomment\s+["\']?\w+["\']?\s+(?:and|for|to get|below)\b', 'engagement bait ("comment X and..."): banned'),
+    (r'\b(?:comment|type|reply|write)\s+["\'“”]?\w+["\'“”]?\s+(?:and|for|to get|below|in the comments)\b', 'engagement bait ("comment X and..."): banned'),
+    (r'\bdrop an?\s+\S+\s+(?:if|below|in the comments)\b', 'engagement bait ("drop a 🔥 if..."): banned'),
     (r'\bdm (?:me|us|you)\b|\b(?:will|i\'ll|we\'ll) dm\b|\bcheck (?:your|ur) dms?\b', 'promises a DM: the agents never send DMs'),
     (r'\b(?:tag|share with) (?:a|3|three|two) friends?\b.*\b(?:to|and) (?:get|win)\b', 'engagement bait: banned'),
 ]
@@ -32,10 +78,12 @@ URGENCY = [
     r'\bonly \d+ (?:left|spots?|copies|seats|places)\b',
     r'\blast chance\b', r'\bhurry\b', r'\bends (?:tonight|today|soon|in \d+)', r'\blimited (?:time|spots?|copies|offer|edition)\b',
     r'\bcountdown\b', r'\bprice (?:goes|is going|will go) up\b', r'\bselling out\b', r"\bbefore it'?s gone\b", r'\btoday only\b',
+    r'\bonly (?:a )?few (?:left|spots?|copies)\b', r'\bspots? (?:are )?filling\b', r'\bselling fast\b', r"\bwon'?t last\b", r'\bclosing soon\b',
 ]
 PROOF = [
     r'\b(?:thousands|hundreds|millions|tons|lots) of (?:happy |satisfied )?(?:users|customers|buyers|people|creators)\b',
-    r'\bbest[- ]?sell(?:ing|er)\b', r'#1\b', r'\bnumber one\b', r'\btrusted by\b', r'\beveryone (?:is|uses|loves)\b', r'\bas seen (?:on|in)\b',
+    r'\bbest[- ]?sell(?:ing|er)\b', r'#1\b', r'\bnumber one\b', r'\btrusted by\b', r"\beveryone(?:'s| is)? (?:using|uses|loves)\b", r'\bas seen (?:on|in)\b',
+    r'\btop[- ]rated\b',
 ]
 OVERPROMISE = [
     r'\bautopilot\b', r'\beffortless(?:ly)?\b', r'\bzero effort\b', r'\bno work\b', r'\bruns your (?:entire |whole )?business\b',
@@ -47,7 +95,6 @@ CTA = {
     'link': r'\blink (?:in|on) (?:the |our )?(?:bio|profile|channel)\b|\bget (?:yours|it|your own)\b|\bbuy\b|\bshop\b',
     'follow': r'\bfollow\b', 'comment': r'\bcomment\b', 'save': r'\bsave (?:this|it)\b', 'share': r'\bshare (?:this|it)\b',
 }
-URL = r'(?:https?://|www\.)\S+|\b[\w-]+\.(?:com|io|ai|co|net|org|gg|me|app)(?:/\S*)?\b'
 LIMIT_WORDS = r"\b(?:does not|doesn't|do not|don't|never|won't|will not|not for|isn't|is not|needs|requires)\b"
 
 
@@ -129,6 +176,8 @@ def load_facts(path, extra):
 
 def check(text, kind='caption', channel=None, bio_link=None, facts=None, fact=None, deadline=None, allow_guarantee=False):
     errors, warnings = [], []
+    raw = text
+    text = clean(raw)
     low = text.lower()
     fact_nums, fact_text = load_facts(facts, fact)
 
@@ -164,9 +213,12 @@ def check(text, kind='caption', channel=None, bio_link=None, facts=None, fact=No
         if norm_num(n) not in fact_nums:
             warnings.append(f'number "{n}" is not in the facts: show only real numbers, or add the fact')
 
-    urls = re.findall(URL, text)
-    if urls and kind in ('caption', 'hook', 'title', 'bio'):
-        errors.append('a URL in public text: banned (it won\'t click, and only the profile link Kevin set is ours); say "link in profile"')
+    urls = [m.group(0) for m in URL_RE.finditer(text)]
+    problems = link_problems(raw)
+    if kind in ('caption', 'hook', 'title', 'bio'):
+        errors += [p + ' (only the profile link Kevin set is ours; say "link in profile")' for p in problems]
+    else:
+        warnings += problems
     says_bio = re.search(r'\blink (?:in|on) (?:the |our )?(?:bio|profile)\b', low)
     if says_bio and channel == 'tiktok' and bio_link == 'no':
         errors.append('"link in bio" on TikTok, but the TikTok profile has no link yet: use a follow CTA')

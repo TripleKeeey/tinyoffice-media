@@ -207,6 +207,10 @@ def main(argv=None):
     d.add_argument('--discover-sales', type=int, default=0); d.add_argument('--target', type=float, default=300.0,
                    help='target markup in percent (300 = profit three times the costs)')
     args = p.parse_args(argv)
+    for name, val in vars(args).items():
+        if isinstance(val, float) and not math.isfinite(val):
+            print(json.dumps({'ok': False, 'error': f'{name} must be a finite number'}))
+            return 1
     try:
         if args.cmd == 'net':
             out = {'price': args.price, 'channel': args.channel, 'net_per_sale': net(args.price, args.channel)}

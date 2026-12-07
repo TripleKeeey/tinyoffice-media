@@ -11,6 +11,49 @@ last, 15-25 seconds) and what keeps the account safe (no invented numbers, no
 income promises).
 """
 import json, re, sys
+import unicodedata
+
+# --- public-text safety: shared logic, kept identical in tiny-office-studio/scripts/check_spec.py ---
+HIDDEN = re.compile('[\u00ad\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff]')
+NONLATIN = re.compile('[\u0370-\u03ff\u0400-\u04ff]')
+CONFUSABLE = str.maketrans({'а': 'a', 'е': 'e', 'о': 'o', 'р': 'p', 'с': 'c', 'у': 'y', 'х': 'x', 'і': 'i', 'ј': 'j',
+                            'ѕ': 's', 'ԁ': 'd', 'ӏ': 'l', 'ο': 'o', 'α': 'a', 'ε': 'e', 'ι': 'i', 'κ': 'k', 'ν': 'v',
+                            'τ': 't', 'ρ': 'p', 'А': 'A', 'В': 'B', 'Е': 'E', 'К': 'K', 'М': 'M', 'Н': 'H', 'О': 'O',
+                            'Р': 'P', 'С': 'C', 'Т': 'T', 'Х': 'X'})
+TLD = r'(?:com|io|ai|co|net|org|gg|me|app|ly|ee|link|shop|store|xyz|info|biz|site|online|to|so|tv|us)'
+SAFE_DOMAINS = {'claude.ai', 'claude.com', 'anthropic.com', 'support.claude.com'}
+URL_RE = re.compile(r'(?:https?://|www\.)\S+|\b[\w-]+(?:\.[\w-]+)*\.' + TLD + r'\b(?:/\S*)?', re.I)
+OBF_RE = re.compile(r'\b[\w-]+\s*(?:\[\.\]|\(\.\)|\{\.\}|\(dot\)|\[dot\]|\s+dot\s+)\s*' + TLD + r'\b'
+                    r'|\b[\w-]+\s+\.\s+(?:com|net|org|ly|io|ai|me|gg|app)\b', re.I)
+SHORT_RE = re.compile(r'\b(?:bit\s*\.?\s*ly|t\s*\.\s*me|wa\s*\.\s*me|linktr\s*\.?\s*ee|tinyurl|goo\s*\.\s*gl|cutt\s*\.\s*ly|paypal\s*\.\s*me)\b', re.I)
+EMAIL_RE = re.compile(r'\b[\w.+-]+@[\w-]+\.[\w.-]+\b')
+PHONE_RE = re.compile(r'(?:\+?\d[\s().-]{0,3}){9,}\d')
+
+
+def clean(text):
+    """What a reader sees: compatibility forms folded, hidden characters dropped, look-alike letters mapped."""
+    return HIDDEN.sub('', unicodedata.normalize('NFKC', text)).translate(CONFUSABLE)
+
+
+def link_problems(raw):
+    """Links, contacts and tricks that must never appear in short public text."""
+    found = []
+    if HIDDEN.search(raw):
+        found.append('hidden characters (zero-width or direction marks): possible tampering')
+    if NONLATIN.search(raw):
+        found.append('Cyrillic or Greek letters in English text: look-alike letters can hide words and links')
+    text = clean(raw)
+    for m in URL_RE.finditer(text):
+        dom = re.sub(r'^(?:https?://)?(?:www\.)?', '', m.group(0).lower()).split('/')[0].rstrip('.,;:!?)')
+        if dom not in SAFE_DOMAINS or m.group(0).lower().startswith(('http', 'www')):
+            found.append(f'a link "{m.group(0)[:40]}": banned in public text')
+    for rx, what in ((OBF_RE, 'a disguised link'), (SHORT_RE, 'a link shortener'), (EMAIL_RE, 'an email address'),
+                     (PHONE_RE, 'a phone number')):
+        m = rx.search(text)
+        if m:
+            found.append(f'{what} "{m.group(0)[:40]}": banned in public text')
+    return found
+# --- end public-text safety ---
 
 TYPES = {'hook', 'office', 'list', 'stat', 'code', 'cta'}
 BANNED = ['guaranteed', 'get rich', 'passive income', 'risk-free', 'risk free', 'overnight success',
@@ -92,7 +135,9 @@ def main(path):
         for tx in texts(sc):
             if len(tx) > 90:
                 warnings.append(f'scene {i + 1}: text over 90 characters: "{tx[:40]}..."')
-            low = tx.lower()
+            for prob in link_problems(tx):
+                errors.append(f'scene {i + 1}: {prob}')
+            low = clean(tx).lower()
             for b in BANNED:
                 if b in low:
                     errors.append(f'scene {i + 1}: "{b}" reads as an income promise; remove it')

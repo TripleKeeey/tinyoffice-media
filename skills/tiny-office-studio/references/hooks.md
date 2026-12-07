@@ -88,3 +88,6 @@ The chat scene ("Overheard in the office") is a natural build scene on diary day
 
 ## 8. After posting
 The Analyst reads how videos start: YouTube "viewed vs swiped away", Instagram skip rate, TikTok retention in the first seconds, where Buffer reports them. If several videos in a row start weak, blame the hook or the format before the topic (practice).
+
+## Series hooks (absurd, then real)
+The series (series.md) opens on something that makes no sense for one second, then pays it off with a real event or number: "We fired the human who built us", "The boss put the human on a performance plan", "Our analyst refused to celebrate $19". It is the Contradiction and Curiosity-gap mechanics in costume: score it on the same sheet, True and Pull still gate, and the payoff must come before the cta.

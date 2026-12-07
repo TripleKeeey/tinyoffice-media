@@ -3,6 +3,9 @@
 
 Engine 1 (the brand voice): Kyutai Pocket TTS, 100M parameters, runs on CPU. Code MIT, weights
 CC BY 4.0. Voice "alba": casual dialogue recorded by voice actor Alba MacKenna, CC BY 4.0.
+The cast also uses Pocket voices "javert" and "marius" (voice donations, CC0) and "caro_davy"
+(voice-zero, CC0); licences checked on huggingface.co/kyutai/tts-voices, December 2026.
+Never add a voice from the ears/ or expresso/ sets: they are non-commercial.
 It sounds like a person talking, not reading: in our test its pitch moved about 50% more
 than Kokoro's and speech recognition got every word.
 Engine 2 (fallback): Kokoro-82M (Apache-2.0) with the voice "af_heart".
@@ -29,6 +32,11 @@ POCKET_PINS = {
     'languages/english/embeddings/alba.safetensors': '5850f417028fb2bf6de31e5e395e56ee7a21ac0e52ef31aebd4a6a2847d72e9c',
     'languages/english/tokenizer.json': 'f498428e1eafee50492f7be13dc9bfafcfc12e508cd0eb1b01c92ecd5d8c6687',
 }
+POCKET_VOICES = {   # extra cast voices: embedding file pins (CC0)
+    'javert': '2bfe465c053195e9650cbdee889de3c941971ced3f2c69f71ad3e91cde202948',
+    'marius': '05621a1fa88bfe110063dd6fd206d0262891e374a36a04edc309317e961f14c9',
+    'caro_davy': '90309a130521328aa79f33b5ccc6008ba26163f621967455c0ed5c7b9e2854fd',
+}
 LAST_ENGINE = 'none' 
 SPEED = 1.05
 SR = 24000
@@ -38,7 +46,8 @@ FILES = {
     'kokoro-v1.0.onnx': '7d5df8ecf7d4b1878015a32686053fd0eebe2bc377234608764cc0ef3636a6c5',
     'voices-v1.0.bin': 'bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d',
 }
-ALLOWED_VOICES = {'alba', 'af_heart', 'af_bella', 'am_michael', 'am_puck', 'bf_emma'}
+ALLOWED_VOICES = {'alba', 'javert', 'marius', 'caro_davy', 'af_heart', 'af_bella', 'am_michael', 'am_puck', 'bf_emma'}
+KOKORO_FOR = {'javert': 'am_michael', 'marius': 'am_puck', 'caro_davy': 'bf_emma'}   # fallbacks with a similar feel
 
 
 class VoiceUnavailable(RuntimeError):
@@ -100,28 +109,39 @@ _K = None
 _P = None
 
 
-def _pocket_verified():
+def _pocket_verified(voice='alba'):
     """The Hugging Face files pocket-tts downloaded must match our pins (safetensors and json: data, not code)."""
     import glob
     root = os.path.join(os.path.expanduser(os.environ.get('HF_HOME', '~/.cache/huggingface')), 'hub', POCKET_REPO, 'snapshots')
-    for rel, want in POCKET_PINS.items():
+    pins = dict(POCKET_PINS)
+    if voice in POCKET_VOICES:
+        pins[f'languages/english/embeddings/{voice}.safetensors'] = POCKET_VOICES[voice]
+    for rel, want in pins.items():
         found = [p for p in glob.glob(os.path.join(root, '*', rel)) if _sha(os.path.realpath(p)) == want]
         if not found:
             raise VoiceUnavailable(f'pocket file {rel} missing or failed its SHA-256 check')
 
 
-def _pocket(lines):
+_PV = {}
+
+
+def _pocket(lines, voice='alba'):
     global _P
     try:
         import numpy as np
         from pocket_tts import TTSModel
     except Exception as e:
         raise VoiceUnavailable(f'pocket packages missing ({type(e).__name__})')
+    if voice != 'alba' and voice not in POCKET_VOICES:
+        raise VoiceUnavailable(f'{voice} is not a pinned pocket voice')
     if _P is None:
-        m = TTSModel.load_model()
-        _pocket_verified()
-        _P = (m, m.get_state_for_audio_prompt('alba'))
-    m, st = _P
+        _P = TTSModel.load_model()
+    m = _P
+    if voice not in _PV:
+        st = m.get_state_for_audio_prompt(voice)
+        _pocket_verified(voice)
+        _PV[voice] = st
+    st = _PV[voice]
     if m.sample_rate != SR:
         raise VoiceUnavailable(f'unexpected sample rate {m.sample_rate}')
     out = []
@@ -138,14 +158,14 @@ def synth(lines, voice=VOICE, speed=SPEED):
     LAST_ENGINE, note = 'none', ''
     if voice not in ALLOWED_VOICES:
         voice = VOICE
-    if voice == 'alba':
+    if voice == 'alba' or voice in POCKET_VOICES:
         try:
-            out = _pocket(lines)
-            LAST_ENGINE = 'alba'
+            out = _pocket(lines, voice)
+            LAST_ENGINE = voice
             return out
         except Exception as e:
             note = f'pocket failed: {str(e)[:80]}'
-        voice = KOKORO_VOICE
+        voice = KOKORO_FOR.get(voice, KOKORO_VOICE)
     try:
         import numpy as np
         from kokoro_onnx import Kokoro

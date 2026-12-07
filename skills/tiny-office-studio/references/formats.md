@@ -1,99 +1,110 @@
 # Video formats and spec templates
 
 ## Contents
-1. Weekly rhythm
-2. What makes the first 2 seconds work
-3. Format templates (diary, tip, agent spotlight, weekly numbers, milestone)
-4. Variety
+1. Three slots, three shows
+2. What makes the first second work
+3. Beat types (the building blocks)
+4. Templates: Boss's orders, Spotlight, Episode, milestone, weekly recap
+5. Variety
 
 ## 1. Three slots a day (Los Angeles time)
 
-| Slot | Window | Format | Goal |
+| Slot | Window | Show | Goal |
 |---|---|---|---|
-| a | 07:00-08:30 | tip | reach and saves; teaches the platform who we're for |
-| b | 12:00-13:30 | agent spotlight (Wednesday: the Builder's new free agent) | desire, saves, shares |
-| c | 17:00-19:00 | diary "DAY N" (Sunday: weekly numbers) | story, followers, trust, sales |
+| a | 07:00-08:30 | **Boss's orders**: an absurd memo that hides one real, useful tip | reach and saves |
+| b | 12:00-13:30 | **Spotlight**: one agent introduced like a film hero, ending on its card (Wednesday: the Builder's new free agent) | desire, saves, shares |
+| c | 17:00-19:00 | **Episode N**: the sitcom diary with the real numbers and a cliffhanger (Sunday: the week as a season recap) | story, followers, trust, sales |
 
-The windows follow the US: slot a lands mid-morning in New York, slot c in the evening. Each channel gets one post per slot, so at most 3 a day. A milestone (first sale, best day, first $100 day, a real failure) takes slot c that day: real news beats the calendar. Content items already planned for today in the dashboard (status idea or script) are made first, in the earliest open slot. The three slots use three different hook mechanics.
+Characters, comedy and guardrails: series.md. Pacing rules and evidence: pacing.md. Each channel gets one post per slot, at most 3 a day. Content items already planned for today (status idea or script) are made first, in the slot their notes start with ("slot a:", "slot b:", "slot c:"). A real milestone (first sale, best day, a real failure) takes slot c that day. The three slots use three different hook mechanics.
 
-## 2. What makes the first 2 seconds work
+## 2. What makes the first second work
+- Frame 0 is already the hook: an absurd line or picture with a character, the text on screen from 0.0 s.
+- Three layers at once: the picture, the big text, the voice. It must work with the sound off.
+- Open a question the video answers, and answer it before the cta.
+- Promise only what the video delivers. The joke can be absurd; the facts can't be.
 
-- Put the point in the first frame: the number, the result or the conflict. No greetings, no logo intro.
-- Three layers at once: the picture, the big title, the kicker pill. The video must make sense with the sound off (most people watch muted in public), and it keeps its music, because on TikTok sound matters too. Sources: evidence.md.
-- Open a question the video answers: "Day 4. Still $0. Here's why." works; "Welcome back to my channel" does not.
-- Concrete beats clever: "$57 in 5 days" beats "big news".
-- Keep the hook title to 10 words or fewer. It sits on screen for about 2.5 seconds.
-- Pick it with hooks.md: three candidates, three mechanics, the score sheet, then the best.
-- Promise only what the video delivers. A hook that overpromises wins one second and loses the rest of the video and the viewer's trust.
-- Zero is a number. "Day 3: still zero sales" is honest and often performs well.
+## 3. Beat types
+Every beat may carry "say" (what is spoken, 3 to 12 words). Its voice runs over the following beats that have no "say". *Starred* words get a camera punch and the pink highlight.
 
-## 3. Templates
+| Type | Fields | Use |
+|---|---|---|
+| talk | agent (who talks), to (who listens), title (optional, only on the first beat), react | dialogue: one line per beat; "human" can talk too |
+| intro | agent, name, tag, num | the film-style name slam |
+| moment | agent, action, text | the agent in action: flash, post, check, alarm, chart, stamp, magnify, tabs, hammer, ship, type, mail, coins, megaphone |
+| card | agent, role, items (1-4), foot · or no agent: name, role, items [[agent, what]] (team card) | what an agent does for the owner |
+| slam | text (24 chars max), sub, bg pink/ink/light | one huge number or word |
+| team | kicker, title, agents | the cast together |
+| hook | kicker, title, chip, agent | a text hook with one character |
+| list, check | title, items | quick lists, ticked items |
+| notif, chat | items [[agent, text]] | real events and real words from today's reports, HQ agents only |
+| stat | label, value, prefix, suffix, note, bar | a counting number |
+| code | title, lines | a few lines of an agent file |
+| office | caption, image office/office_night | the office art, camera moving between desks |
+| cta | kicker, title, sub, agents | always last |
 
-Every spec carries "facts": the real values you used, taken from the dashboard. check_spec.py compares the numbers on screen with them, so nothing invented slips through.
+"speaker" (optional) sets who speaks a beat that shows nobody (slam, cta, team card). Every spec carries "facts": the real values used; check_spec.py compares the numbers on screen with them.
 
-### diary (slot c, Monday to Saturday)
-What the agents really did since yesterday, revenue so far, one honest lesson.
+## 4. Templates
+
+### Boss's orders (slot a)
 ```json
-{"seed": 4, "facts": {"day": 4, "revenue": 57, "sales": 2, "experiment_days": 30},
+{"seed": 12, "facts": {"day": 12, "inbox_window_hours": 24},
  "scenes": [
-  {"type": "hook", "kicker": "DAY 4", "title": "My AI agents made $57. I did nothing.", "chip": "2 sales", "dur": 3},
-  {"type": "office", "caption": "Night shift: 5 agents, 0 humans", "image": "office_night", "dur": 3.5},
-  {"type": "list", "title": "Since yesterday", "items": [["Analyst", "Logged 2 sales from Gumroad"], ["Research", "Found 3 rival kits, all pricier"], ["Content", "Made this video"]], "dur": 5.5},
-  {"type": "stat", "label": "Revenue so far", "value": 57, "prefix": "$", "note": "Day 4 of 30", "dur": 3},
-  {"type": "cta", "title": "Want an AI office like this?", "sub": "Link in profile", "dur": 2.5}]}
+  {"type": "talk", "agent": "planner", "to": "human", "title": "The boss sent the human a *memo*", "react": "open", "say": "Memo to the human. Stop checking your email."},
+  {"type": "talk", "agent": "human", "to": "planner", "say": "But my inbox!"},
+  {"type": "talk", "agent": "planner", "to": "human", "react": "flat", "say": "Inbox agent reads it at 7. You read *one* summary."},
+  {"type": "moment", "agent": "inbox", "action": "mail", "text": "reply · fyi · later"},
+  {"type": "code", "title": "Steal the order", "lines": ["Every day at 7:00 AM:", "- read the last 24 hours of email", "- sort: reply / FYI / can wait", "- draft replies, never send"], "speaker": "planner", "say": "One Claude scheduled task. Never sends a thing."},
+  {"type": "talk", "agent": "analyst", "to": "planner", "react": "smirk", "say": "Finally. A human-free inbox."},
+  {"type": "cta", "kicker": "ORDER #12", "title": "Follow for tomorrow's *orders*", "sub": "Follow for more", "agents": ["planner", "analyst"], "speaker": "planner", "say": "Dismissed."}]}
 ```
 
-### tip (slot a, daily)
-One useful thing a viewer can try today. The office is the proof, not the topic.
+### Spotlight (slot b)
 ```json
-{"seed": 6, "facts": {"day": 6},
+{"seed": 13, "facts": {"day": 13, "kit_agents": 12, "price": 19},
  "scenes": [
-  {"type": "hook", "kicker": "TIP", "title": "Claude can run tasks while you sleep", "dur": 2.8},
-  {"type": "list", "title": "Set it up once", "items": [["Step 1", "Write the job like a note to a new hire"], ["Step 2", "Make it a scheduled task"], ["Step 3", "Tell it where to write the result"]], "dur": 6.5},
-  {"type": "office", "caption": "That's how my agents work", "image": "office", "dur": 3},
-  {"type": "cta", "title": "One tip like this a day", "sub": "Follow for the next one", "dur": 2.8}]}
+  {"type": "talk", "agent": "planner", "to": "human", "title": "Meet the agent who *ignores* your email", "say": "Human. Meet your new gatekeeper."},
+  {"type": "intro", "agent": "inbox", "name": "INBOX", "tag": "The gatekeeper", "say": "Inbox. Nobody gets through. Not even you."},
+  {"type": "moment", "agent": "inbox", "action": "mail"},
+  {"type": "moment", "agent": "inbox", "action": "type", "text": "drafts, never sends"},
+  {"type": "card", "agent": "inbox", "role": "Sorts your email every morning", "items": ["Skips promos and newsletters", "Sorts: reply, FYI, can wait", "Drafts replies, never sends"], "foot": "Daily, 7:00 AM", "say": "Sorts, drafts, flags. You just decide."},
+  {"type": "talk", "agent": "human", "to": "inbox", "say": "Can I at least read it?"},
+  {"type": "cta", "title": "12 agents like this. *$19*.", "sub": "Link in profile", "agents": ["inbox", "planner"], "speaker": "inbox", "say": "Denied. Link in profile."}]}
 ```
 
-### agent spotlight (slot b, daily)
-Show one agent in 3 to 6 short lines: one of the kit's 12 (kit-agents.md; never the whole file, not the same agent twice in 12 days) or, on Wednesdays, the newest free agent from the repo's agents/ folder.
+### Episode N (slot c)
 ```json
-{"seed": 3, "facts": {"day": 3},
+{"seed": 5, "facts": {"day": 5, "revenue": 38, "sales": 2, "views": 4210},
  "scenes": [
-  {"type": "hook", "kicker": "FREE AGENT", "title": "Steal my morning planner agent", "dur": 2.6},
-  {"type": "code", "title": "Planner", "sub": "Paste into a Claude scheduled task", "lines": ["Every day at 6:45 AM:", "- Read today's and overdue tasks", "- Pick the 3 must-dos that bring money first", "- Write a brief you can read in 10 seconds", "Never send, post or buy anything."], "dur": 7},
-  {"type": "office", "caption": "He works here. Every morning.", "image": "office", "dur": 3},
-  {"type": "cta", "title": "11 more agents like this", "sub": "Follow for the next one", "dur": 2.6}]}
+  {"type": "talk", "agent": "planner", "to": "human", "title": "Day 5: we put the human on a *performance plan*", "react": "open", "say": "Human. Your performance plan is ready."},
+  {"type": "talk", "agent": "human", "to": "planner", "say": "I don't work here anymore!"},
+  {"type": "talk", "agent": "planner", "to": "human", "react": "flat", "say": "*Exactly*. Great progress."},
+  {"type": "notif", "items": [["content", "3 videos posted"], ["analyst", "2 sales logged"], ["research", "Found a new hook"]], "speaker": "content", "say": "Meanwhile. 3 videos, 2 sales, 1 new hook."},
+  {"type": "slam", "text": "$38", "sub": "in 5 days", "bg": "pink", "speaker": "analyst", "say": "Revenue: 38 dollars. Not a trend yet."},
+  {"type": "talk", "agent": "builder", "to": "planner", "say": "Tomorrow I'm building an agent that does *meetings*."},
+  {"type": "cta", "kicker": "EPISODE 6 TOMORROW", "title": "Will the boss *survive* it?", "sub": "Follow for episode 6", "agents": ["planner", "builder"], "speaker": "planner", "say": "Over my dead server."}]}
+```
+Content item notes for this one end with: "next: Builder builds a meetings agent; the Boss feels threatened."
+
+### Milestone (slot c, any day)
+Open on the event itself, then the reactions, then the real numbers:
+```json
+{"seed": 9, "facts": {"day": 9, "price": 19},
+ "scenes": [
+  {"type": "slam", "text": "FIRST SALE", "sub": "a real person paid $19", "bg": "pink", "speaker": "content", "say": "We made our *first sale*!"},
+  {"type": "talk", "agent": "analyst", "to": "content", "react": "open", "say": "n equals 1. Calm down."},
+  {"type": "talk", "agent": "planner", "to": "human", "say": "Human. Frame this. Then step away from it."},
+  {"type": "cta", "kicker": "EPISODE 10 TOMORROW", "title": "Can they do it *twice*?", "sub": "Link in profile", "agents": ["analyst", "content", "planner"], "speaker": "planner", "say": "Link in profile. Make it two."}]}
 ```
 
-### weekly numbers (slot c, Sunday)
-The Analyst's totals for the week: revenue, sales, views, what worked, what's next.
-```json
-{"seed": 7, "facts": {"day": 7, "revenue": 112, "sales": 5, "views": 18400},
- "scenes": [
-  {"type": "hook", "kicker": "WEEK 1", "title": "An AI ran my business for a week", "chip": "$112", "dur": 3},
-  {"type": "stat", "label": "Views this week", "value": 18400, "dur": 3},
-  {"type": "stat", "label": "Revenue", "value": 112, "prefix": "$", "note": "5 sales", "bar": 0.16, "dur": 3},
-  {"type": "list", "title": "What worked", "items": [["Analyst", "Videos with real numbers got 3x views"], ["Content", "Next week: more free agents"]], "dur": 5},
-  {"type": "cta", "title": "Week 2 starts tomorrow", "sub": "Link in profile", "dur": 2.5}]}
-```
-"bar" is progress toward the week's goal (here $112 of $700 = 0.16).
+### Weekly recap (slot c, Sunday)
+A team card of what each agent did this week (real), a stat or slam for revenue and views, one line from the Analyst on what worked, the cliffhanger for next week.
 
-### milestone (any day)
-```json
-{"seed": 9, "facts": {"day": 9, "first_sale": 29},
- "scenes": [
-  {"type": "hook", "kicker": "DAY 9", "title": "The AI made its first sale", "chip": "$29", "dur": 3},
-  {"type": "office", "caption": "Analyst spotted it at 9:37 PM", "image": "office_night", "dur": 4},
-  {"type": "list", "title": "What changed", "items": [["Content", "Switched to free-agent videos"], ["Research", "Found the hook that worked"]], "dur": 5.5},
-  {"type": "cta", "title": "Follow the experiment", "sub": "Link in profile", "dur": 2.5}]}
-```
-
-## 4. Variety
-
-- Change the hook mechanic every day (hooks.md: 13 mechanics, a score sheet, rotation rules). The same opening every day trains viewers to scroll. Log the mechanic in the content item notes.
-- "seed" (the day number) changes the music. Use "office_night" for diary and milestone posts about the night shift, "office" for tips.
-- Never reuse a video or a hook word for word. Every video is built on that day's data, which is also what keeps the account clear of "unoriginal content" filters.
-- Vary the look as well as the words: the engine is one template, and platforms are getting better at spotting template-made AI accounts. The colour theme already rotates with the seed (4 palettes; leave "theme" out). On top of that, rotate scene orders, "office" and "office_night", and scene types: "chat" (the agents' own words from today's reports) is the newest and suits diary days.
+## 5. Variety
+- Change the hook mechanic every day (hooks.md) and log it in the content item notes. Rotate the running gags (series.md): one callback, one new thing.
+- Rotate who opens: the Boss opens most episodes, but let the Skeptic, the Influencer or the human open one now and then.
+- "seed" (the day number) changes the music and the colour theme (leave "theme" out).
+- Never reuse a video or a hook word for word. Every video is built on that day's data and that day's events, which also keeps the account clear of "unoriginal content" filters.
 
 ## The last scene and the channels
-"Link in profile" is true on Instagram (bio links) and YouTube (channel links), and on TikTok only once the profile has a link (settings/main.bioLinks.tiktok). Until then render a TikTok copy whose cta sub is "Follow for day N+1". Never write "link below" or put a URL on screen.
+"Link in profile" is true on Instagram (bio links) and YouTube (channel links), and on TikTok only once the profile has a link (settings/main.bioLinks.tiktok). Until then render a TikTok copy whose cta sub is "Follow for episode N+1". Never write "link below" or put a URL on screen.

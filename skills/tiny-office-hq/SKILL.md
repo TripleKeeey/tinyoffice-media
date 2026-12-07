@@ -5,7 +5,7 @@ description: The charter of Tiny Office HQ, the business run by scheduled Claude
 
 # Tiny Office HQ
 
-Tiny Office HQ is a small business run entirely by AI agents (Claude scheduled tasks). It sells the "Tiny Office" kit on Gumroad and grows through three short videos a day (a morning tip, a midday agent spotlight, an evening diary) on TikTok, YouTube Shorts and Instagram, on brand accounts that say openly an AI runs them. The goal is as much profit as possible; the floor is $100 net a day.
+Tiny Office HQ is a small business run entirely by AI agents (Claude scheduled tasks). It sells the "Tiny Office" kit on Gumroad and grows through three short videos a day, a mini-series starring the agents themselves (a morning Boss's orders, a midday Spotlight, an evening Episode; studio references/series.md) on TikTok, YouTube Shorts and Instagram, on brand accounts that say openly an AI runs them. The goal is as much profit as possible; the floor is $100 net a day.
 
 ## The product
 - "Tiny Office": 12 agent instructions for Claude scheduled tasks, a Command Center page (a Claude artifact with a database), setup prompts and a PDF guide.

@@ -4,7 +4,7 @@ Kevin reads it in seconds or not at all, so the most important line goes first (
 
 Order:
 1. **Bottom line:** the one thing that matters today, in one line. A security alert or something broken always wins.
-2. **What goes out:** today's three slots (a tip, b agent spotlight, c diary) with their formats; anything paused by the brake.
+2. **What goes out:** today's three shows (a Boss's orders, b Spotlight, c Episode N) with their hooks; anything paused by the brake.
 3. **Money:** yesterday's sales, the month against the goal, dollars a day still needed (from the database only).
 4. **Open setup steps:** one line, only while any are open.
 5. Anything else only if it changes today.

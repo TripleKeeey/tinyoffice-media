@@ -6,9 +6,9 @@ Prints JSON: {"ok": bool, "seconds": float, "errors": [...], "warnings": [...]}
 Exit code 1 when there are errors.
 
 Why: a bad spec wastes a render and a bad video wastes a day of reach. The checks
-mirror what makes short videos work (a short hook first, one clear call to action
-last, 15-25 seconds) and what keeps the account safe (no invented numbers, no
-income promises).
+mirror what makes short videos work (a hook that is on screen from frame 0, short beats,
+one clear call to action last, 12-26 seconds) and what keeps the account safe (no
+invented numbers, no income promises, no links). Rules: references/pacing.md, references/series.md.
 """
 import json, re, sys
 import unicodedata
@@ -55,8 +55,16 @@ def link_problems(raw):
     return found
 # --- end public-text safety ---
 
-TYPES = {'hook', 'office', 'list', 'stat', 'code', 'chat', 'cta'}
+TYPES = {'team', 'hook', 'talk', 'intro', 'moment', 'card', 'slam', 'list', 'check', 'notif', 'stat', 'code', 'chat', 'office', 'cta'}
+FIRST = {'team', 'hook', 'talk', 'slam', 'intro'}
 HQ_AGENTS = {'content', 'planner', 'analyst', 'research', 'builder'}
+KIT_AGENTS = {'chief', 'inbox', 'sales', 'marketing', 'finance', 'ops', 'coach', 'network'}
+CAST = HQ_AGENTS | KIT_AGENTS
+SPEAKERS = CAST | {'human', 'narrator'}
+ACTIONS = {'flash', 'post', 'check', 'alarm', 'chart', 'stamp', 'magnify', 'tabs', 'hammer', 'ship', 'type', 'mail', 'coins', 'megaphone'}
+VOICES = {'alba', 'javert', 'marius', 'caro_davy', 'af_heart', 'af_bella', 'am_michael', 'am_puck', 'bf_emma'}
+BASE = {'team': 1.9, 'hook': 1.8, 'talk': 1.2, 'intro': 0.95, 'moment': 0.75, 'card': 1.5, 'slam': 0.9, 'list': 2.0, 'check': 1.8,
+        'notif': 1.8, 'stat': 1.6, 'code': 2.2, 'chat': 2.0, 'office': 1.3, 'cta': 1.9}
 BANNED = ['guaranteed', 'get rich', 'passive income', 'risk-free', 'risk free', 'overnight success',
           'make money fast', 'millionaire', 'no work required', 'easy money', '100% profit']
 NUM = re.compile(r'\$?\d[\d,]*(?:\.\d+)?')
@@ -65,7 +73,8 @@ TIME = re.compile(r'\b\d{1,2}:\d{2}\s*(?:am|pm)?|\b\d{1,2}\s*(?:am|pm)\b', re.I)
 
 def texts(scene):
     out = []
-    for k in ('kicker', 'title', 'chip', 'caption', 'label', 'note', 'sub', 'prefix', 'suffix', 'say'):
+    for k in ('kicker', 'title', 'chip', 'caption', 'label', 'note', 'sub', 'prefix', 'suffix', 'say', 'name', 'tag',
+              'text', 'role', 'foot', 'nick'):
         if isinstance(scene.get(k), str):
             out.append(scene[k])
     for it in scene.get('items', []) or []:
@@ -85,116 +94,159 @@ def norm(n):
         return None
 
 
+def spoken(sc):
+    say = sc.get('say')
+    return say if isinstance(say, str) and say.strip() else ''
+
+
 def main(path):
     errors, warnings = [], []
     try:
         spec = json.load(open(path))
+        assert isinstance(spec, dict)
     except Exception as e:
-        print(json.dumps({'ok': False, 'errors': [f'not valid JSON: {e}'], 'warnings': []}))
+        print(json.dumps({'ok': False, 'errors': [f'not a valid JSON object: {type(e).__name__}'], 'warnings': []}))
         return 1
     scenes = spec.get('scenes')
     if not isinstance(scenes, list) or not scenes:
         errors.append('spec needs a non-empty "scenes" list')
         scenes = []
-    if scenes and not (4 <= len(scenes) <= 7):
-        warnings.append(f'{len(scenes)} scenes; 4 to 6 usually work best')
-    total = 0.0
+    scenes = [sc if isinstance(sc, dict) else {} for sc in scenes]
+    if scenes and len(scenes) < 6:
+        warnings.append(f'{len(scenes)} beats; 8 to 18 short beats keep the picture changing')
+    if len(scenes) > 24:
+        errors.append(f'{len(scenes)} beats; 24 at most')
     for i, sc in enumerate(scenes):
-        t = sc.get('type')
+        t = sc.get('type'); n = i + 1
         if t not in TYPES:
-            errors.append(f'scene {i + 1}: unknown type {t!r} (use {", ".join(sorted(TYPES))})')
+            errors.append(f'scene {n}: unknown type {t!r} (use {", ".join(sorted(TYPES))})')
             continue
-        d = sc.get('dur', 3)
-        if not isinstance(d, (int, float)) or not (1.2 <= d <= 9):
-            errors.append(f'scene {i + 1}: dur {d!r} must be a number between 1.2 and 9')
-        else:
-            total += d
+        d = sc.get('dur')
+        if d is not None and (not isinstance(d, (int, float)) or isinstance(d, bool) or not (0.4 <= d <= 4)):
+            errors.append(f'scene {n}: dur {d!r} must be a number from 0.4 to 4 (short beats; the voice stretches them when needed)')
+        elif isinstance(d, (int, float)) and d > 3:
+            warnings.append(f'scene {n}: dur {d}s; beats over 3 seconds feel slow')
+        ag = sc.get('agent')
+        if t in ('intro', 'moment') and ag not in CAST:
+            errors.append(f'scene {n}: {t} needs "agent", one of {", ".join(sorted(CAST))}')
+        if t == 'talk':
+            if ag not in CAST and ag != 'human':
+                errors.append(f'scene {n}: talk needs "agent" (who talks): one of our agents or "human"')
+            if sc.get('to') is not None and sc.get('to') not in CAST and sc.get('to') != 'human':
+                errors.append(f'scene {n}: "to" must be one of our agents or "human"')
+            if not spoken(sc):
+                errors.append(f'scene {n}: a talk beat needs a "say" line')
+        if t == 'intro':
+            if len(str(sc.get('name', ''))) > 16:
+                errors.append(f'scene {n}: intro name longer than 16 characters')
+            if len(str(sc.get('tag', ''))) > 40:
+                warnings.append(f'scene {n}: intro tag over 40 characters will crowd the pill')
+        if t == 'moment' and sc.get('action') is not None and sc.get('action') not in ACTIONS:
+            errors.append(f'scene {n}: action must be one of {", ".join(sorted(ACTIONS))}')
+        if t == 'card':
+            items = sc.get('items') or []
+            if ag is None:
+                rows = [it for it in items if isinstance(it, (list, tuple)) and len(it) == 2]
+                if not 1 <= len(rows) <= 5 or len(rows) != len(items):
+                    errors.append(f'scene {n}: a team card needs 1 to 5 items, each [agent, what it does]')
+                for it in rows:
+                    if str(it[0]).lower() not in CAST:
+                        errors.append(f'scene {n}: "{str(it[0])[:20]}" is not one of our agents')
+            elif ag not in CAST:
+                errors.append(f'scene {n}: card "agent" must be one of {", ".join(sorted(CAST))} (or leave it out for a team card)')
+            elif not 1 <= len(items) <= 4:
+                errors.append(f'scene {n}: an agent card needs 1 to 4 items: what it does for the owner')
+            for it in items:
+                txt = ' '.join(str(x) for x in (it if isinstance(it, (list, tuple)) else [it]))
+                if len(txt) > 46:
+                    warnings.append(f'scene {n}: card item over 46 characters: "{txt[:40]}..."')
+        if t == 'slam' and not (1 <= len(str(sc.get('text', ''))) <= 24):
+            errors.append(f'scene {n}: slam needs "text" of 1 to 24 characters')
+        if t in ('team', 'cta') and sc.get('agents') is not None:
+            if not isinstance(sc['agents'], list) or any(a not in CAST for a in sc['agents']):
+                errors.append(f'scene {n}: "agents" lists our agents only')
         if t == 'hook':
             words = len(str(sc.get('title', '')).split())
             if not sc.get('title'):
-                errors.append(f'scene {i + 1}: hook needs a title')
+                errors.append(f'scene {n}: hook needs a title')
             elif words > 12:
-                errors.append(f'scene {i + 1}: hook title has {words} words; keep it to 10 or fewer')
-            elif words > 10:
-                warnings.append(f'scene {i + 1}: hook title has {words} words; 10 or fewer reads faster')
-            if len(str(sc.get('kicker', ''))) > 14:
-                warnings.append(f'scene {i + 1}: kicker longer than 14 characters may crowd the pill')
-        if t == 'list':
+                errors.append(f'scene {n}: hook title has {words} words; keep it to 10 or fewer')
+        if t in ('team', 'talk') and i == 0 and sc.get('title') and len(str(sc['title']).split()) > 10:
+            warnings.append(f'scene {n}: the opening title has {len(str(sc["title"]).split())} words; 10 or fewer reads in a second')
+        if t in ('list', 'check'):
             items = sc.get('items') or []
             if not 1 <= len(items) <= 5:
-                errors.append(f'scene {i + 1}: list needs 1 to 5 items')
-            for it in items:
-                txt = ' '.join(str(x) for x in (it if isinstance(it, (list, tuple)) else [it]))
-                if len(txt) > 70:
-                    warnings.append(f'scene {i + 1}: list item over 70 characters: "{txt[:40]}..."')
+                errors.append(f'scene {n}: {t} needs 1 to 5 items')
         if t == 'stat' and not isinstance(sc.get('value'), (int, float)):
-            errors.append(f'scene {i + 1}: stat value must be a number')
+            errors.append(f'scene {n}: stat value must be a number')
         if t == 'code':
             lines = sc.get('lines') or []
             if not 1 <= len(lines) <= 8:
-                errors.append(f'scene {i + 1}: code needs 1 to 8 lines')
-            if any(len(str(l)) > 70 for l in lines):
-                warnings.append(f'scene {i + 1}: a code line is over 70 characters and will wrap')
-        if t == 'chat':
+                errors.append(f'scene {n}: code needs 1 to 8 lines')
+        if t in ('chat', 'notif'):
             items = sc.get('items') or []
-            if not 1 <= len(items) <= 6:
-                errors.append(f'scene {i + 1}: chat needs 1 to 6 messages')
+            if not 1 <= len(items) <= 4:
+                errors.append(f'scene {n}: {t} needs 1 to 4 messages')
             for it in items:
                 if not (isinstance(it, (list, tuple)) and len(it) == 2 and str(it[1]).strip()):
-                    errors.append(f'scene {i + 1}: each chat message is [agent, text]')
+                    errors.append(f'scene {n}: each {t} message is [agent, text]')
                     continue
                 if str(it[0]).lower() not in HQ_AGENTS:
-                    errors.append(f'scene {i + 1}: "{str(it[0])[:20]}" is not one of our agents; chat lines are real words from our agents\' reports only')
-                if len(str(it[1])) > 80:
-                    warnings.append(f'scene {i + 1}: chat message over 80 characters: "{str(it[1])[:40]}..."')
+                    errors.append(f'scene {n}: "{str(it[0])[:20]}" is not one of our agents; {t} lines are real words or events from our agents\' reports only')
         if t == 'cta' and not sc.get('title'):
-            errors.append(f'scene {i + 1}: cta needs a title')
+            errors.append(f'scene {n}: cta needs a title')
+        if sc.get('speaker') is not None and sc.get('speaker') not in SPEAKERS:
+            errors.append(f'scene {n}: speaker must be one of our agents, "human" or "narrator"')
         for tx in texts(sc):
             if len(tx) > 90:
-                warnings.append(f'scene {i + 1}: text over 90 characters: "{tx[:40]}..."')
+                warnings.append(f'scene {n}: text over 90 characters: "{tx[:40]}..."')
             for prob in link_problems(tx):
-                errors.append(f'scene {i + 1}: {prob}')
+                errors.append(f'scene {n}: {prob}')
             low = clean(tx).lower()
             for b in BANNED:
                 if b in low:
-                    errors.append(f'scene {i + 1}: "{b}" reads as an income promise; remove it')
+                    errors.append(f'scene {n}: "{b}" reads as an income promise; remove it')
     if scenes:
-        if scenes[0].get('type') != 'hook':
-            errors.append('the first scene must be a hook: the first 2 seconds decide if anyone stays')
+        if scenes[0].get('type') not in FIRST:
+            errors.append('the first beat must show the hook from frame 0: team, hook, talk, slam or intro')
         if scenes[-1].get('type') != 'cta':
-            errors.append('the last scene must be a cta: one clear next step')
-    voices = {'alba', 'af_heart', 'af_bella', 'am_michael', 'am_puck', 'bf_emma'}
-    if 'voice' in spec and spec['voice'] not in voices:
-        errors.append(f'voice must be one of {sorted(voices)}')
-    spoken = 0.0
-    for i, sc in enumerate(scenes):
-        say = sc.get('say')
-        if say is None:
-            continue
-        if not isinstance(say, str) or not say.strip():
-            errors.append(f'scene {i + 1}: "say" must be a non-empty string')
-            continue
-        words = len(say.split()); need = words / 2.7 + 0.7
-        spoken += max(float(sc.get('dur', 3)) if isinstance(sc.get('dur', 3), (int, float)) else 3, need)
-        if sc.get('type') == 'hook' and words > 16:
-            errors.append(f'scene {i + 1}: the spoken hook has {words} words; it must land in about 4 seconds (14 or fewer)')
-        elif sc.get('type') == 'hook' and words > 14:
-            warnings.append(f'scene {i + 1}: the spoken hook has {words} words; 14 or fewer lands faster')
-        if re.search(r'\b(?:two|three|four|five|six|seven|eight|nine|ten|hundred|thousand)\b', say, re.I) and facts_has_numbers(spec):
-            warnings.append(f'scene {i + 1}: write numbers in "say" as digits, so they can be checked against facts')
-    if spoken:
-        rest = sum(float(sc.get('dur', 3)) for sc in scenes if sc.get('say') is None and isinstance(sc.get('dur', 3), (int, float)))
-        est = spoken + rest
-        if est > 32:
-            errors.append(f'with the voice the video runs about {est:.0f}s; shorten the "say" lines (target 15 to 25)')
-        elif est > 26:
-            warnings.append(f'with the voice the video runs about {est:.0f}s; 15 to 25 seconds is the target')
+            errors.append('the last beat must be a cta: one clear next step')
+    if 'voice' in spec and spec['voice'] not in VOICES:
+        errors.append(f'voice must be one of {sorted(VOICES)}')
     if 'theme' in spec and not (isinstance(spec['theme'], int) and not isinstance(spec['theme'], bool) and 0 <= spec['theme'] <= 3):
         errors.append('theme must be 0, 1, 2 or 3 (or left out: it rotates with the seed)')
-    if total and not (12 <= total <= 30):
-        errors.append(f'total {total:.1f}s; keep it between 15 and 25 seconds')
-    elif total and not (15 <= total <= 25):
-        warnings.append(f'total {total:.1f}s; 15 to 25 seconds is the target')
+    # estimated length: beats, stretched by the voice of each span (a "say" covers the beats after it without one)
+    est, i = 0.0, 0
+    while i < len(scenes):
+        j = i + 1
+        while j < len(scenes) and not spoken(scenes[j]):
+            j += 1
+        beats = sum(float(sc['dur']) if isinstance(sc.get('dur'), (int, float)) and not isinstance(sc.get('dur'), bool)
+                    else BASE.get(sc.get('type'), 1.5) for sc in scenes[i:j])
+        say = spoken(scenes[i])
+        voice = len(say.split()) / 3.4 + 0.2 if say else 0.0
+        est += max(beats, voice); i = j
+    for i, sc in enumerate(scenes):
+        say = spoken(sc)
+        if not say:
+            continue
+        words = len(say.split())
+        if i == 0 and words > 16:
+            errors.append(f'scene 1: the spoken hook has {words} words; it must land in about 3 seconds (10 or fewer)')
+        elif i == 0 and words > 10:
+            warnings.append(f'scene 1: the spoken hook has {words} words; 10 or fewer lands faster')
+        elif words > 16:
+            errors.append(f'scene {i + 1}: "say" has {words} words; one beat says one short thing (12 or fewer)')
+        elif words > 12:
+            warnings.append(f'scene {i + 1}: "say" has {words} words; 12 or fewer keeps the cuts fast')
+        if re.search(r'\b(?:two|three|four|five|six|seven|eight|nine|ten|hundred|thousand)\b', say, re.I) and facts_has_numbers(spec):
+            warnings.append(f'scene {i + 1}: write numbers in "say" as digits, so they can be checked against facts')
+    if scenes and est > 32:
+        errors.append(f'the video runs about {est:.0f}s; cut lines or beats (target 15 to 26)')
+    elif scenes and est > 26:
+        warnings.append(f'the video runs about {est:.0f}s; 15 to 26 seconds is the target')
+    elif scenes and est < 9:
+        warnings.append(f'the video runs about {est:.0f}s; under 10 seconds rarely tells a story')
 
     # every number on screen should come from spec["facts"] (real data) or be the day number
     facts = spec.get('facts') or {}
@@ -207,7 +259,6 @@ def main(path):
         found = []
         for tx in texts(sc):
             for m in NUM.findall(TIME.sub(' ', tx)):
-                # small plain numbers (steps, counts like "3 agents") are fine; money and bigger numbers must be real
                 if m.startswith('$') or (norm(m) or 0) > 12:
                     found.append(norm(m))
         if sc.get('type') == 'stat' and isinstance(sc.get('value'), (int, float)):
@@ -219,7 +270,7 @@ def main(path):
                 warnings.append(f'scene {i + 1}: the number {n:g} is on screen but the spec has no "facts"; add the real values you used')
             else:
                 warnings.append(f'scene {i + 1}: the number {n:g} is not in "facts"; check that it is real')
-    out = {'ok': not errors, 'seconds': round(total, 1), 'errors': errors, 'warnings': warnings}
+    out = {'ok': not errors, 'seconds': round(est, 1), 'errors': errors, 'warnings': warnings}
     print(json.dumps(out, ensure_ascii=False, indent=1))
     return 0 if not errors else 1
 

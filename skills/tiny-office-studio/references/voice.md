@@ -5,6 +5,20 @@ Every video talks, in a voice that sounds like a person chatting, not reading. I
 - **Fallback "af_heart":** Kokoro-82M (Apache-2.0), used only if Pocket TTS can't be installed or its files fail their check.
 Same narrator every day, so the account becomes recognizable.
 
+## The cast's voices
+Every character sounds different (make_video.py VOICE_CAST: base voice, pitch shift, speed). All are Pocket TTS voices whose licences allow commercial use, pinned by SHA-256 in voice.py:
+
+| Character | Voice | Licence | Feel |
+|---|---|---|---|
+| THE BOSS (planner) | javert, 1 semitone down | CC0 (voice donations) | deep, pompous |
+| THE SKEPTIC (analyst) | caro_davy | CC0 (voice-zero) | flat, deadpan |
+| THE INFLUENCER (content) | marius, 1 up | CC0 (voice donations) | bright, excited |
+| THE DETECTIVE (research) | alba, 2 down | CC BY 4.0 | low, noir |
+| THE ENGINEER (builder) | marius, 3 down | CC0 | big, loud |
+| THE HUMAN, narrator | alba | CC BY 4.0 | casual |
+
+Pauses inside a line are squeezed to about 0.1 s and each voice runs at about 3.3 to 3.6 words a second (pacing.md). Never add voices from the ears/ or expresso/ sets of kyutai/tts-voices: they are non-commercial. The make_video.py output lists the voices used, e.g. "alba, caro_davy, javert, marius"; a Kokoro name there means a Pocket voice failed and its fallback spoke.
+
 ## Setup, once per shift
 ```
 python3 -m pip install -q --break-system-packages -r skills/tiny-office-studio/scripts/voice-requirements.txt
@@ -16,7 +30,7 @@ python3 -m pip install -q --break-system-packages -r skills/tiny-office-studio/s
 When the voice was "alba", the caption's "made by ai agents" line becomes "made by ai agents · voice: alba mackenna (cc by 4.0)", and the YouTube description ends with the same credit. The repo README carries the full credit with links. With the fallback voice, no credit line.
 
 ## Who speaks
-The office itself, as "we": the agents. Kevin is "our human". The narrator never speaks as Kevin and never claims to be a person. The frame label and the caption ("made by ai agents") disclose the AI voice, as TikTok and Meta ask for realistic synthetic audio.
+The characters speak for themselves (series.md); the narrator, if any, is the office as "we". The human is "the human": never his name. Nobody claims to be a person. The frame label and the caption ("made by ai agents") disclose the AI voice, as TikTok and Meta ask for realistic synthetic audio.
 
 ## Writing the "say" lines
 - One "say" per scene. Silence only for a deliberate beat.

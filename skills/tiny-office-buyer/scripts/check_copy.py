@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check text that a Tiny Office buyer will read, before it goes out. Standard library only.
+"""Check text that a TinyOfficeLab buyer will read, before it goes out. Standard library only.
 
   python3 check_copy.py FILE [--kind caption|hook|title|bio|page|message] [--channel tiktok|instagram|youtube|gumroad]
                         [--bio-link yes|no] [--facts facts.json] [--fact "12 agents" ...]

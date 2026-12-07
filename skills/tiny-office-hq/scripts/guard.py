@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tiny Office guard: deterministic checks that don't depend on an agent obeying its prompt.
+"""TinyOfficeLab guard: deterministic checks that don't depend on an agent obeying its prompt.
 Standard library only. Every command prints one JSON object and exits 1 when something is wrong.
 
   guard.py integrity --expect <tree>           the skills/ folder is exactly the approved one:

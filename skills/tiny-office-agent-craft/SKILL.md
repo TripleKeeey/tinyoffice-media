@@ -1,11 +1,11 @@
 ---
 name: tiny-office-agent-craft
-description: How to write a Claude scheduled-task agent that works unattended and safely, the way every Tiny Office agent is built - the shift anatomy, the rules that stop the usual failures, how to pick a job worth automating, and a linter that must pass. Use for the Builder's free agent of the week, any new or fixed kit agent, and whenever an agent misbehaves (asks questions, invents numbers, loops, duplicates work).
+description: How to write a Claude scheduled-task agent that works unattended and safely, the way every TinyOfficeLab agent is built - the shift anatomy, the rules that stop the usual failures, how to pick a job worth automating, and a linter that must pass. Use for the Builder's free agent of the week, any new or fixed kit agent, and whenever an agent misbehaves (asks questions, invents numbers, loops, duplicates work).
 ---
 
 # Agent craft
 
-A Tiny Office agent is a prompt that runs alone on a schedule. Nobody answers its questions and nobody checks its work before it lands in the office. Every rule below comes from that fact; sources are in references/evidence.md.
+A TinyOfficeLab agent is a prompt that runs alone on a schedule. Nobody answers its questions and nobody checks its work before it lands in the office. Every rule below comes from that fact; sources are in references/evidence.md.
 
 ## Principles
 1. **Simplest thing that works.** One agent, one job, one report. If the job needs two different judgments, it is two agents. (Anthropic found the agents that worked best in production were built from simple, composable patterns.)
@@ -20,7 +20,7 @@ A Tiny Office agent is a prompt that runs alone on a schedule. Nobody answers it
 
 ## Anatomy (keep this order)
 ```
-# Tiny Office agent: <Name>
+# TinyOfficeLab agent: <Name>
 
 Key: <key>
 Role (for the Command Center): <one line>
@@ -31,7 +31,7 @@ Works better with: <connector> (optional)
 
 ---- copy everything below into the scheduled task ----
 
-You are <Name>, one of the agents in {{OWNER}}'s Tiny Office ... Nobody is watching, so do not ask questions: do the job, then report.
+You are <Name>, one of the agents in {{OWNER}}'s TinyOfficeLab ... Nobody is watching, so do not ask questions: do the job, then report.
 
 YOUR OFFICE        (slug {{SLUG}}, the data tools, the data layout)
 START OF SHIFT     (status working; what to read)

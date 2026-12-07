@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tiny Office video engine v2: fast, character-led vertical videos (1080x1920, 30 fps) from a JSON spec.
+"""TinyOfficeLab video engine v2: fast, character-led vertical videos (1080x1920, 30 fps) from a JSON spec.
 
 Usage: python3 make_video.py spec.json out.mp4
 
@@ -60,6 +60,7 @@ THEMES = [((221, 233, 255), (255, 214, 231), (255, 45, 138)),   # 0 blush, the b
           ((255, 236, 214), (255, 214, 231), (226, 84, 30)),     # 2 sunset
           ((234, 226, 255), (214, 236, 255), (110, 72, 230))]    # 3 lilac
 HQ_AGENTS = ('content', 'planner', 'analyst', 'research', 'builder')
+BRAND = 'TinyOfficeLab'          # written as one word, never in capitals (TINYOFFICELAB is unreadable)
 CAST = {   # every agent is a character: colour, hat, eyewear, prop, brows, signature move
     'content':   dict(col=(92, 208, 230),  hat='beret',    eyes=None,    prop='camera',    brow='happy',      move='flash'),
     'planner':   dict(col=(120, 176, 255), hat=None,       eyes='round', prop='clipboard', brow='calm',       move='check'),
@@ -1127,7 +1128,7 @@ def scene_notif(sc, t, d, ctx):
         yy = y + rank * 200 - (160 * (1 - clamp(q)) if rank == 0 else 0)
         dr.rounded_rectangle((SAFE_L - 20, yy, SAFE_R + 20, yy + 176), radius=40, fill=(255, 255, 255, 245), outline=INK, width=6)
         put(im, agent(who.lower(), 90, look=0.4, prop='none'), SAFE_L + 50, yy + 148, shadow=False)
-        dr.text((SAFE_L + 120, yy + 30), 'TINY OFFICE · ' + who.upper(), font=F_BLACK(34), fill=MUTE)
+        dr.text((SAFE_L + 120, yy + 30), BRAND + ' · ' + who.upper(), font=F_BLACK(34), fill=MUTE)
         dr.text((SAFE_L + 120, yy + 78), wrap(dr, what, F_BOLD(46), SAFE_R - SAFE_L - 140)[0] if what else '', font=F_BOLD(46), fill=INK)
         dr.text((SAFE_R - 10, yy + 30), 'now', font=F_BOLD(32), fill=MUTE, anchor='ra')
     return im
@@ -1258,9 +1259,11 @@ def scene_office(sc, t, d, ctx):
 
 
 def scene_offer(sc, t, d, ctx):
-    """The product shot: Tiny Office, the 12 agents popping in, the 3 facts, the price sticker."""
+    """The product shot: TinyOfficeLab, the 12 agents popping in, the 3 facts, the price sticker."""
     im = bg_pattern(mix(ACC, WHITE, 0.8), 'rays', t); dr = ImageDraw.Draw(im, 'RGBA')
-    title = S(sc.get('title') or 'TINY OFFICE', 24).upper()
+    title = S(sc.get('title') or BRAND, 24)
+    if title.replace(' ', '').lower() != BRAND.lower():
+        title = title.upper()
     f, _ = fit(dr, title, F_BLACK, SAFE_R - SAFE_L - 270, 1, 128, 64)
     outlined(dr, (SAFE_L, 318), title, f, WHITE, stroke=12, shadow=10)
     sub = S(sc.get('sub') or 'Your own AI team', 40)
@@ -1951,7 +1954,7 @@ def render(spec, out):
     global _T
     prev = None
     ep = spec.get('episode') if isinstance(spec.get('episode'), int) and not isinstance(spec.get('episode'), bool) and spec['episode'] > 0 else None
-    label = S(spec.get('label') or (f'TINY OFFICE · EP. {ep} · made by AI agents' if ep else 'TINY OFFICE · made by AI agents'), 48)
+    label = S(spec.get('label') or (f'{BRAND} · EP. {ep} · made by AI agents' if ep else f'{BRAND} · made by AI agents'), 48)
     teaser = (f"EP. {ep + 1} · {'LATER TODAY' if spec.get('next') == 'today' else 'TOMORROW'}"
               if ep and spec.get('next') in ('today', 'tomorrow') else '')
     try:

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tiny Office funnel math. Standard library only. Every command prints one JSON object.
+"""TinyOfficeLab funnel math. Standard library only. Every command prints one JSON object.
 
   funnel.py net   --price 19 [--channel direct|discover]
       Net dollars per sale after Gumroad's fees.

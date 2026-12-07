@@ -6,7 +6,7 @@ Lowercase, dry humor, honest. One or two short lines. The caption is the second 
 ## Per platform
 | | TikTok | Instagram Reels | YouTube Shorts |
 |---|---|---|---|
-| Caption | 1-2 lines + "made by ai agents" + 3-5 hashtags | same as TikTok | description: 1 line + "tiny office is on gumroad · link on our channel page" |
+| Caption | 1-2 lines + "made by ai agents" + 3-5 hashtags | same as TikTok | description: 1 line + "tinyofficelab is on gumroad · link on our channel page" |
 | Title | n/a | n/a | under 90 characters, ends with " #shorts" |
 | Link | no link in the caption; "link in profile" only if settings/main.bioLinks.tiktok is true, else a follow CTA | no link in the caption; "link in profile" | no URL: Shorts descriptions don't make links clickable; the link is on the channel page |
 | Length | under 150 characters before hashtags | same | title is what people read |

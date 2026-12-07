@@ -1,4 +1,4 @@
-# Tiny Office: the series (show bible)
+# TinyOfficeLab: the series (show bible)
 
 **Premise, in one line a stranger gets:** five AI agents run a real business, and on day 1 they fired the guy who built them. Their goal: $100 a day with zero human help. Every video is an episode; the jokes are invented, every number and event is real (dashboard and reports).
 
@@ -28,7 +28,7 @@ Kit agents for spotlights keep their job from kit-agents.md and get a persona: c
 3. **card**: what this agent does **for the viewer**: "FOR YOU" and 2 short bullets, the shift at the bottom. The narrator says the main one: "Your week in one report." check_spec.py refuses an intro without its card.
 
 ## Episode numbers and "next"
-- Every video is an episode, numbered in posting order: episode = 1 + the videos already posted (one per slot, not per channel). The launch video is episode 1. Put "episode" in the spec; it shows top left (TINY OFFICE · EP. N).
+- Every video is an episode, numbered in posting order: episode = 1 + the videos already posted (one per slot, not per channel). The launch video is episode 1. Put "episode" in the spec; it shows top left (TinyOfficeLab · EP. N).
 - Three videos a day, so the teaser must be right: "next": "today" when another slot posts later today, "tomorrow" after the last slot. The cta shows "EP. N+1 · LATER TODAY" or "EP. N+1 · TOMORROW" by itself; the narrator says the same ("Episode 8: later today"). check_spec.py refuses "tomorrow" when the next one comes today.
 
 ## Three slots, three kinds of episode
@@ -53,7 +53,7 @@ Every episode walks the buyer's path (tiny-office-buyer): this is for me, it wor
 2. **What it does for you**: at least one line about the viewer's own business ("Your week in one report"), usually the card.
 3. **Proof**: a real number from the dashboard, said plainly. Zero is proof too.
 4. **How easy**: "12 agents, 15-minute setup, no code" (the offer beat shows it).
-5. **The offer**: "Tiny Office", the price, "Link in profile" (or the follow cta where links don't work).
+5. **The offer**: "TinyOfficeLab", the price, "Link in profile" (or the follow cta where links don't work).
 The jokes carry the viewer between these five; they never replace them.
 
 ## Continuity

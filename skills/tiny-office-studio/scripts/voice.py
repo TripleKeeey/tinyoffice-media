@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Natural voice-over for Tiny Office videos, made on this machine for free.
+"""Natural voice-over for TinyOfficeLab videos, made on this machine for free.
 
 Engine 1 (the brand voice): Kyutai Pocket TTS, 100M parameters, runs on CPU. Code MIT, weights
 CC BY 4.0. Voice "alba": casual dialogue recorded by voice actor Alba MacKenna, CC BY 4.0.
@@ -92,6 +92,7 @@ def speakable(text):
     t = str(text)
     t = re.sub(r'https?://\S+|www\.\S+', '', t)                      # links never belong in speech
     t = re.sub(r'#(\w+)', r'\1', t)                                  # hashtags: just the word
+    t = re.sub(r'(?i)\btiny\s*office\s*lab\b', 'Tiny Office Lab', t)  # the brand is written as one word, said as three
     t = re.sub(r'\$(' + NUM + r')\s*[kK]\b', lambda m: f'{m.group(1)} thousand dollars', t)
     t = re.sub(r'\$1(?![\d,.])', '1 dollar', t)
     t = re.sub(r'\$(' + NUM + ')', r'\1 dollars', t)

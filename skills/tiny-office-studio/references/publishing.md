@@ -17,7 +17,7 @@ Buffer has no upload endpoint: a video must sit at a public URL that Buffer can 
 2. Attach it: add_repo with that owner, repo "tinyoffice-media", access "push". Run the clone command it returns, with `--depth 1` added (only the newest commit is needed; it keeps the clone fast as old videos pile up in the history).
 3. In the clone:
    ```bash
-   git config user.name "Tiny Office agents"; git config user.email "agents@tinyoffice.invalid"
+   git config user.name "TinyOfficeLab agents"; git config user.email "agents@tinyoffice.invalid"
    mkdir -p videos
    cp /path/to/YYYY-MM-DD-<slot>.mp4 /path/to/YYYY-MM-DD-<slot>.json videos/
    # keep the repo small: Buffer has fetched anything older than 7 days

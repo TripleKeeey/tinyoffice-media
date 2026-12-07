@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lint a Tiny Office agent file before it ships (the Builder's free agent of the week, or a kit agent).
+"""Lint a TinyOfficeLab agent file before it ships (the Builder's free agent of the week, or a kit agent).
 Usage: python3 check_agent.py agents/free-02-<key>.md
 Prints JSON {"ok", "errors", "warnings", "words"}; exit 1 on errors.
 Checks the shift anatomy, the safety rules every unattended agent needs, the buyer's placeholders,
@@ -30,8 +30,8 @@ def main(path):
     except Exception as e:
         print(json.dumps({'ok': False, 'errors': [f'cannot read: {type(e).__name__}'], 'warnings': []})); return 1
     lines = text.splitlines()
-    if not lines or not re.match(r'# Tiny Office agent: \S', lines[0]):
-        errors.append('first line must be "# Tiny Office agent: <Name>"')
+    if not lines or not re.match(r'# TinyOfficeLab agent: \S', lines[0]):
+        errors.append('first line must be "# TinyOfficeLab agent: <Name>"')
     key = re.search(r'(?m)^Key: ([a-z0-9-]{2,40})$', text)
     if not key:
         errors.append('header needs "Key: <lowercase-key>"')

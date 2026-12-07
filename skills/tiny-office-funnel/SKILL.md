@@ -1,9 +1,9 @@
 ---
 name: tiny-office-funnel
-description: The Tiny Office sales funnel from video view to Gumroad sale. Stages, where links work on each platform, what we can and can't measure, the math to the daily goal, and how to tell a real leak from noise. Use when writing a CTA, planning goals, reading the week's numbers, deciding what to fix next, or when sales don't match views.
+description: The TinyOfficeLab sales funnel from video view to Gumroad sale. Stages, where links work on each platform, what we can and can't measure, the math to the daily goal, and how to tell a real leak from noise. Use when writing a CTA, planning goals, reading the week's numbers, deciding what to fix next, or when sales don't match views.
 ---
 
-# Tiny Office: the funnel
+# TinyOfficeLab: the funnel
 
 One number matters: net dollars a day, with $100 as the floor. This skill turns that number into what each stage must deliver, finds the stage that leaks, and stops us from reacting to noise.
 

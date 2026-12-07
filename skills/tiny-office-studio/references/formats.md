@@ -32,7 +32,7 @@ Characters, voices, episode numbers, comedy and guardrails: series.md. Pacing an
 | intro | agent, name, tag, num, from (left/right) | the film-style entrance; always followed by that agent's card |
 | moment | agent, action, text | the agent in action: flash, post, check, alarm, chart, stamp, magnify, tabs, hammer, ship, type, mail, coins, megaphone |
 | card | agent, items (2-3, "for you"), role, foot · or no agent: name, role, items [[agent, what]] (team card) | what an agent does for the viewer |
-| offer | price, items (3 facts), title, sub | the product shot: Tiny Office, 12 agents popping in, the price sticker |
+| offer | price, items (3 facts), title, sub | the product shot: TinyOfficeLab, 12 agents popping in, the price sticker |
 | slam | text (24 chars max), sub, bg pink/ink/light | one huge number or word |
 | stat | label, value, prefix, suffix, note, bar | a real number |
 | cta | title, sub, agents (kicker comes from episode/next) | always last |
@@ -52,7 +52,7 @@ Spec fields: "seed", "episode", "next" ("today" or "tomorrow"), "facts" (every r
   {"type": "talk", "agent": "planner", "to": "human", "react": "flat", "line": "Inbox reads it. You read one summary."},
   {"type": "moment", "agent": "inbox", "action": "mail", "say": "Here's the trick. One Claude agent reads your email at 7."},
   {"type": "code", "title": "Steal the order", "lines": ["Every day at 7:00 AM:", "- read the last 24 hours of email", "- sort: reply / FYI / can wait", "- draft replies, never send"]},
-  {"type": "offer", "price": "$19", "say": "It's 1 of 12 agents in Tiny Office. 15-minute setup."},
+  {"type": "offer", "price": "$19", "say": "It's 1 of 12 agents in TinyOfficeLab. 15-minute setup."},
   {"type": "talk", "agent": "human", "to": "planner", "line": "Can I at least read the summary?"},
   {"type": "talk", "agent": "planner", "to": "human", "react": "smirk", "line": "Out loud. To me."},
   {"type": "cta", "title": "Try the team: *$19*", "sub": "Link in profile", "agents": ["planner", "inbox"], "say": "Link in profile. Episode 11: later today."}]}
@@ -69,7 +69,7 @@ Spec fields: "seed", "episode", "next" ("today" or "tomorrow"), "facts" (every r
   {"type": "card", "agent": "inbox", "items": ["Sorts your email every morning", "Drafts replies, never sends"], "foot": "Daily · 7:00 AM", "say": "Sorts your email. Drafts your replies. You just decide."},
   {"type": "talk", "agent": "human", "to": "inbox", "line": "Can I see my email?"},
   {"type": "talk", "agent": "inbox", "to": "human", "react": "flat", "line": "Request denied."},
-  {"type": "offer", "price": "$19", "say": "He's 1 of 12 agents in Tiny Office. 15-minute setup."},
+  {"type": "offer", "price": "$19", "say": "He's 1 of 12 agents in TinyOfficeLab. 15-minute setup."},
   {"type": "cta", "title": "12 agents like this: *$19*", "sub": "Link in profile", "agents": ["inbox", "planner"], "say": "19 dollars, link in profile. Episode 12: later today."}]}
 ```
 
@@ -84,7 +84,7 @@ Spec fields: "seed", "episode", "next" ("today" or "tomorrow"), "facts" (every r
   {"type": "notif", "items": [["content", "3 videos posted"], ["analyst", "2 sales logged"], ["research", "Found a new hook"]], "say": "Meanwhile: 3 videos, 2 sales, 1 new hook."},
   {"type": "slam", "text": "$38", "sub": "in 4 days", "bg": "pink", "say": "38 dollars so far. Goal: 100 a day."},
   {"type": "talk", "agent": "analyst", "to": "content", "react": "smirk", "line": "Not a trend yet."},
-  {"type": "offer", "price": "$19", "say": "Want this team for your business? Tiny Office: 12 agents, 15-minute setup."},
+  {"type": "offer", "price": "$19", "say": "Want this team for your business? TinyOfficeLab: 12 agents, 15-minute setup."},
   {"type": "talk", "agent": "builder", "to": "planner", "line": "Tomorrow I build a meetings agent."},
   {"type": "cta", "title": "Will the boss *survive* it?", "sub": "Link in profile", "agents": ["planner", "builder"], "say": "Link in profile. Episode 13: tomorrow."}]}
 ```

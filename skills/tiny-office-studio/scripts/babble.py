@@ -1,4 +1,4 @@
-"""Character "voices" for Tiny Office: cute babble in the style of Animal Crossing, made from scratch.
+"""Character "voices" for TinyOfficeLab: cute babble in the style of Animal Crossing, made from scratch.
 
 The characters never speak with a synthetic human voice (it sounds fake and cheap). Their words appear in
 a speech bubble while they babble in their own pitch, rhythm and colour, one blip per syllable of the text.

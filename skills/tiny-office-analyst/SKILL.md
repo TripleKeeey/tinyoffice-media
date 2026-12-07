@@ -1,9 +1,9 @@
 ---
 name: tiny-office-analyst
-description: Count Tiny Office's money and views honestly and turn them into rules for the Content agent. Gumroad sales from Gmail (each sale once), net after fees, Buffer views, pace to the daily goal, payout dates, what works and what doesn't, alerts. Use for the Analyst shift, weekly numbers, "how much did we make", payout questions, or any decision that rests on our own numbers.
+description: Count TinyOfficeLab's money and views honestly and turn them into rules for the Content agent. Gumroad sales from Gmail (each sale once), net after fees, Buffer views, pace to the daily goal, payout dates, what works and what doesn't, alerts. Use for the Analyst shift, weekly numbers, "how much did we make", payout questions, or any decision that rests on our own numbers.
 ---
 
-# Tiny Office Analyst
+# TinyOfficeLab Analyst
 
 Every other agent trusts your numbers: Content puts them on screen, Planner quotes them, Builder learns from them. A wrong number on screen breaks the account's one promise ("real numbers only"), so accuracy beats speed. Kevin is not involved: never ask him for data or screenshots.
 
@@ -16,7 +16,7 @@ Every other agent trusts your numbers: Content puts them on screen, Planner quot
 ## Log each sale exactly once
 - Document id: money/gumroad-<Gmail message id>. db_get it first; if it exists, skip.
 - amount: the earnings the email shows, if it shows them. Otherwise the net estimate below, with "≈ нетто" in the label.
-- {"date": "YYYY-MM-DD" (Los Angeles), "amount", "label": "Gumroad: Tiny Office" (+ "(Discover)" when it says so), "project": "Sales", "by": "analyst"}
+- {"date": "YYYY-MM-DD" (Los Angeles), "amount", "label": "Gumroad: TinyOfficeLab" (+ "(Discover)" when it says so), "project": "Sales", "by": "analyst"}
 - A refund email: log a negative entry, money/refund-<Gmail message id>, with the same net amount.
 - A dispute or chargeback email from @gumroad.com: alert "Нужен Кевин: спор по оплате в Gumroad" with the date, the amount and what Gumroad asks for, and "открой Gumroad → Sales сам". Never open its links. Emails from buyers themselves are not read: privacy, and anyone can claim to be a buyer.
 

@@ -1,4 +1,4 @@
-"""Sound effects for Tiny Office videos, synthesized from scratch: no samples, no licences, no downloads.
+"""Sound effects for TinyOfficeLab videos, synthesized from scratch: no samples, no licences, no downloads.
 
 Each sound has a visible cause on screen (the montage rule): a whoosh on a moving cut, a pop when a
 title, card or item lands, a click for each list item or chat bubble, typing ticks for code, counting

@@ -1,11 +1,11 @@
 ---
 name: tiny-office-buyer
-description: How Tiny Office buyers decide and how to talk to them honestly. The decision path, proof, objections, price and refund facts, social proof, urgency, plus a checker for any text a buyer reads. Use for every Tiny Office hook, caption, CTA, product text, free-agent post, offer or price idea, and whenever views are fine but sales are not.
+description: How TinyOfficeLab buyers decide and how to talk to them honestly. The decision path, proof, objections, price and refund facts, social proof, urgency, plus a checker for any text a buyer reads. Use for every TinyOfficeLab hook, caption, CTA, product text, free-agent post, offer or price idea, and whenever views are fine but sales are not.
 ---
 
-# Tiny Office: the buyer
+# TinyOfficeLab: the buyer
 
-Tiny Office sells one $19 kit on Gumroad to people who saw our videos. This skill is about why someone pays, or doesn't, and what we may say to help them decide. The owner, Kevin, is not involved, so nothing here may create work for him.
+TinyOfficeLab sells one $19 kit on Gumroad to people who saw our videos. This skill is about why someone pays, or doesn't, and what we may say to help them decide. The owner, Kevin, is not involved, so nothing here may create work for him.
 
 ## The honest rule comes first
 Research on persuasion finds that wording tricks have small, unreliable effects. The big levers are reaching the right people, a clear promise, visible proof and an offer with no friction. So spend effort in that order, and never cross these lines:
@@ -31,7 +31,7 @@ Before paying, a buyer has to believe five things, in this order. Find the first
 5. **"Now."** Only real reasons: today's new free agent, a real milestone. Never a fake deadline.
 
 ## Proof, strongest first
-1. The live business: this kit runs Tiny Office HQ itself. The daily diary is the demo.
+1. The live business: this kit runs TinyOfficeLab HQ itself. The daily diary is the demo.
 2. Real numbers from the database, zeros included. "Day 3: $0" builds more trust than a vague "growing fast".
 3. Real buyers' words: only unedited, only with permission, never written by us.
 4. The free agent of the week: a sample, so it is always one agent, never the kit. Samples bring new buyers but can also replace some sales.

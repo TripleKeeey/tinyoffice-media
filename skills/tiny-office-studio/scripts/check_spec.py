@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check a Tiny Office video spec before rendering.
+"""Check a TinyOfficeLab video spec before rendering.
 
 Usage: python3 check_spec.py spec.json
 Prints JSON: {"ok": bool, "seconds": float, "errors": [...], "warnings": [...]}
@@ -238,10 +238,10 @@ def main(path):
     if scenes and not any(re.search(r'\bai\b|agent', x, re.I) for x in first_says):
         errors.append('the narrator must say what this is in the first 2 beats: a "say" that mentions the AI agents (a cold viewer needs the premise at once)')
 
-    # the offer: every video says what Tiny Office is, one thing it does for the viewer, and how to try it
+    # the offer: every video says what TinyOfficeLab is, one thing it does for the viewer, and how to try it
     alltext = ' '.join(tx for sc in scenes for tx in texts(sc)).lower()
-    if scenes and not re.search(r'tiny office|12 agents|your (own )?(ai )?(office|team)|the (same )?team', alltext):
-        errors.append('no beat says what we sell: name Tiny Office, "12 agents" or "the same team for your business" at least once')
+    if scenes and not re.search(r'tinyofficelab|tiny office|12 agents|your (own )?(ai )?(office|team)|the (same )?team', alltext):
+        errors.append('no beat says what we sell: name TinyOfficeLab, "12 agents" or "the same team for your business" at least once')
     if scenes and not re.search(r'\byour\b|\bfor you\b', alltext):
         errors.append('no beat speaks to the viewer: one line must say what an agent does for *your* business')
     if scenes and not re.search(r'link in profile|follow for|try (it|the team)|\$\d', alltext):

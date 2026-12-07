@@ -1,4 +1,4 @@
-# Hooks and retention for Tiny Office videos
+# Hooks and retention for TinyOfficeLab videos
 
 The first 3 seconds decide whether anyone sees the rest, so the hook gets the most work. Adapted for our animated, music-only videos from Kevin's research skill for TikTok scripts; sources and grades are in evidence.md.
 

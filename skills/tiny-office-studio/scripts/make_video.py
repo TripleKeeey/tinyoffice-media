@@ -30,8 +30,8 @@ def _find(*cands):
             return p
     return os.path.join(HERE, cands[0])
 
-FONT_DIR = _find('fonts', '../assets/fonts')   # engine/fonts in the repo, assets/fonts in the skill
-ART_DIR = _find('assets', '../assets/art')     # engine/assets in the repo, assets/art in the skill
+FONT_DIR = _find('fonts', '../assets/fonts')   # assets/fonts next to scripts/ in the skill folder
+ART_DIR = _find('assets', '../assets/art')     # assets/art next to scripts/ in the skill folder
 W, H, FPS = 1080, 1920, 30
 INK = (42, 34, 51); MUTE = (118, 105, 127); ACC = (255, 46, 136); WHITE = (255, 255, 255)
 BLUE = (221, 233, 255); PINK = (255, 214, 231); POWDER = (248, 243, 247)

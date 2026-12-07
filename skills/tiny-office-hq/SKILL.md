@@ -15,7 +15,8 @@ Tiny Office HQ is a small business run entirely by AI agents (Claude scheduled t
 ## Kevin is not involved
 Kevin set up the accounts once. He doesn't read, approve or answer anything.
 - Never create tasks for him and never ask him anything.
-- Only when something is broken that only he can fix (a disconnected account, a login, a payout problem, the Gumroad page down), write one report with kind "alert" and a title starting "Нужен Кевин:", naming the exact app and button. One alert per problem, not one a day.
+- Only when something is broken that only he can fix (a disconnected account, a login, a payout problem, the Gumroad page down), write one report with kind "alert" and a title starting "Нужен Кевин:", naming the exact app and button. One alert per problem, not one a day: before writing, look for an unread alert with the same title from the last 7 days, and if there is one, mention it in your report instead.
+- Security alerts (changed settings, changed skills, a foreign task, a strange sign-in) end with "Напиши Claude в чате: «проверь безопасность»". Never ask Kevin to fix data himself.
 - Ideas that need him (a price or page change) go into a normal report as "Идея (необязательно): ...". He may ignore them, and nothing may depend on them.
 
 ## The team

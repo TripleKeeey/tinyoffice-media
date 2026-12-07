@@ -9,7 +9,9 @@ check_spec.py enforces the plan before rendering; check_dynamics.py measures the
 4. **No dead air.** The engine squeezes pauses to about 0.1 s and speeds each voice to about 3.3 to 3.6 words a second. Not faster: past a point fast speech stops helping.
 5. **Captions word by word.** 2 or 3 words, white with an ink outline, the active word pink. Hidden on intro and slam beats, where the words are already huge.
 6. **The camera never stops.** A push in or out on every beat, a punch on *starred* words, a shake on slams and impacts. Cuts land on the music's eighth-note grid. Transitions: hard cuts inside dialogue and intros, whip and zoom between scenes, a flash into a slam or an intro.
-7. **15 to 26 seconds.** The series is fast, not long.
+7. **Episodes 20 to 35 seconds; the team pilot up to 45.** Fast, not long: a cut about every second, and every beat earns its place.
+8. **Hero entrances.** An intro is a burst in from the side (0.3 s, motion trail, speed lines), a hit on landing (shake, burst ring, sound), then the name slams in under the character. Never cover the face.
+9. **Talk, then narrate.** A bubble beat ends the narrator's line, so voices never overlap; the bubble stays up until it can be read.
 
 ## Evidence
 

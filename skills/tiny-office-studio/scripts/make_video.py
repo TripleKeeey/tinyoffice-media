@@ -87,10 +87,10 @@ VOICE_CAST = {   # (pocket voice, semitones, tempo): every character sounds diff
 ACTION_PROP = {'flash': 'camera', 'post': 'phone', 'check': 'clipboard', 'alarm': 'stopwatch', 'chart': 'chart',
                'stamp': None, 'magnify': 'magnifier', 'tabs': 'magnifier', 'hammer': 'hammer', 'ship': 'box',
                'type': 'phone', 'mail': 'envelope', 'coins': 'coin', 'megaphone': 'megaphone'}
-TYPES = ('team', 'hook', 'talk', 'intro', 'moment', 'card', 'slam', 'list', 'check', 'notif', 'stat', 'code', 'chat', 'office', 'cta')
-BASE_DUR = {'team': 1.9, 'hook': 1.8, 'talk': 1.2, 'intro': 0.9, 'moment': 0.75, 'card': 1.5, 'slam': 0.9, 'list': 2.0, 'check': 1.8,
+TYPES = ('offer', 'team', 'hook', 'talk', 'intro', 'moment', 'card', 'slam', 'list', 'check', 'notif', 'stat', 'code', 'chat', 'office', 'cta')
+BASE_DUR = {'offer': 3.0, 'team': 1.9, 'hook': 1.8, 'talk': 1.2, 'intro': 1.15, 'moment': 0.9, 'card': 1.5, 'slam': 0.9, 'list': 2.0, 'check': 1.8,
             'notif': 1.8, 'stat': 1.6, 'code': 2.2, 'chat': 2.0, 'office': 1.3, 'cta': 1.9}
-NO_CAPTIONS = ('intro', 'slam')
+NO_CAPTIONS = ('intro', 'slam', 'offer')
 
 
 # ---------------- basics ----------------
@@ -440,6 +440,15 @@ def _human(d, cx, base, u, ol, look, blink, mouth, arm_l, arm_r, prop):
             d.arc((hx + 16 * u, hy - 20 * u, hx + 30 * u, hy - 6 * u), 270, 90, fill=INK, width=max(2, int(3 * u)))
     d.rounded_rectangle((cx - 40 * u, base - 56 * u, cx + 40 * u, base + 2 * u), radius=int(18 * u), fill=shirt, outline=INK, width=int(ol))
     d.rectangle((cx - 7 * u, base - 62 * u, cx + 7 * u, base - 52 * u), fill=skin)
+    if prop == 'box':                                  # fired: carrying his things in a box
+        bx, by = cx, base - 14 * u
+        d.ellipse((bx + 2 * u, by - 62 * u, bx + 26 * u, by - 34 * u), fill=(110, 190, 120), outline=INK, width=max(2, int(2 * u)))
+        d.line([(bx + 14 * u, by - 36 * u), (bx + 14 * u, by - 22 * u)], fill=(80, 140, 90), width=max(2, int(3 * u)))
+        d.rounded_rectangle((bx - 22 * u, by - 46 * u, bx - 6 * u, by - 26 * u), radius=int(3 * u), fill=WHITE, outline=INK, width=max(2, int(2 * u)))
+        d.rectangle((bx - 36 * u, by - 30 * u, bx + 36 * u, by + 12 * u), fill=(206, 162, 112), outline=INK, width=int(ol))
+        d.line([(bx - 36 * u, by - 20 * u), (bx + 36 * u, by - 20 * u)], fill=INK, width=max(2, int(2 * u)))
+        for side in (-1, 1):
+            d.ellipse((bx + side * 36 * u - 8 * u, by - 18 * u, bx + side * 36 * u + 8 * u, by - 2 * u), fill=skin, outline=INK, width=max(2, int(1.5 * u)))
     d.ellipse((cx - 28 * u, base - 122 * u, cx + 28 * u, base - 56 * u), fill=skin, outline=INK, width=int(ol))
     d.chord((cx - 29 * u, base - 126 * u, cx + 29 * u, base - 84 * u), 180, 360, fill=hair)
     ey = base - 92 * u
@@ -593,17 +602,54 @@ def _who(v):
     return v if (v in CAST or v == 'human') else None
 
 
+def bubble(im, text, cx, head_y, t, reveal, side='L', top_limit=300):
+    """Speech bubble above a character's head. The text types on while the character babbles (reveal 0..1)."""
+    text = S(text, 60)
+    if not text or t < 0:
+        return
+    dr0 = ImageDraw.Draw(im)
+    f, lines = fit(dr0, text, F_BLACK, 780, 2, 72, 46)
+    lh = f.size * 1.12
+    bw = int(max(dr0.textlength(l, font=f) for l in lines) + 96)
+    bh = int(len(lines) * lh + 64)
+    bottom = max(top_limit + bh, head_y - 46)
+    top = bottom - bh
+    x0 = int(clamp(cx - bw / 2 + (90 if side == 'L' else -90), 40, W - 150 - bw))
+    tail_x = clamp(cx + (40 if side == 'L' else -40), x0 + 60, x0 + bw - 60)
+    lay = Image.new('RGBA', (bw + 30, bh + 90), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    d.rounded_rectangle((10, 16, bw + 10, bh + 16), radius=44, fill=INK)                      # shadow
+    tx = tail_x - x0
+    d.polygon([(tx - 34, bh - 4), (tx + 26, bh - 4), (tx + (-8 if side == 'L' else 8), bh + 70)], fill=INK)
+    d.rounded_rectangle((0, 0, bw, bh), radius=44, fill=WHITE, outline=INK, width=8)
+    d.polygon([(tx - 26, bh - 12), (tx + 18, bh - 12), (tx + (-6 if side == 'L' else 6), bh + 56)], fill=WHITE)
+    d.line([(tx - 30, bh - 6), (tx + (-6 if side == 'L' else 6), bh + 56), (tx + 22, bh - 6)], fill=INK, width=8)
+    shown = int(round(len(text) * clamp(reveal)))
+    left = shown
+    for i, ln in enumerate(lines):
+        part = ln[:max(0, left)]; left -= len(ln) + 1
+        if part:
+            d.text((48, 30 + i * lh), part, font=f, fill=INK)
+    k = back(t / 0.16, 1.8)
+    s = clamp(k, 0.05, 1.12)
+    if abs(s - 1) > 0.01:
+        lay = lay.resize((max(1, int(lay.width * s)), max(1, int(lay.height * s))), Image.BILINEAR)
+    px = int(x0 + tx - tx * s); py = int(top + (bh + 56) - (bh + 56) * s)
+    im.paste(lay, (px, py), lay)
+
+
 def scene_talk(sc, t, d, ctx):
-    """Two characters, one talking: shot and reverse shot, like a sitcom. The talker's mouth follows its voice."""
+    """Two characters in the office, one talking: shot and reverse shot, like a sitcom.
+    The talker's words appear in a bubble while it babbles (babble.py); the title, if any, is the frame-0 hook."""
     spk = _who(sc.get('agent')) or 'planner'
     lis = _who(sc.get('to'))
     im = bg_light(); dr = ImageDraw.Draw(im, 'RGBA')
     title = S(sc.get('title'), 90)
+    line = S(sc.get('line'), 60) if not title else ''
     ty = 0
     if title:
-        f, _ = fit(dr, title.replace('*', ''), F_BLACK, SAFE_R - SAFE_L, 2, 100, 64)
-        ty = marked_title(dr, title, f, SAFE_L, 350, SAFE_R - SAFE_L, t if not ctx['first'] else t + 0.35)
-    else:
+        f, _ = fit(dr, title.replace('*', ''), F_BLACK, SAFE_R - SAFE_L, 3, 104, 64)
+        ty = marked_title(dr, title, f, SAFE_L, 300, SAFE_R - SAFE_L, t if not ctx['first'] else t + 0.35)
+    elif not line:
         dr.rounded_rectangle((600, 330, 960, 640), radius=26, fill=(196, 228, 255), outline=INK, width=7)
         cx = 560 + ((_T * 50) % 460)
         dr.ellipse((cx - 70, 420, cx + 30, 470), fill=WHITE); dr.ellipse((cx - 30, 400, cx + 50, 460), fill=WHITE)
@@ -616,16 +662,18 @@ def scene_talk(sc, t, d, ctx):
     sx, lx = (390, 820) if s_side == 'L' else (700, 270)
     lvl = ctx['talk'](spk)
     react = sc.get('react') if sc.get('react') in ('open', 'grin', 'smirk', 'flat', 'smile') else None
+    hprop = sc.get('prop') if sc.get('prop') in ('mug', 'box') else 'mug'
     if lis:
         hh = 330 if lis == 'human' else 380
         jump = 0.12 * math.exp(-t * 8) * math.cos(t * 30) if react == 'open' else 0.0
         put(im, agent(lis, hh, look=-0.9 if s_side == 'R' else 0.9, blink=blink_at(t, 5), mouth=react, squash=jump,
-                      arm_l=20, arm_r=20 if lis != 'human' else 25, prop='mug' if lis == 'human' else 'none'), lx, 1080)
+                      arm_l=20, arm_r=20 if lis != 'human' else 25, prop=hprop if lis == 'human' else 'none'), lx, 1080)
     sh = 470 if spk == 'human' else 540
-    if title and ty > 560:
-        sh = int(sh * 0.86)
+    if title and ty > 600:
+        sh = int(sh * max(0.62, 1 - (ty - 600) / 700))
     put(im, agent(spk, sh, look=0.8 if s_side == 'L' else -0.8, blink=blink_at(t, 1), mouth=lvl if lvl > 0.04 else (react or 'smile'),
-                  squash=0.025 * math.sin(t * 7), arm_l=20 + 25 * lvl, arm_r=40 + 90 * lvl, prop='none' if spk != 'human' else 'mug'), sx, 1160)
+                  squash=0.025 * math.sin(t * 7) + 0.05 * lvl, arm_l=20 + 25 * lvl, arm_r=40 + 90 * lvl,
+                  prop='none' if spk != 'human' else hprop), sx, 1160)
     dr.rounded_rectangle((-40, 1040, W + 40, 1200), radius=30, fill=(226, 184, 140), outline=INK, width=8)
     dr.rounded_rectangle((420, 990, 660, 1050), radius=10, fill=INK)
     nick = S(sc.get('nick') or NICK.get(spk, spk.upper()), 22)       # a nameplate on the desk
@@ -634,6 +682,9 @@ def scene_talk(sc, t, d, ctx):
     col = CAST[spk]['col'] if spk in CAST else (96, 132, 204)
     dr.rounded_rectangle((x0, 1072, x0 + w, 1146), radius=14, fill=col, outline=INK, width=6)
     dr.text((x0 + w / 2, 1109), nick, font=f2, fill=INK, anchor='mm')
+    if line:
+        head = 1160 - sh - (0.12 * sh if spk in CAST and CAST[spk]['hat'] else 0)
+        bubble(im, line, sx, head, t - 0.05, ctx['reveal'](t), side=s_side)
     return im
 
 
@@ -664,38 +715,60 @@ def scene_hook(sc, t, d, ctx):
 
 
 def scene_intro(sc, t, d, ctx):
+    """Film-style hero intro: the character bursts in from the side, lands with a hit, and its name slams in
+    BELOW it, so the face always stays clear."""
     key = sc.get('agent') if sc.get('agent') in CAST else 'content'
-    c = CAST[key]; land = 0.13
-    if t < land:
-        im = bg_pattern(mix(c['col'], WHITE, 0.45), 'stripes', t, speed=900)
-        x = 540 + 700 * (1 - ease(t / land))
-        for g in (2, 1):   # speed trail
-            put(im, agent(key, 640, arm_l=60, arm_r=60, squash=-0.12, mouth='open'), x + g * 120, 1150, alpha=0.18 * (3 - g), shadow=False)
-        put(im, agent(key, 640, arm_l=60, arm_r=60, squash=-0.12, mouth='open'), x, 1150)
-        return im
-    tl = t - land
-    im = bg_pattern(mix(c['col'], INK, 0.18), 'rays' if ctx['index'] % 2 else 'dots', tl)
-    sq = 0.14 * math.exp(-tl * 10) * math.cos(tl * 34)
-    put(im, agent(key, 640, squash=round(sq, 2), arm_l=34, arm_r=150, mouth='grin', ps=1.0, look=-0.3, sticker=True), 540, 1150, tilt=-4)
+    c = CAST[key]
+    side = sc.get('from') if sc.get('from') in ('left', 'right') else ('left' if ctx['intro_n'] % 2 == 0 else 'right')
+    sgn = -1 if side == 'left' else 1
+    T0, HIT = 0.05, 0.38
+    HCH, FEET, X = 560, 1000, 540
+    im = bg_pattern(mix(c['col'], INK, 0.18), 'rays' if ctx['intro_n'] % 2 else 'dots', t)
     dr = ImageDraw.Draw(im, 'RGBA')
+    if t < HIT:
+        q = (t - T0) / (HIT - T0)
+        for k in range(9):                                    # speed lines on the trailing side
+            yy = 420 + k * 68
+            ln = 240 + 160 * ((k * 37) % 5) / 5
+            xs = X + sgn * (260 + ((k * 53) % 7) * 30) + sgn * W * (1 - back(max(q, 0.0), 1.2))
+            dr.line([(xs, yy), (xs + sgn * ln, yy)], fill=(255, 255, 255, 170), width=10)
+        pose = dict(arm_l=80, arm_r=80, squash=-0.12, mouth='open', prop='none')
+        for g, a in ((3, 0.14), (2, 0.24), (1, 0.38)):        # motion trail
+            qg = (t - 0.03 * g - T0) / (HIT - T0)
+            if qg > 0:
+                put(im, agent(key, HCH, **pose), X + sgn * W * (1 - back(qg, 1.2)), FEET, tilt=-sgn * 12, alpha=a, shadow=False)
+        if q > 0:
+            put(im, agent(key, HCH, **pose), X + sgn * W * (1 - back(q, 1.2)), FEET, tilt=-sgn * 12 * (1 - clamp(q)))
+    else:
+        tl = t - HIT
+        if tl < 0.32:
+            r = 140 + 800 * ease(tl / 0.32); a = int(210 * (1 - tl / 0.32))
+            dr.ellipse((X - r, 700 - r, X + r, 700 + r), outline=(255, 255, 255, a), width=34)
+        sq = 0.16 * math.exp(-tl * 9) * math.cos(tl * 30)
+        lvl = ctx['talk'](key)
+        bob = 6 * math.sin(tl * 5)
+        put(im, agent(key, HCH, squash=sq, arm_l=30, arm_r=150, mouth=lvl if lvl > 0.04 else 'grin', ps=1.0,
+                      look=0.0, blink=blink_at(t, 4), sticker=True), X, FEET + bob)
     num = S(sc.get('num'), 10)
     if num:
-        pill(dr, SAFE_L, 300, 'AGENT ' + num, F_BLACK(40), INK, WHITE, padx=26)
-    name = S(sc.get('name') or key.upper(), 16).upper()
-    k = back(tl / 0.16, 2.2)
-    size = int(fit(dr, name, F_BLACK, SAFE_R - SAFE_L, 1, 230, 110)[0].size * (1 + 0.45 * (1 - k)))
-    f = F_BLACK(size)
-    layer = Image.new('RGBA', (W, 420), (0, 0, 0, 0)); ld = ImageDraw.Draw(layer)
-    outlined(ld, (W / 2, 210), name, f, WHITE, stroke=14, anchor='mm', shadow=14)
-    layer = layer.rotate(4, resample=Image.BICUBIC)
-    im.paste(layer, (0, 330), layer)
-    tag = S(sc.get('tag'), 40)
-    if tag and tl > 0.18:
-        kk = ease((tl - 0.18) / 0.2)
-        f2 = F_BLACK(50); w = dr.textlength(tag, font=f2) + 70
-        x = (W - w) / 2 - 300 * (1 - kk)
-        dr.rounded_rectangle((x, 670, x + w, 766), radius=48, fill=WHITE, outline=INK, width=6)
-        dr.text((x + 35, 718), tag, font=f2, fill=INK, anchor='lm')
+        pill(dr, SAFE_L, 336, 'AGENT ' + num, F_BLACK(40), INK, WHITE, padx=26)
+    if t >= HIT:
+        tl = t - HIT
+        name = S(sc.get('name') or NICK.get(key, key.upper()), 16).upper()
+        k = back(tl / 0.16, 2.0)
+        base = fit(dr, name, F_BLACK, SAFE_R - SAFE_L + 40, 1, 190, 100)[0].size
+        f = F_BLACK(int(base * (1 + 0.5 * (1 - clamp(k, 0, 1.2)))))
+        layer = Image.new('RGBA', (W, 380), (0, 0, 0, 0)); ld = ImageDraw.Draw(layer)
+        outlined(ld, (W / 2 - 30, 190), name, f, WHITE, stroke=14, anchor='mm', shadow=14)
+        layer = layer.rotate(-3, resample=Image.BICUBIC)
+        im.paste(layer, (0, 930), layer)
+        tag = S(sc.get('tag') or (key + ' agent'), 32).upper()
+        if tl > 0.12:
+            kk = ease((tl - 0.12) / 0.18)
+            f2 = F_BLACK(48); w = dr.textlength(tag, font=f2) + 70
+            x = (W - w) / 2 - 30 + sgn * 320 * (1 - kk)
+            dr.rounded_rectangle((x, 1268, x + w, 1360), radius=46, fill=WHITE, outline=INK, width=7)
+            dr.text((x + 35, 1314), tag, font=f2, fill=INK, anchor='lm')
     return im
 
 
@@ -876,72 +949,83 @@ def scene_moment(sc, t, d, ctx):
 
 
 def scene_card(sc, t, d, ctx):
+    """What the agent does for YOU: name, the 'for you' list, the shift. The face stays visible at the top right."""
+    dr0 = ImageDraw.Draw(Image.new('RGB', (8, 8)))
     team = sc.get('agent') not in CAST
     key = sc.get('agent') if not team else 'planner'
     c = CAST[key] if not team else dict(col=mix(ACC, WHITE, 0.35))
     im = bg_pattern(mix(c['col'], WHITE, 0.62), 'dots', t)
     dr = ImageDraw.Draw(im, 'RGBA')
-    x0, y0, x1, y1 = 100, 350, 980, 1150
-    k = back(t / 0.24, 1.4)
+    x0, y0, x1, y1 = 90, 310, 990, 1160
+    if not team:
+        its = [S(x, 44) for x in (sc.get('items') or []) if isinstance(x, (str, int, float))][:3]
+        nl = sum(min(2, len(wrap(dr0, it, F_BLACK(54), x1 - x0 - 200))) for it in its) if its else 0
+        y1 = min(1160, y0 + 370 + len(its) * 50 + nl * 62 + (120 if S(sc.get('foot'), 40) else 30))
+    k = back(t / 0.22, 1.4)
     if k < 0.98:
         cw = (x1 - x0) * max(0.06, k)
         cxm = (x0 + x1) / 2
         dr.rounded_rectangle((cxm - cw / 2, y0, cxm + cw / 2, y1), radius=56, fill=WHITE, outline=INK, width=9)
-        dr.rounded_rectangle((cxm - cw / 2 + 9, y0 + 9, cxm + cw / 2 - 9, y0 + 220), radius=48, fill=c['col'])
+        dr.rounded_rectangle((cxm - cw / 2 + 9, y0 + 9, cxm + cw / 2 - 9, y0 + 230), radius=48, fill=c['col'])
         return im
     dr.rounded_rectangle((x0 + 14, y0 + 16, x1 + 14, y1 + 16), radius=56, fill=INK)
     dr.rounded_rectangle((x0, y0, x1, y1), radius=56, fill=WHITE, outline=INK, width=9)
-    dr.rounded_rectangle((x0 + 9, y0 + 9, x1 - 9, y0 + 230), radius=48, fill=c['col'])
-    dr.rectangle((x0 + 9, y0 + 150, x1 - 9, y0 + 230), fill=c['col'])
-    name = S(sc.get('name') or ('THE TEAM' if team else key.capitalize()), 18)
-    f, _ = fit(dr, name, F_BLACK, 520, 1, 100, 56)
-    dr.text((x0 + 50, y0 + 40), name, font=f, fill=INK)
-    role = S(sc.get('role'), 60)
+    dr.rounded_rectangle((x0 + 9, y0 + 9, x1 - 9, y0 + 240), radius=48, fill=c['col'])
+    dr.rectangle((x0 + 9, y0 + 150, x1 - 9, y0 + 240), fill=c['col'])
+    name = S(sc.get('name') or ('THE TEAM' if team else NICK.get(key, key.upper())), 18)
+    f, _ = fit(dr, name, F_BLACK, 560 if not team else 800, 1, 96, 56)
+    dr.text((x0 + 50, y0 + 36), name, font=f, fill=INK)
+    role = S(sc.get('role') or ('' if team else key.capitalize() + ' agent'), 60)
     if role:
-        fr, lines = fit(dr, role, F_BOLD, 560 if not team else 760, 1 if team else 2, 40, 28)
-        for i, ln in enumerate(lines):
-            dr.text((x0 + 52, y0 + 150 + i * fr.size * 1.15), ln, font=fr, fill=INK)
-    if not team:
-        lvl = ctx['talk'](key)
-        put(im, agent(key, 250, look=-0.6, blink=blink_at(t, 3), squash=0.04 * math.sin(t * 8), arm_r=120 + 25 * math.sin(t * 10),
-                      mouth=lvl if lvl > 0.04 else 'grin', sticker=True), x1 - 150, y0 + 250, shadow=False)
-    else:
+        fr, lines = fit(dr, role, F_BOLD, 560 if not team else 800, 1, 42, 28)
+        dr.text((x0 + 52, y0 + 160), lines[0] if lines else '', font=fr, fill=INK)
+    if team:
         rows = [(a, b) for a, b in _items(sc, 6) if a.lower() in CAST]
-        yy = y0 + 250
+        yy = y0 + 270
         for i, (who, what) in enumerate(rows):
             if t < 0.2 + i * 0.12:
                 break
             q = back((t - 0.2 - i * 0.12) / 0.2)
             dx = 90 * (1 - clamp(q))
-            put(im, agent(who.lower(), 78, look=0.5, prop='none', mouth=ctx['talk'](who.lower()) or None), x0 + 86 + dx, yy + 86, shadow=False)
+            put(im, agent(who.lower(), 78, look=0.5, prop='none'), x0 + 86 + dx, yy + 86, shadow=False)
             dr.text((x0 + 150 + dx, yy + 6), NICK.get(who.lower(), who.upper()), font=F_BLACK(32), fill=MUTE)
             dr.text((x0 + 150 + dx, yy + 42), wrap(dr, what, F_BOLD(42), x1 - x0 - 190)[0] if what else '', font=F_BOLD(42), fill=INK)
             yy += 104
         return im
-    items = [S(x, 44) for x in (sc.get('items') or []) if isinstance(x, (str, int, float))][:4]
-    yy = y0 + 280
-    fi = F_BOLD(46)
+    lvl = ctx['talk'](key)
+    put(im, agent(key, 240, look=-0.6, blink=blink_at(t, 3), squash=0.04 * math.sin(t * 8), arm_r=120 + 25 * math.sin(t * 10),
+                  mouth=lvl if lvl > 0.04 else 'grin', sticker=True), x1 - 140, y0 + 236, shadow=False)
+    yy = y0 + 270
+    pill(dr, x0 + 50, yy, 'FOR YOU', F_BLACK(40), ACC, WHITE, padx=26)
+    yy += 96
+    items = [S(x, 44) for x in (sc.get('items') or []) if isinstance(x, (str, int, float))][:3]
+    times = _anchor_times(len(items), ctx, d) if ctx['words'] else [0.25 + i * 0.22 for i in range(len(items))]
+    fi = F_BLACK(54)
     for i, it in enumerate(items):
-        q = back((t - 0.22 - i * 0.16) / 0.2)
-        if t < 0.22 + i * 0.16:
+        ti = max(0.22, min(times[i], 0.25 + i * 0.35))
+        if t < ti:
             break
+        q = back((t - ti) / 0.2)
         lines = wrap(dr, it, fi, x1 - x0 - 200)[:2]
         dx = 80 * (1 - clamp(q))
         r = 34 * clamp(q, 0, 1.2)
-        dr.ellipse((x0 + 80 - r + dx, yy + 30 - r, x0 + 80 + r + dx, yy + 30 + r), fill=ACC, outline=INK, width=5)
+        dr.ellipse((x0 + 86 - r + dx, yy + 32 - r, x0 + 86 + r + dx, yy + 32 + r), fill=ACC, outline=INK, width=5)
         if q > 0.6:
-            dr.line([(x0 + 64 + dx, yy + 30), (x0 + 76 + dx, yy + 44), (x0 + 98 + dx, yy + 16)], fill=WHITE, width=9)
+            dr.line([(x0 + 70 + dx, yy + 32), (x0 + 82 + dx, yy + 46), (x0 + 104 + dx, yy + 18)], fill=WHITE, width=9)
         for j, ln in enumerate(lines):
-            dr.text((x0 + 140 + dx, yy + 2 + j * 54), ln, font=fi, fill=INK)
-        yy += 70 + 54 * len(lines)
+            dr.text((x0 + 146 + dx, yy + j * 62), ln, font=fi, fill=INK)
+        yy += 50 + 62 * len(lines)
     foot = S(sc.get('foot'), 40)
     if foot and t > 0.3:
-        fa = F_BOLD(38)
-        dr.rounded_rectangle((x0 + 40, y1 - 110, x0 + 100 + dr.textlength(foot, font=fa) + 40, y1 - 40), radius=34, fill=mix(c['col'], WHITE, 0.55))
+        fa = F_BOLD(40)
+        dr.rounded_rectangle((x0 + 40, y1 - 112, x0 + 104 + dr.textlength(foot, font=fa) + 40, y1 - 40), radius=34, fill=mix(c['col'], WHITE, 0.55))
         dr.ellipse((x0 + 56, y1 - 98, x0 + 100, y1 - 54), outline=INK, width=5)
         dr.line([(x0 + 78, y1 - 90), (x0 + 78, y1 - 76), (x0 + 90, y1 - 70)], fill=INK, width=5)
-        dr.text((x0 + 118, y1 - 75), foot, font=fa, fill=INK, anchor='lm')
+        dr.text((x0 + 120, y1 - 76), foot, font=fa, fill=INK, anchor='lm')
     return im
+
+
+KIT12 = ['planner', 'chief', 'inbox', 'sales', 'marketing', 'content', 'finance', 'research', 'ops', 'analyst', 'coach', 'network']
 
 
 def scene_slam(sc, t, d, ctx):
@@ -1059,7 +1143,7 @@ def scene_stat(sc, t, d, ctx):
         val = float(sc.get('value', 0))
     except (TypeError, ValueError):
         val = 0.0
-    T = min(0.7, d * 0.5)
+    T = min(0.7, d * 0.5) if val else 0.18
     cur = val * ease(t / T)
     s = S(sc.get('prefix'), 3) + (f'{cur:,.0f}' if abs(val) >= 10 or val == int(val) else f'{cur:,.2f}') + S(sc.get('suffix'), 6)
     punch = 1 + (0.12 * math.exp(-(t - T) * 9) if t >= T else 0)
@@ -1173,10 +1257,66 @@ def scene_office(sc, t, d, ctx):
     return im
 
 
+def scene_offer(sc, t, d, ctx):
+    """The product shot: Tiny Office, the 12 agents popping in, the 3 facts, the price sticker."""
+    im = bg_pattern(mix(ACC, WHITE, 0.8), 'rays', t); dr = ImageDraw.Draw(im, 'RGBA')
+    title = S(sc.get('title') or 'TINY OFFICE', 24).upper()
+    f, _ = fit(dr, title, F_BLACK, SAFE_R - SAFE_L - 270, 1, 128, 64)
+    outlined(dr, (SAFE_L, 318), title, f, WHITE, stroke=12, shadow=10)
+    sub = S(sc.get('sub') or 'Your own AI team', 40)
+    dr.text((SAFE_L + 4, 330 + f.size * 1.08), sub, font=F_BLACK(54), fill=ACC, stroke_width=5, stroke_fill=WHITE)
+    agents = [a for a in (sc.get('agents') or KIT12) if a in CAST][:12] or KIT12
+    tile, gap = 172, 16
+    gx0 = (W - (4 * tile + 3 * gap)) / 2 - 30
+    gy0 = 545
+    for i, key in enumerate(agents):
+        ti = 0.08 + i * 0.05
+        if t < ti:
+            continue
+        q = back((t - ti) / 0.2, 2.0)
+        cx = gx0 + (i % 4) * (tile + gap) + tile / 2; cy = gy0 + (i // 4) * (tile + gap) + tile / 2
+        s = clamp(q, 0.1, 1.1)
+        hw = tile / 2 * s
+        dr.rounded_rectangle((cx - hw, cy - hw, cx + hw, cy + hw), radius=int(30 * s), fill=WHITE, outline=INK, width=6)
+        if q > 0.5:
+            put(im, agent(key, int(108 * s), look=0.0, prop='none', blink=blink_at(t, i)), cx, cy + 40 * s, shadow=False)
+            dr.text((cx, cy + 62 * s), key.upper(), font=F_BLACK(int(24 * s)), fill=INK, anchor='mm')
+    items = [S(x, 40) for x in (sc.get('items') or ['12 agents + a dashboard', '15-minute setup, no code', 'Runs on your Claude plan']) if isinstance(x, str)][:3]
+    yy = gy0 + 3 * (tile + gap) + 10
+    for i, it in enumerate(items):
+        ti = 0.75 + i * 0.25
+        if t < ti:
+            break
+        q = back((t - ti) / 0.18)
+        dx = 60 * (1 - clamp(q))
+        dr.ellipse((SAFE_L + dx, yy + 6, SAFE_L + 52 + dx, yy + 58), fill=ACC, outline=INK, width=5)
+        dr.line([(SAFE_L + 12 + dx, yy + 32), (SAFE_L + 22 + dx, yy + 44), (SAFE_L + 40 + dx, yy + 20)], fill=WHITE, width=7)
+        dr.text((SAFE_L + 72 + dx, yy + 32), it, font=F_BOLD(48), fill=INK, anchor='lm')
+        yy += 72
+    price = S(sc.get('price') or '', 8)
+    tp = max(0.6, d * 0.42)
+    if price and t >= tp:
+        k = back((t - tp) / 0.16, 2.4)
+        r = 128 * clamp(k, 0.1, 1.15)
+        cx, cy = 850, 390
+        pts = []
+        for j in range(24):
+            a = math.pi * 2 * j / 24 + 0.2
+            rr = r * (1.0 if j % 2 == 0 else 0.84)
+            pts.append((cx + rr * math.cos(a), cy + rr * math.sin(a)))
+        dr.polygon([(x + 10, y + 12) for x, y in pts], fill=INK)
+        dr.polygon(pts, fill=(255, 214, 64), outline=INK)
+        lay = Image.new('RGBA', (300, 200), (0, 0, 0, 0)); ld = ImageDraw.Draw(lay)
+        ld.text((150, 100), price, font=F_BLACK(int(92 * clamp(k, 0.1, 1.15))), fill=INK, anchor='mm')
+        lay = lay.rotate(12, resample=Image.BICUBIC)
+        im.paste(lay, (int(cx - 150), int(cy - 100)), lay)
+    return im
+
+
 def scene_cta(sc, t, d, ctx):
     im = bg_pattern(mix(ACC, WHITE, 0.72), 'rays', t); dr = ImageDraw.Draw(im, 'RGBA')
-    y = 350
-    kick = S(sc.get('kicker'), 24)
+    y = 330
+    kick = S(sc.get('kicker') or ctx.get('teaser') or '', 30)
     if kick:
         fk = F_BLACK(46); w = dr.textlength(kick, font=fk) + 60
         dr.rounded_rectangle((SAFE_L, y, SAFE_L + w, y + 84), radius=42, fill=INK)
@@ -1198,13 +1338,12 @@ def scene_cta(sc, t, d, ctx):
         gap = (SAFE_R - SAFE_L + 60) / len(agents)
         for i, key in enumerate(agents):
             wave = max(0.0, math.sin(2 * math.pi * (t * 1.8 - i * 0.12)))
-            lvl = ctx['talk'](key)
-            put(im, agent(key, 190, look=0.0, blink=blink_at(t, i), arm_r=40 + 120 * wave, squash=-0.06 * wave, mouth=lvl if lvl > 0.04 else None),
+            put(im, agent(key, 190, look=0.0, blink=blink_at(t, i), arm_r=40 + 120 * wave, squash=-0.06 * wave),
                 SAFE_L - 30 + gap * (i + 0.5), 1150 - 40 * wave)
     return im
 
 
-SCENES = {'team': scene_team, 'hook': scene_hook, 'talk': scene_talk, 'intro': scene_intro, 'moment': scene_moment, 'card': scene_card,
+SCENES = {'offer': scene_offer, 'team': scene_team, 'hook': scene_hook, 'talk': scene_talk, 'intro': scene_intro, 'moment': scene_moment, 'card': scene_card,
           'slam': scene_slam, 'list': scene_list, 'check': lambda sc, t, d, ctx: scene_list(sc, t, d, ctx, check=True),
           'notif': scene_notif, 'stat': scene_stat, 'code': scene_code, 'chat': scene_chat, 'office': scene_office,
           'cta': scene_cta}
@@ -1278,7 +1417,7 @@ def _align(clip, sr, text):
     return [(w, st, en, key) for st, en, w, key in bounds], s0, s1
 
 
-def _squeeze(clip, sr, keep=0.2):
+def _squeeze(clip, sr, keep=0.38):
     """Shorten every pause longer than `keep` seconds to `keep`: no dead air between words."""
     hop = max(1, sr // 100)
     n = len(clip) // hop
@@ -1316,39 +1455,29 @@ def _tempo(clip, sr, speed, semis=0.0):
 
 
 def speaker_of(sc):
-    sp = sc.get('speaker')
-    if isinstance(sp, str) and sp in VOICE_CAST:
-        return sp
-    if sc.get('type') in ('talk', 'intro', 'moment', 'card', 'hook') and _who(sc.get('agent')):
+    """Who talks in a beat: the agent whose bubble it is, else the narrator (the only human voice)."""
+    if S(sc.get('line'), 60) and _who(sc.get('agent')):
         return sc['agent']
     return 'narrator'
 
 
 def voices(spec, scenes):
-    """One processed clip and its word times per scene with a "say"; ([None or (clip, words)], sr, info).
-    Each character has its own voice (VOICE_CAST); the narrator uses spec "voice" (default alba)."""
+    """The narrator's clip and word times per beat with a "say": ([None or (clip, words)], sr, info).
+    One voice only (alba, best of 3 takes per line); characters speak in bubbles with babble."""
     lines = [sc.get('say') if isinstance(sc.get('say'), str) else '' for sc in scenes]
     if not any(l.strip() for l in lines):
         return [None] * len(scenes), 24000, 'none'
-    mult = spec.get('voice_speed', 1.0)
-    mult = clamp(float(mult), 0.9, 1.1) if isinstance(mult, (int, float)) and not isinstance(mult, bool) else 1.0
+    sp = spec.get('voice_speed', 1.0)
+    sp = clamp(float(sp), 0.95, 1.08) if isinstance(sp, (int, float)) and not isinstance(sp, bool) else 1.0
     try:
         import voice as V
-        plan, cast = {}, []
-        for i, l in enumerate(lines):
-            base, semis, tempo = VOICE_CAST[speaker_of(scenes[i])]
-            if speaker_of(scenes[i]) == 'narrator' and spec.get('voice') in V.ALLOWED_VOICES:
-                base, semis = spec['voice'], 0.0
-            cast.append((base, semis, tempo * mult))
-            if l.strip():
-                plan.setdefault(base, []).append(i)
-        raw, engines = [None] * len(lines), []
-        for base, idxs in plan.items():
-            arrs = V.synth([lines[i].replace('*', '') for i in idxs], voice=base, speed=1.0)
-            engines.append(V.LAST_ENGINE)
-            for i, a in zip(idxs, arrs):
-                raw[i] = a
-        sr = V.SR
+        name = spec.get('voice') if spec.get('voice') in V.ALLOWED_VOICES else V.VOICE
+        idxs = [i for i, l in enumerate(lines) if l.strip()]
+        arrs = V.synth([lines[i].replace('*', '') for i in idxs], voice=name, speed=1.0)
+        raw = [None] * len(lines)
+        for i, a in zip(idxs, arrs):
+            raw[i] = a
+        sr = V.SR; info = V.LAST_ENGINE
     except Exception as e:
         return [None] * len(scenes), 24000, f'off: {e}'[:200]
     out = []
@@ -1358,11 +1487,10 @@ def voices(spec, scenes):
             out.append(None); continue
         c = _squeeze(np.asarray(c, dtype=np.float32), sr)
         words, s0, s1 = _align(c, sr, line)
-        base, semis, sp = cast[i]
-        c = _tempo(c[s0:s1], sr, sp, semis)
+        c = _tempo(c[s0:s1], sr, sp, 0.0)
         words = [(w, st / sp, en / sp, k) for w, st, en, k in words]
         out.append((c, words))
-    return out, sr, ', '.join(sorted(set(engines)))
+    return out, sr, info
 
 
 def estimate_words(text, start, rate=3.1):
@@ -1375,22 +1503,35 @@ def estimate_words(text, start, rate=3.1):
     return out
 
 
-def timeline(spec, scenes, clips, bpm):
-    """Scene starts and durations, cuts snapped to the eighth-note grid; absolute word times."""
+BAB_LEAD = 0.12
+
+
+def has_line(sc):
+    return bool(S(sc.get('line'), 60)) and _who(sc.get('agent')) is not None and not S(sc.get('title'), 90)
+
+
+def timeline(spec, scenes, clips, bpm, babbles=None):
+    """Scene starts and durations, cuts snapped to the eighth-note grid; absolute word times.
+    A bubble beat lasts as long as its babble plus time to read the line, and it ends the narrator's span,
+    so the narrator never talks over a character."""
     grid = 60.0 / bpm / 2
+    babbles = babbles or [None] * len(scenes)
     base = []
-    for sc in scenes:
+    for k, sc in enumerate(scenes):
         d = sc.get('dur')
         b = BASE_DUR.get(sc['type'], 1.5)
         if isinstance(d, (int, float)) and not isinstance(d, bool) and 0.4 <= d <= 6:
             b = float(d)
+        if babbles[k] is not None:
+            words = len(S(sc.get('line'), 60).split())
+            b = max(b, BAB_LEAD + len(babbles[k][0]) / 44100 + 0.3 + 0.07 * words)
         base.append(b)
-    LEAD, TAIL = 0.05, 0.08
+    LEAD, TAIL = 0.08, 0.16
     need = list(base)
     i = 0
     while i < len(scenes):          # a voice span: a scene with "say" and the beats after it without one
         j = i + 1
-        while j < len(scenes) and not (isinstance(scenes[j].get('say'), str) and scenes[j]['say'].strip()):
+        while j < len(scenes) and not (isinstance(scenes[j].get('say'), str) and scenes[j]['say'].strip()) and babbles[j] is None:
             j += 1
         cl = clips[i]
         if cl is not None:
@@ -1528,7 +1669,9 @@ def transition_kind(scenes, k):
     if k == 0:
         return None
     cur, prev = scenes[k]['type'], scenes[k - 1]['type']
-    if cur in ('intro', 'slam'):
+    if cur == 'intro':
+        return 'cut'
+    if cur == 'slam':
         return 'flash'
     if cur == 'moment' and prev in ('intro', 'moment'):
         return 'cut'
@@ -1637,13 +1780,25 @@ def sfx_events(scenes, starts, durs, words, kinds):
         t0, d, typ = starts[k], durs[k], sc['type']
         if kinds[k] in ('whip', 'zoom') and k % 3 != 2:
             ev.append((max(0.0, t0 - 0.1), 'whoosh', -0.4 if k % 2 else 0.4))
-        if typ in ('intro', 'slam'):
-            ev.append((t0 + (0.13 if typ == 'intro' else 0.1), 'hit', 0.0))
+        if typ == 'intro':
+            side = sc.get('from') if sc.get('from') in ('left', 'right') else ('left' if sum(1 for x in scenes[:k] if x['type'] == 'intro') % 2 == 0 else 'right')
+            ev.append((t0 + 0.04, 'whoosh', -0.6 if side == 'left' else 0.6))
+            ev.append((t0 + 0.38, 'hit', 0.0)); ev.append((t0 + 0.38, 'thump', 0.0))
+        elif typ == 'slam':
+            ev.append((t0 + 0.1, 'hit', 0.0))
+        elif typ == 'offer':
+            ev += [(t0 + 0.08 + i * 0.05, 'tick', -0.4 + 0.07 * i) for i in range(12)]
+            ev += [(t0 + 0.75 + i * 0.25, 'click', 0.2) for i in range(3)]
+            ev.append((t0 + max(0.6, d * 0.42), 'hit', 0.0)); ev.append((t0 + max(0.6, d * 0.42) + 0.05, 'ding', 0.0))
+        elif typ == 'talk' and has_line(sc):
+            ev.append((t0 + 0.05, 'pop', -0.3 if SIDE.get(sc.get('agent'), 'L') == 'L' else 0.3))
         elif typ == 'card':
             ev.append((t0 + 0.2, 'pop', 0.2))
-            n = len([x for x in (sc.get('items') or [])][:4])
+            n = len([x for x in (sc.get('items') or [])][:3])
+            ws = [w[1] - starts[k] for w in words if w[4] == k]
+            times = _anchor_times(n, {'words': [(None, x) for x in ws]}, d) if ws else [0.25 + i * 0.22 for i in range(n)]
             for i in range(n):
-                ev.append((t0 + 0.22 + i * 0.16, 'click', -0.2 + 0.15 * i))
+                ev.append((t0 + max(0.22, min(times[i], 0.25 + i * 0.35)), 'click', -0.2 + 0.15 * i))
         elif typ == 'moment':
             act = sc.get('action') if sc.get('action') in ACTION_PROP else CAST.get(sc.get('agent'), CAST['content'])['move']
             if act in ('flash', 'post'):
@@ -1707,7 +1862,9 @@ def render(spec, out):
     bpm = [120, 124, 118, 122][seed % 4]
     clips, sr, voice_info = voices(spec, scenes)
     SR_VOICE[0] = sr
-    starts, durs, vstarts, words = timeline(spec, scenes, clips, bpm)
+    import babble as B
+    babbles = [B.make(S(sc.get('line'), 60), sc['agent']) if has_line(sc) else None for sc in scenes]
+    starts, durs, vstarts, words = timeline(spec, scenes, clips, bpm, babbles)
     total = starts[-1] + durs[-1]
     kinds = [transition_kind(scenes, k) for k in range(len(scenes))]
     groups = caption_groups(words, scenes)
@@ -1717,7 +1874,7 @@ def render(spec, out):
     shake_abs = [(0.0, 7.0)]
     for k, sc in enumerate(scenes):
         if sc['type'] == 'intro':
-            shake_abs.append((starts[k] + 0.13, 15.0))
+            shake_abs.append((starts[k] + 0.38, 15.0))
         elif sc['type'] == 'slam':
             shake_abs.append((starts[k] + 0.12, 16.0))
         elif sc['type'] == 'moment':
@@ -1729,6 +1886,8 @@ def render(spec, out):
     for k, sc in enumerate(scenes):
         if isinstance(sc.get('say'), str) and sc['say'].strip():
             cur = k
+        elif babbles[k] is not None:
+            cur = None
         if cur is not None:
             span_end[cur] = starts[k] + durs[k]
     talks = []
@@ -1738,7 +1897,13 @@ def render(spec, out):
             env = np.array([math.sqrt(float(np.mean(a[i:i + hop] ** 2))) for i in range(0, len(a), hop)] or [0.0])
             env = np.clip(env / (np.percentile(env, 90) + 1e-6), 0, 1)
             talks.append((vstarts[k], env, spk[k]))
-    est = [(w[1], w[2], spk[w[4]]) for w in words] if not talks else []
+    for k, bb in enumerate(babbles):       # characters' mouths follow their babble
+        if bb is not None:
+            a = bb[0]; hop = max(1, 44100 // FPS)
+            env = np.array([math.sqrt(float(np.mean(a[i:i + hop] ** 2))) for i in range(0, len(a), hop)] or [0.0])
+            env = np.clip(env / (np.percentile(env, 90) + 1e-6), 0, 1)
+            talks.append((starts[k] + BAB_LEAD, env, scenes[k]['agent']))
+    est = [(w[1], w[2], spk[w[4]]) for w in words] if not any(c is not None for c in clips) else []
 
     def talk_level(key):
         for st, env, who in talks:
@@ -1762,7 +1927,9 @@ def render(spec, out):
     mwav = os.path.join(tmp, 'music.wav'); music(mwav, total, seed, bpm, drops)
     swav = os.path.join(tmp, 'sfx.wav')
     import sfx
-    sfx.track(swav, total + 0.3, sfx_events(scenes, starts, durs, words, kinds), seed=seed)
+    extra = [(starts[k] + BAB_LEAD, bb[0], -0.25 if SIDE.get(scenes[k]['agent'], 'L') == 'L' else 0.25)
+             for k, bb in enumerate(babbles) if bb is not None]
+    sfx.track(swav, total + 0.3, sfx_events(scenes, starts, durs, words, kinds), seed=seed, extra=extra)
     cmd = ['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', mwav]
     if vwav:
         cmd += ['-i', vwav, '-i', swav, '-filter_complex',
@@ -1783,11 +1950,17 @@ def render(spec, out):
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     global _T
     prev = None
-    label = S(spec.get('label') or 'made by AI agents · tiny office', 40)
+    ep = spec.get('episode') if isinstance(spec.get('episode'), int) and not isinstance(spec.get('episode'), bool) and spec['episode'] > 0 else None
+    label = S(spec.get('label') or (f'TINY OFFICE · EP. {ep} · made by AI agents' if ep else 'TINY OFFICE · made by AI agents'), 48)
+    teaser = (f"EP. {ep + 1} · {'LATER TODAY' if spec.get('next') == 'today' else 'TOMORROW'}"
+              if ep and spec.get('next') in ('today', 'tomorrow') else '')
     try:
         for k, sc in enumerate(scenes):
             d = durs[k]; fn = SCENES[sc['type']]
-            ctx = {'first': k == 0, 'index': k, 'words': [(w[0], w[1] - starts[k]) for w in words if w[4] == k], 'talk': talk_level}
+            bl = len(babbles[k][0]) / 44100 if babbles[k] is not None else 0.0
+            ctx = {'first': k == 0, 'index': k, 'words': [(w[0], w[1] - starts[k]) for w in words if w[4] == k], 'talk': talk_level,
+                   'intro_n': sum(1 for x in scenes[:k] if x['type'] == 'intro'), 'teaser': teaser,
+                   'reveal': (lambda tt, bl=bl: clamp((tt - BAB_LEAD) / max(bl * 0.92, 0.1)) if bl else 1.0)}
             pr = [tp - starts[k] for tp in punch_abs if starts[k] <= tp < starts[k] + d]
             sh = [(ts - starts[k], a) for ts, a in shake_abs if starts[k] - 0.4 <= ts < starts[k] + d]
             frames = int(round((starts[k] + d) * FPS)) - int(round(starts[k] * FPS))

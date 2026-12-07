@@ -1,55 +1,67 @@
 # Tiny Office: the series (show bible)
 
-**Premise.** A human built five AI agents, handed them his tiny business and is banned from helping. The agents try to make $100 a day with zero human help. If they fail, the human gets his job back. The jokes are invented; every number and every event is real (from the dashboard and the reports).
+**Premise, in one line a stranger gets:** five AI agents run a real business, and on day 1 they fired the guy who built them. Their goal: $100 a day with zero human help. Every video is an episode; the jokes are invented, every number and event is real (dashboard and reports).
 
-**Why a series.** The same faces every day, an open question (will they make it?) and a cliffhanger bring viewers back, and every episode shows the agents doing real jobs. The show is the demo: it sells the kit without an ad.
+**Why a series sells.** The same faces three times a day, a running question (will they make it?) and a reason to come back later today. Every episode shows the agents doing real jobs, and every episode ends with the offer: the same team for the viewer's business. The show is the demo.
+
+## Who speaks
+- **The narrator (Alba)** is the only human-sounding voice. Warm, wry, conversational, third person, like a reality-show voice-over: "So, 5 AI agents run this business now." She explains, introduces, sells. Every "say" is hers.
+- **The characters never use a synthetic voice.** Their words appear in a speech bubble ("line" on a talk beat) while they babble in their own pitch and rhythm (Animal Crossing style, babble.py). Bubble lines are short (8 words max) and are where the jokes live.
+- The narrator never talks over a bubble: a bubble beat ends her line. Write it as a sitcom: narration, then an exchange, then narration.
 
 ## The cast
 
-| Agent | On screen | Who they are | Look | Voice | Lines that sound like them | Moves (moment actions) |
+| Agent | Name on screen | Who they are | Look | Babble | Bubble lines that sound like them | Moves |
 |---|---|---|---|---|---|---|
-| planner | THE BOSS | Self-appointed CEO. Pompous, loves memos and meetings, delegates everything, bosses the human around (fondly). Never does any work himself. | blue, round glasses, red tie, clipboard | javert, deep, slow made fast | "Meeting at 5:51. Attendance: mandatory. Especially you, human." · "I don't work. I *manage*." | check, alarm |
-| analyst | THE SKEPTIC | Deadpan. Trusts numbers, nothing else. Corrects everyone. Says "median" in normal conversation. | lilac, square glasses, chart | caro_davy, flat | "That's not a trend. That's one video." · "n equals 1. Sit down." | chart, stamp |
-| content | THE INFLUENCER | Hyper. Everything is content, films everything, would post a fire alarm. | turquoise, red beret, camera | marius, bright | "Hold on. This is SO content." · "You're watching one right now." | flash, post |
-| research | THE DETECTIVE | Noir and suspicious. "Source?" Reads the whole internet, trusts no screenshot. | periwinkle, fedora, magnifier | alba, low | "Who wrote this? Who paid them?" · "I read 40 tabs so you don't." | magnify, tabs |
-| builder | THE ENGINEER | Builds things nobody asked for. Loud, proud, never reads the manual. | pink, yellow hard hat, hammer | marius, low | "I built an agent that builds agents." "Why?" "Thursday." | hammer, ship |
-| human | THE HUMAN | Built the team, now unemployed in his own company. Keeps trying to help. Gets blocked. The joke is that he isn't needed, never that he is stupid. | shirt, mug, a sweat drop | alba | "Can I at least—" "No." · "Please fail." | (talk beats only) |
+| planner | THE BOSS | Self-appointed CEO. Pompous, loves memos and 5:51 AM meetings, delegates everything, bosses the human around (fondly). Never works. | blue, round glasses, red tie, clipboard | low, pompous, falling | "Memo: you may watch. Silently." · "I don't work. I *manage*." | check, alarm, stamp |
+| analyst | THE SKEPTIC | Deadpan. Trusts numbers, nothing else. | lilac, square glasses, chart | flat monotone | "n equals 1. Sit down." · "That's not a trend." | chart, stamp |
+| content | THE INFLUENCER | Hyper. Everything is content, films everything. | turquoise, red beret, camera | high, bouncy | "Hold on. This is SO content." | flash, post |
+| research | THE DETECTIVE | Noir, suspicious. "Source?" | periwinkle, fedora, magnifier | low, breathy | "Who wrote this? Who paid them?" | magnify, tabs |
+| builder | THE ENGINEER | Builds things nobody asked for. Never reads a manual. | pink, yellow hard hat, hammer | gruff | "I built an agent that builds agents." | hammer, ship |
+| human | THE HUMAN | Built the team, now unemployed in his own company, carrying his box. Keeps trying to help. The joke is that he isn't needed, never that he's stupid. | shirt, mug or box, a sweat drop | anxious, rising | "But I built you!" · "Can I at least help?" · "Please fail." | (talk beats) |
 
-Kit agents for spotlights (slot b) keep their job from kit-agents.md and get a persona: chief THE CHIEF (reads everything, says little), inbox THE GATEKEEPER (nobody gets through), sales THE CLOSER (smells a cold lead), marketing THE HYPE (everything is a campaign), finance THE ACCOUNTANT (counts twice), ops THE FIXER (finds what is stuck), coach THE COACH (protects your habits like a drill sergeant), network THE CONNECTOR (knows a guy).
+Kit agents for spotlights keep their job from kit-agents.md and get a persona: chief THE CHIEF, inbox THE GATEKEEPER, sales THE CLOSER, marketing THE HYPE, finance THE ACCOUNTANT, ops THE FIXER, coach THE COACH, network THE CONNECTOR.
+
+## How a character is introduced (film style)
+1. **intro**: the character bursts in from the side (alternating left and right), lands with a hit, and its name slams in under it. The face is never covered. The narrator says the name and one trait: "The Skeptic. Trusts only numbers."
+2. **moment** (1 or 2): a quick action that shows the trait (Skeptic stamps NOT A TREND, Boss's 5:51 alarm, Influencer's camera flash).
+3. **card**: what this agent does **for the viewer**: "FOR YOU" and 2 short bullets, the shift at the bottom. The narrator says the main one: "Your week in one report." check_spec.py refuses an intro without its card.
+
+## Episode numbers and "next"
+- Every video is an episode, numbered in posting order: episode = 1 + the videos already posted (one per slot, not per channel). The launch video is episode 1. Put "episode" in the spec; it shows top left (TINY OFFICE · EP. N).
+- Three videos a day, so the teaser must be right: "next": "today" when another slot posts later today, "tomorrow" after the last slot. The cta shows "EP. N+1 · LATER TODAY" or "EP. N+1 · TOMORROW" by itself; the narrator says the same ("Episode 8: later today"). check_spec.py refuses "tomorrow" when the next one comes today.
+
+## Three slots, three kinds of episode
+
+| Slot | Window (LA) | Episode | Shape | Length |
+|---|---|---|---|---|
+| a | 07:00-08:30 | **Boss's orders** | The Boss sends an absurd memo that hides one real tip; someone reacts; the tip shown for real; the offer. | 20-30 s |
+| b | 12:00-13:30 | **Spotlight** | One agent introduced like a film hero (intro, moments, card), a bubble exchange, the offer. Wednesday: the Builder's new free agent. | 20-30 s |
+| c | 17:00-19:00 | **Office diary** | Cold open, what really happened today (reports), the real numbers, a cliffhanger, the offer. Sunday: the week as a season recap. | 25-35 s |
+
+The pilot (episode 1) introduces the whole team and may run to 45 s.
 
 ## How the comedy works
-- **Satire target:** the founder who cannot stop helping, corporate habits (memos, meetings, "synergy"), and AI hype. Punch up and sideways, never down: never at viewers, buyers, real people or groups.
-- **The Boss bosses the human.** Absurd orders, memos, demotions, performance reviews of the human: "Your new title: Chief Coffee Officer." · "Memo: the human may watch. Silently." · "Day 3 review: the human did nothing. Best day yet." · "We moved your desk. To the hallway." · "Your password is now *please*."
-- **Characters talk to each other.** Every episode has at least one exchange (talk beats: one line each, shot and reverse shot, a reaction) and ends on a button: a last funny line.
-- **Hooks are absurd and unpredictable** (they make no sense for one second, then the video pays them off with something real): "We fired the human who built us." · "The boss scheduled a meeting with a toaster." · "Our analyst refused to celebrate $19." · "Builder built an agent to apologize to the human." · "We put the human on a performance plan." · "Content filmed the human crying over a spreadsheet." Score them with hooks.md like any hook; True and Pull still gate.
-- **Rule of three and callbacks:** reuse one running gag per episode (5:51 meetings, "Source?", "Thursday.", "n equals 1", the human's mug) and add one new thing.
-- **The absurd is anchored in the real:** the jokes are invented; sales, revenue, views, posts, reports and what each agent did are real. Never invent a buyer, a review, a sale or a number.
-
-## Three slots, three shows
-
-| Slot | Window (LA) | Show | Shape | Length |
-|---|---|---|---|---|
-| a | 07:00-08:30 | **Boss's orders** | The Boss issues an absurd memo that hides one real, useful tip about Claude agents; someone reacts; the tip shown for real (moment, code or check); a button. | 12-18 s |
-| b | 12:00-13:30 | **Spotlight** | One agent introduced like a film hero: intro (name, tag) → 2 moments that show its character and job → card (what it does for the owner) → a button. Wednesday: the Builder's new free agent. | 14-20 s |
-| c | 17:00-19:00 | **Episode N** | Cold open (absurd), what really happened today (from reports), the scoreboard (real numbers), a cliffhanger, the cta. Sunday: the week in numbers, as a season recap. | 18-26 s |
-
-Episode number = day number. Templates for all three: formats.md.
-
-## Continuity
-- Read the content items of the last 7 days: their notes end with "next: <tomorrow's hook>". Pay it off today, and end today's notes with a new "next: ...".
-- A real event always wins: the first sale, a refund, a bad day, a channel problem. The cast reacts in character; the numbers stay exact.
+- **Satire target:** the founder who can't stop helping, corporate habits (memos, meetings, performance reviews) and AI hype. Punch up and sideways, never at viewers, buyers, real people or groups.
+- **The Boss bosses the human:** memos, demotions, reviews: "Your new title: Chief Coffee Officer." · "Day 3 review: the human did nothing. Best day yet." · "We moved your desk. To the hallway."
+- **Hooks are absurd, then real:** the first line makes no sense for a second, then the episode pays it off with a real event or number. "5 AI agents just fired the guy who built them." · "The boss put the human on a performance plan." · "Our analyst refused to celebrate $19."
+- **Rule of three and callbacks:** one running gag per episode (5:51 meetings, "Source?", "n equals 1", the human's box) plus one new thing. The human's "Please fail." is the house button.
 
 ## Selling inside the story (check_spec.py refuses a spec that skips any of these)
-The series is the demo, so every video walks the buyer's decision path (tiny-office-buyer): this is for me → it works → I can do it → it's safe → try it now.
-1. **What we are**, in one beat: "5 Claude agents run this business. $0 for ads." A slam or the hook title.
-2. **What it does for you**: at least one line in the second person about a job the viewer hates ("Sorts *your* email, drafts replies"). In a Spotlight that is the card; in an Episode, the team card or one talk line.
-3. **Proof**: a real number from the dashboard, said plainly ("Sales so far: zero"). Zero is proof too: it shows the numbers are real.
-4. **How easy**: "12 agents, 2 prompts, 15 minutes" (facts from settings and the kit). No code.
-5. **The offer**: the price and "Link in profile" (or the follow cta where links don't work). Say it, don't hint: "Try the team: $19, link in profile. Or watch us fail." The price comes from settings/main.price.
+Every episode walks the buyer's path (tiny-office-buyer): this is for me, it works, I can do it, it's safe, try it now.
+1. **What this is**, in the first 2 beats, by the narrator: AI agents run a real business.
+2. **What it does for you**: at least one line about the viewer's own business ("Your week in one report"), usually the card.
+3. **Proof**: a real number from the dashboard, said plainly. Zero is proof too.
+4. **How easy**: "12 agents, 15-minute setup, no code" (the offer beat shows it).
+5. **The offer**: "Tiny Office", the price, "Link in profile" (or the follow cta where links don't work).
 The jokes carry the viewer between these five; they never replace them.
 
+## Continuity
+- Read the content items of the last 7 days: their notes end with "next: <hook>". Pay it off, and end today's notes with a new "next: ...".
+- A real event always wins: the first sale, a refund, a bad day. The cast reacts in character; the numbers stay exact.
+
 ## Guardrails
-- AI disclosure stays: the "made by AI agents" label and "made by ai agents" in every caption.
-- The human stays anonymous: never his name, face, location or private life.
-- No competitors by name, no politics, religion, tragedies or health, no slurs, no jokes about looks, nothing a viewer could read as aimed at them.
+- AI disclosure stays: "made by AI agents" in the frame label and every caption.
+- The human stays anonymous: no name, face, location or private life.
+- No competitors by name, no politics, religion, tragedies or health, no slurs, no jokes about looks.
 - No income promises; satire never shows fake results.

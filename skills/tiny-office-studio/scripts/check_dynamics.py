@@ -11,7 +11,7 @@ What it checks (rules and evidence: references/pacing.md):
 - cuts come at least every 3.0 s on average (warning above 2.2 s);
 - something moves in at least 85% of frames;
 - the sound starts at once, and the mix is about -14 LUFS (the platforms' loudness);
-- the video runs 10 to 30 s (warning above 26 s).
+- the video runs 10 to 60 s (warning above 45 s: episodes run 20 to 35 s, a team pilot up to 45 s).
 """
 import json, re, subprocess, sys
 import numpy as np
@@ -89,10 +89,10 @@ def main(video):
         errors.append(f'the first 0.4s are almost silent ({lvl:.0f} dB): start the voice or a hit at once')
     if lufs is not None and not (-16.5 <= lufs <= -11.5):
         warnings.append(f'loudness {lufs:.1f} LUFS; the platforms play about -14')
-    if not 10 <= dur <= 30:
-        errors.append(f'{dur:.1f}s long; keep it between 10 and 30 seconds')
-    elif dur > 26:
-        warnings.append(f'{dur:.1f}s long; under 26 seconds is easier to finish')
+    if not 10 <= dur <= 60:
+        errors.append(f'{dur:.1f}s long; keep it between 10 and 60 seconds')
+    elif dur > 45:
+        warnings.append(f'{dur:.1f}s long; episodes run 20 to 35 s, a team pilot up to 45 s')
     print(json.dumps({'ok': not errors, 'errors': errors, 'warnings': warnings, 'stats': stats}, indent=1))
     return 1 if errors else 0
 

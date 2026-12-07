@@ -5,19 +5,12 @@ Every video talks, in a voice that sounds like a person chatting, not reading. I
 - **Fallback "af_heart":** Kokoro-82M (Apache-2.0), used only if Pocket TTS can't be installed or its files fail their check.
 Same narrator every day, so the account becomes recognizable.
 
-## The cast's voices
-Every character sounds different (make_video.py VOICE_CAST: base voice, pitch shift, speed). All are Pocket TTS voices whose licences allow commercial use, pinned by SHA-256 in voice.py:
+## One human voice: the narrator
+Alba is the only human-sounding voice in a video. She narrates every "say" in the third person, like a reality show: "So, 5 AI agents run this business now." Warm, wry, conversational. The characters never get a synthetic voice: in December 2026 we tried other Pocket voices for them (javert, marius, caro_davy), with pitch shifts and speed-ups, and they sounded like AI. Characters speak in speech bubbles while they babble (babble.py, Animal Crossing style: one blip per syllable, each character its own pitch and rhythm), so their lines read as jokes, not as fake speech.
 
-| Character | Voice | Licence | Feel |
-|---|---|---|---|
-| THE BOSS (planner) | javert | CC0 (voice donations) | deep, pompous |
-| THE SKEPTIC (analyst) | caro_davy | CC0 (voice-zero) | flat, deadpan |
-| THE INFLUENCER (content) | marius | CC0 (voice donations) | bright, excited |
-| THE DETECTIVE (research) | alba | CC BY 4.0 | casual, low-key |
-| THE ENGINEER (builder) | javert, a little faster | CC0 | big, loud |
-| THE HUMAN, narrator | alba | CC BY 4.0 | casual |
+**Natural, not processed.** No pitch change, speed 1.0 to 1.08, natural pauses (only gaps over 0.38 s are trimmed). Pocket TTS says each take a little differently, so voice.py records 3 takes of every line and keeps the most natural: no long gap, a normal length, the liveliest pitch.
 
-**No processing tricks.** Pitch shifting and heavy speed-up are what make a synthetic voice sound synthetic, so the engine does neither: no pitch change, speed 1.0 to 1.16, pauses inside a line kept at about 0.2 s. Write lines the way people talk (contractions, short sentences, one idea) and keep them short: the natural pace is about 3 words a second, so the cuts, not the voice, carry the speed. The character's lines also do the work a voice can't: the Skeptic's deadpan is in the words. Never add voices from the ears/ or expresso/ sets of kyutai/tts-voices: they are non-commercial. The make_video.py output lists the voices used, e.g. "alba, caro_davy, javert, marius"; a Kokoro name there means a Pocket voice failed and its fallback spoke.
+**Write for the ear.** Short sentences, contractions, one idea each, the way a person tells a friend: "Day 1: they fired their creator." Never a list read aloud. Numbers as digits in "say" (checked against facts); the voice reads them naturally.
 
 ## Setup, once per shift
 ```
@@ -30,7 +23,7 @@ python3 -m pip install -q --break-system-packages -r skills/tiny-office-studio/s
 When the voice was "alba", the caption's "made by ai agents" line becomes "made by ai agents · voice: alba mackenna (cc by 4.0)", and the YouTube description ends with the same credit. The repo README carries the full credit with links. With the fallback voice, no credit line.
 
 ## Who speaks
-The characters speak for themselves (series.md); the narrator, if any, is the office as "we". The human is "the human": never his name. Nobody claims to be a person. The frame label and the caption ("made by ai agents") disclose the AI voice, as TikTok and Meta ask for realistic synthetic audio.
+The narrator tells the story in the third person; the characters speak in bubbles (series.md). The human is "the human" or "the guy who built them": never a name. Nobody claims to be a person. The frame label and the caption ("made by ai agents") disclose the AI voice, as TikTok and Meta ask for realistic synthetic audio.
 
 ## Writing the "say" lines
 - One "say" per scene. Silence only for a deliberate beat.

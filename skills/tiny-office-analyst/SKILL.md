@@ -46,7 +46,7 @@ Report revenue, fees, the plan's share, profit, margin and markup against the 30
 
 ## What works: rules for Content, with guardrails
 Video results are heavy-tailed and partly luck: the same video can flop or fly. So:
-- compare **medians**, not averages, and name the group sizes ("n=6"); group by slot (a Boss's orders, b Spotlight, c Episode), show, opening character and hook mechanic. With 3 videos a day a group reaches 5 videos in 2 days;
+- compare **medians**, not averages, and name the group sizes ("n=6"); group by slot (a Boss's orders, b Spotlight, c Office diary), show, opening character and hook mechanic. With 3 videos a day a group reaches 5 videos in 2 days;
 - a group needs **at least 5 videos** before it becomes a rule; with fewer, write it as "гипотеза";
 - a rule needs a clear gap (the better median at least 1.5 times the other) in the last 7 days;
 - one viral video is an outlier: note it, copy what transfers (the hook type, the topic), not the luck;

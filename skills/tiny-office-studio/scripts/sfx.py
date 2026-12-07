@@ -114,8 +114,9 @@ LEVEL = {'whoosh': 0.30, 'pop': 0.30, 'click': 0.45, 'tick': 0.28, 'ding': 0.20,
          'thump': 0.40, 'ping': 0.26, 'shutter': 0.45, 'stamp': 0.45, 'spark': 0.22}
 
 
-def track(path, seconds, events, seed=0):
-    """events: [(time_s, name, pan -1..1)]. Writes a stereo 16-bit wav of the given length."""
+def track(path, seconds, events, seed=0, extra=()):
+    """events: [(time_s, name, pan -1..1)]; extra: [(time_s, samples at 44.1 kHz, pan)] mixed in as they are
+    (the characters' babble). Writes a stereo 16-bit wav of the given length."""
     rnd = random.Random(seed)
     n = int(seconds * SR) + 1
     L = np.zeros(n, np.float32); R = np.zeros(n, np.float32)
@@ -128,6 +129,12 @@ def track(path, seconds, events, seed=0):
         s = cache[name] * LEVEL[name]; i0 = int(t * SR); i1 = min(n, i0 + len(s))
         seg = s[:i1 - i0]; pan = max(-1.0, min(1.0, float(pan)))
         L[i0:i1] += seg * (1 - 0.6 * pan); R[i0:i1] += seg * (1 + 0.6 * pan)
+    for t0, samp, pan in list(extra)[:40]:
+        samp = np.asarray(samp, np.float32) * 0.9
+        i0 = int(max(0.0, t0) * SR); i1 = min(n, i0 + len(samp))
+        if i1 > i0:
+            pan = max(-1.0, min(1.0, float(pan)))
+            L[i0:i1] += samp[:i1 - i0] * (1 - 0.4 * pan); R[i0:i1] += samp[:i1 - i0] * (1 + 0.4 * pan)
     pcm = np.clip(np.stack([L, R], 1), -1, 1)
     with wave.open(path, 'wb') as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)

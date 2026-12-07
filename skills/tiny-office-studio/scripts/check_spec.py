@@ -55,15 +55,15 @@ def link_problems(raw):
     return found
 # --- end public-text safety ---
 
-TYPES = {'team', 'hook', 'talk', 'intro', 'moment', 'card', 'slam', 'list', 'check', 'notif', 'stat', 'code', 'chat', 'office', 'cta'}
+TYPES = {'offer', 'team', 'hook', 'talk', 'intro', 'moment', 'card', 'slam', 'list', 'check', 'notif', 'stat', 'code', 'chat', 'office', 'cta'}
 FIRST = {'team', 'hook', 'talk', 'slam', 'intro'}
 HQ_AGENTS = {'content', 'planner', 'analyst', 'research', 'builder'}
 KIT_AGENTS = {'chief', 'inbox', 'sales', 'marketing', 'finance', 'ops', 'coach', 'network'}
 CAST = HQ_AGENTS | KIT_AGENTS
-SPEAKERS = CAST | {'human', 'narrator'}
+WHO = CAST | {'human'}
 ACTIONS = {'flash', 'post', 'check', 'alarm', 'chart', 'stamp', 'magnify', 'tabs', 'hammer', 'ship', 'type', 'mail', 'coins', 'megaphone'}
-VOICES = {'alba', 'javert', 'marius', 'caro_davy', 'af_heart', 'af_bella', 'am_michael', 'am_puck', 'bf_emma'}
-BASE = {'team': 1.9, 'hook': 1.8, 'talk': 1.2, 'intro': 0.95, 'moment': 0.75, 'card': 1.5, 'slam': 0.9, 'list': 2.0, 'check': 1.8,
+VOICES = {'alba', 'af_heart'}
+BASE = {'offer': 3.0, 'team': 1.9, 'hook': 1.8, 'talk': 1.2, 'intro': 1.15, 'moment': 0.9, 'card': 1.5, 'slam': 0.9, 'list': 2.0, 'check': 1.8,
         'notif': 1.8, 'stat': 1.6, 'code': 2.2, 'chat': 2.0, 'office': 1.3, 'cta': 1.9}
 BANNED = ['guaranteed', 'get rich', 'passive income', 'risk-free', 'risk free', 'overnight success',
           'make money fast', 'millionaire', 'no work required', 'easy money', '100% profit']
@@ -74,7 +74,7 @@ TIME = re.compile(r'\b\d{1,2}:\d{2}\s*(?:am|pm)?|\b\d{1,2}\s*(?:am|pm)\b', re.I)
 def texts(scene):
     out = []
     for k in ('kicker', 'title', 'chip', 'caption', 'label', 'note', 'sub', 'prefix', 'suffix', 'say', 'name', 'tag',
-              'text', 'role', 'foot', 'nick'):
+              'text', 'role', 'foot', 'nick', 'line', 'price'):
         if isinstance(scene.get(k), str):
             out.append(scene[k])
     for it in scene.get('items', []) or []:
@@ -114,8 +114,8 @@ def main(path):
     scenes = [sc if isinstance(sc, dict) else {} for sc in scenes]
     if scenes and len(scenes) < 6:
         warnings.append(f'{len(scenes)} beats; 8 to 18 short beats keep the picture changing')
-    if len(scenes) > 24:
-        errors.append(f'{len(scenes)} beats; 24 at most')
+    if len(scenes) > 26:
+        errors.append(f'{len(scenes)} beats; 26 at most')
     for i, sc in enumerate(scenes):
         t = sc.get('type'); n = i + 1
         if t not in TYPES:
@@ -130,12 +130,25 @@ def main(path):
         if t in ('intro', 'moment') and ag not in CAST:
             errors.append(f'scene {n}: {t} needs "agent", one of {", ".join(sorted(CAST))}')
         if t == 'talk':
-            if ag not in CAST and ag != 'human':
+            if ag not in WHO:
                 errors.append(f'scene {n}: talk needs "agent" (who talks): one of our agents or "human"')
-            if sc.get('to') is not None and sc.get('to') not in CAST and sc.get('to') != 'human':
+            if sc.get('to') is not None and sc.get('to') not in WHO:
                 errors.append(f'scene {n}: "to" must be one of our agents or "human"')
-            if not spoken(sc):
-                errors.append(f'scene {n}: a talk beat needs a "say" line')
+            if not (sc.get('line') or sc.get('title') or spoken(sc)):
+                errors.append(f'scene {n}: a talk beat needs the character\'s "line" (its speech bubble), or the frame-0 "title" with the narrator\'s "say"')
+        if sc.get('line') is not None:
+            line = str(sc.get('line', ''))
+            wl = len(line.split())
+            if t != 'talk':
+                errors.append(f'scene {n}: "line" (a speech bubble) belongs on a talk beat')
+            if sc.get('title'):
+                errors.append(f'scene {n}: a beat has the title or a bubble line, not both: put the line on the next beat')
+            if spoken(sc):
+                errors.append(f'scene {n}: a beat has the narrator ("say") or a character\'s bubble ("line"), not both: they would talk over each other')
+            if wl > 10 or len(line) > 56:
+                errors.append(f'scene {n}: bubble line has {wl} words; 8 or fewer (people read it in about a second)')
+            elif wl > 8:
+                warnings.append(f'scene {n}: bubble line has {wl} words; 8 or fewer reads faster')
         if t == 'intro':
             if len(str(sc.get('name', ''))) > 16:
                 errors.append(f'scene {n}: intro name longer than 16 characters')
@@ -195,8 +208,8 @@ def main(path):
                     errors.append(f'scene {n}: "{str(it[0])[:20]}" is not one of our agents; {t} lines are real words or events from our agents\' reports only')
         if t == 'cta' and not sc.get('title'):
             errors.append(f'scene {n}: cta needs a title')
-        if sc.get('speaker') is not None and sc.get('speaker') not in SPEAKERS:
-            errors.append(f'scene {n}: speaker must be one of our agents, "human" or "narrator"')
+        if sc.get('speaker') is not None:
+            warnings.append(f'scene {n}: "speaker" is ignored: the narrator speaks every "say"; characters speak in bubbles ("line" on a talk beat)')
         for tx in texts(sc):
             if len(tx) > 90:
                 warnings.append(f'scene {n}: text over 90 characters: "{tx[:40]}..."')
@@ -206,6 +219,25 @@ def main(path):
             for b in BANNED:
                 if b in low:
                     errors.append(f'scene {n}: "{b}" reads as an income promise; remove it')
+    for i, sc in enumerate(scenes):
+        if sc.get('type') == 'intro' and not any(x.get('type') == 'card' and x.get('agent') == sc.get('agent') for x in scenes[i + 1:i + 5]):
+            errors.append(f'scene {i + 1}: an intro ends on that agent\'s card (what it does for the viewer) within the next 4 beats')
+    ep, nxt = spec.get('episode'), spec.get('next')
+    if not (isinstance(ep, int) and not isinstance(ep, bool) and ep >= 1):
+        errors.append('spec needs "episode": this video\'s number in the series (1 + the videos posted before it, one per slot)')
+    if nxt not in ('today', 'tomorrow'):
+        errors.append('spec needs "next": "today" if another slot posts later today, else "tomorrow" (3 videos a day: never promise "tomorrow" when one comes today)')
+    for i, sc in enumerate(scenes):
+        kick = str(sc.get('kicker', '')).lower() if sc.get('type') == 'cta' else ''
+        allsay = (kick + ' ' + (spoken(sc).lower() if sc.get('type') == 'cta' else ''))
+        if nxt == 'today' and re.search(r'tomorrow', allsay):
+            errors.append(f'scene {i + 1}: says "tomorrow" but the next episode comes later today ("next": "today")')
+        if nxt == 'tomorrow' and re.search(r'later today|tonight|in a few hours', allsay):
+            errors.append(f'scene {i + 1}: promises an episode today but "next" is "tomorrow"')
+    first_says = [spoken(sc) for sc in scenes[:2] if spoken(sc)]
+    if scenes and not any(re.search(r'\bai\b|agent', x, re.I) for x in first_says):
+        errors.append('the narrator must say what this is in the first 2 beats: a "say" that mentions the AI agents (a cold viewer needs the premise at once)')
+
     # the offer: every video says what Tiny Office is, one thing it does for the viewer, and how to try it
     alltext = ' '.join(tx for sc in scenes for tx in texts(sc)).lower()
     if scenes and not re.search(r'tiny office|12 agents|your (own )?(ai )?(office|team)|the (same )?team', alltext):
@@ -227,12 +259,14 @@ def main(path):
     est, i = 0.0, 0
     while i < len(scenes):
         j = i + 1
-        while j < len(scenes) and not spoken(scenes[j]):
+        while j < len(scenes) and not spoken(scenes[j]) and not scenes[j].get('line'):
             j += 1
         beats = sum(float(sc['dur']) if isinstance(sc.get('dur'), (int, float)) and not isinstance(sc.get('dur'), bool)
                     else BASE.get(sc.get('type'), 1.5) for sc in scenes[i:j])
         say = spoken(scenes[i])
-        voice = len(say.split()) / 3.4 + 0.2 if say else 0.0
+        voice = len(say.split()) / 2.7 + 0.35 if say else 0.0
+        if scenes[i].get('line') and scenes[i].get('type') == 'talk':
+            beats = max(beats, 0.8 + 0.22 * len(str(scenes[i]['line']).split()))
         est += max(beats, voice); i = j
     for i, sc in enumerate(scenes):
         say = spoken(sc)
@@ -240,26 +274,27 @@ def main(path):
             continue
         words = len(say.split())
         if i == 0 and words > 16:
-            errors.append(f'scene 1: the spoken hook has {words} words; it must land in about 3 seconds (10 or fewer)')
-        elif i == 0 and words > 10:
-            warnings.append(f'scene 1: the spoken hook has {words} words; 10 or fewer lands faster')
-        elif words > 16:
-            errors.append(f'scene {i + 1}: "say" has {words} words; one beat says one short thing (12 or fewer)')
-        elif words > 12:
-            warnings.append(f'scene {i + 1}: "say" has {words} words; 12 or fewer keeps the cuts fast')
+            errors.append(f'scene 1: the narrator\'s first line has {words} words; it must land in about 3 seconds (12 or fewer)')
+        elif i == 0 and words > 12:
+            warnings.append(f'scene 1: the narrator\'s first line has {words} words; 12 or fewer lands faster')
+        elif words > 18:
+            errors.append(f'scene {i + 1}: "say" has {words} words; one beat says one short thing (14 or fewer)')
+        elif words > 14:
+            warnings.append(f'scene {i + 1}: "say" has {words} words; 14 or fewer keeps the cuts fast')
         if re.search(r'\b(?:two|three|four|five|six|seven|eight|nine|ten|hundred|thousand)\b', say, re.I) and facts_has_numbers(spec):
             warnings.append(f'scene {i + 1}: write numbers in "say" as digits, so they can be checked against facts')
-    if scenes and est > 32:
-        errors.append(f'the video runs about {est:.0f}s; cut lines or beats (target 15 to 26)')
-    elif scenes and est > 26:
-        warnings.append(f'the video runs about {est:.0f}s; 15 to 26 seconds is the target')
+    if scenes and est > 60:
+        errors.append(f'the video runs about {est:.0f}s; cut lines or beats (episodes 20 to 35 s; a team pilot up to 45 s)')
+    elif scenes and est > 45:
+        warnings.append(f'the video runs about {est:.0f}s; episodes run 20 to 35 s, a team pilot up to 45 s')
     elif scenes and est < 9:
         warnings.append(f'the video runs about {est:.0f}s; under 10 seconds rarely tells a story')
 
     # every number on screen should come from spec["facts"] (real data) or be the day number
     facts = spec.get('facts') or {}
     allowed = set()
-    for v in list(facts.values()) + [spec.get('seed')]:
+    ep = spec.get('episode') if isinstance(spec.get('episode'), int) and not isinstance(spec.get('episode'), bool) else None
+    for v in list(facts.values()) + [spec.get('seed')] + ([ep, ep + 1] if ep else []):
         n = norm(v)
         if n is not None:
             allowed.add(n)

@@ -16,6 +16,6 @@ The agents change only `videos/`, `agents/` and `LEARNED.md`. Pull requests and 
 
 ## Credits
 - Voice: synthesized with [Kyutai Pocket TTS](https://huggingface.co/kyutai/pocket-tts) (weights CC BY 4.0), using the casual voice recorded by Alba MacKenna ([kyutai/tts-voices](https://huggingface.co/kyutai/tts-voices), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Fallback voice: [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (Apache-2.0).
-- Character voices: Pocket TTS voices "javert" and "marius" (voice donations, CC0) and "caro_davy" (voice-zero, CC0), from [kyutai/tts-voices](https://huggingface.co/kyutai/tts-voices).
+- Characters speak in babble generated in code (scripts/babble.py); the narrator is the only voice.
 - Fonts: Fira Sans (SIL Open Font License), Fredoka and Nunito Sans (SIL Open Font License); licence files in skills/tiny-office-studio/assets/fonts.
 - Characters, music and sound effects are drawn and generated in code by the scripts in this repository.

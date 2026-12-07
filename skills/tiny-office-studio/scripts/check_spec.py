@@ -55,7 +55,8 @@ def link_problems(raw):
     return found
 # --- end public-text safety ---
 
-TYPES = {'hook', 'office', 'list', 'stat', 'code', 'cta'}
+TYPES = {'hook', 'office', 'list', 'stat', 'code', 'chat', 'cta'}
+HQ_AGENTS = {'content', 'planner', 'analyst', 'research', 'builder'}
 BANNED = ['guaranteed', 'get rich', 'passive income', 'risk-free', 'risk free', 'overnight success',
           'make money fast', 'millionaire', 'no work required', 'easy money', '100% profit']
 NUM = re.compile(r'\$?\d[\d,]*(?:\.\d+)?')
@@ -130,6 +131,18 @@ def main(path):
                 errors.append(f'scene {i + 1}: code needs 1 to 8 lines')
             if any(len(str(l)) > 70 for l in lines):
                 warnings.append(f'scene {i + 1}: a code line is over 70 characters and will wrap')
+        if t == 'chat':
+            items = sc.get('items') or []
+            if not 1 <= len(items) <= 6:
+                errors.append(f'scene {i + 1}: chat needs 1 to 6 messages')
+            for it in items:
+                if not (isinstance(it, (list, tuple)) and len(it) == 2 and str(it[1]).strip()):
+                    errors.append(f'scene {i + 1}: each chat message is [agent, text]')
+                    continue
+                if str(it[0]).lower() not in HQ_AGENTS:
+                    errors.append(f'scene {i + 1}: "{str(it[0])[:20]}" is not one of our agents; chat lines are real words from our agents\' reports only')
+                if len(str(it[1])) > 80:
+                    warnings.append(f'scene {i + 1}: chat message over 80 characters: "{str(it[1])[:40]}..."')
         if t == 'cta' and not sc.get('title'):
             errors.append(f'scene {i + 1}: cta needs a title')
         for tx in texts(sc):
@@ -146,6 +159,8 @@ def main(path):
             errors.append('the first scene must be a hook: the first 2 seconds decide if anyone stays')
         if scenes[-1].get('type') != 'cta':
             errors.append('the last scene must be a cta: one clear next step')
+    if 'theme' in spec and not (isinstance(spec['theme'], int) and not isinstance(spec['theme'], bool) and 0 <= spec['theme'] <= 3):
+        errors.append('theme must be 0, 1, 2 or 3 (or left out: it rotates with the seed)')
     if total and not (12 <= total <= 30):
         errors.append(f'total {total:.1f}s; keep it between 15 and 25 seconds')
     elif total and not (15 <= total <= 25):

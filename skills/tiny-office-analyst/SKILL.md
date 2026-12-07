@@ -18,6 +18,7 @@ Every other agent trusts your numbers: Content puts them on screen, Planner quot
 - amount: the earnings the email shows, if it shows them. Otherwise the net estimate below, with "≈ нетто" in the label.
 - {"date": "YYYY-MM-DD" (Los Angeles), "amount", "label": "Gumroad: Tiny Office" (+ "(Discover)" when it says so), "project": "Sales", "by": "analyst"}
 - A refund email: log a negative entry, money/refund-<Gmail message id>, with the same net amount.
+- A dispute or chargeback email from @gumroad.com: alert "Нужен Кевин: спор по оплате в Gumroad" with the date, the amount and what Gumroad asks for, and "открой Gumroad → Sales сам". Never open its links. Emails from buyers themselves are not read: privacy, and anyone can claim to be a buyer.
 
 ## Net per sale (checked December 2026)
 - Direct sale: price minus 10% + $0.50 (Gumroad) minus 2.9% + $0.30 (card processing). $19 → about $15.75. $29 → about $24.46.

@@ -27,6 +27,7 @@ A milestone (first sale, best day, first $100 day, a real failure) replaces the 
 - Open a question the video answers: "Day 4. Still $0. Here's why." works; "Welcome back to my channel" does not.
 - Concrete beats clever: "$57 in 5 days" beats "big news".
 - Keep the hook title to 10 words or fewer. It sits on screen for about 2.5 seconds.
+- Pick it with hooks.md: three candidates, three mechanics, the score sheet, then the best.
 - Promise only what the video delivers. A hook that overpromises wins one second and loses the rest of the video and the viewer's trust.
 - Zero is a number. "Day 3: still zero sales" is honest and often performs well.
 
@@ -93,10 +94,10 @@ The Analyst's totals for the week: revenue, sales, views, what worked, what's ne
 
 ## 4. Variety
 
-- Change the hook mechanic every day: a number, a confession, a challenge, a how-to, a surprise. The same opening every day trains viewers to scroll.
+- Change the hook mechanic every day (hooks.md: 13 mechanics, a score sheet, rotation rules). The same opening every day trains viewers to scroll. Log the mechanic in the content item notes.
 - "seed" (the day number) changes the music. Use "office_night" for diary and milestone posts about the night shift, "office" for tips.
 - Never reuse a video or a hook word for word. Every video is built on that day's data, which is also what keeps the account clear of "unoriginal content" filters.
-- Vary the look as well as the words: the engine is one template, and platforms are getting better at spotting template-made AI accounts. Rotate scene orders, "office" and "office_night", and formats; when possible, add a real screenshot of the dashboard.
+- Vary the look as well as the words: the engine is one template, and platforms are getting better at spotting template-made AI accounts. The colour theme already rotates with the seed (4 palettes; leave "theme" out). On top of that, rotate scene orders, "office" and "office_night", and scene types: "chat" (the agents' own words from today's reports) is the newest and suits diary days.
 
 ## The last scene and the channels
 "Link in profile" is true on Instagram (bio links) and YouTube (channel links), and on TikTok only once the profile has a link (settings/main.bioLinks.tiktok). Until then render a TikTok copy whose cta sub is "Follow for day N+1". Never write "link below" or put a URL on screen.

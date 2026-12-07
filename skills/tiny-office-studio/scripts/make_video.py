@@ -12,8 +12,10 @@ Spec:
     {"type": "list",  "title": "Today in the office", "items": [["Analyst","First sale: $29"],["Content","Made this video"]], "dur": 5},
     {"type": "stat",  "label": "Revenue so far", "value": 57, "prefix": "$", "note": "Goal: $100 a day", "dur": 3},
     {"type": "code",  "title": "Steal this agent", "lines": ["You are Planner...", "..."], "dur": 6},
+    {"type": "chat",  "title": "Overheard in the office", "items": [["Analyst","Day 3 total: $57"],["Content","Posting at 2:14 PM"]], "dur": 5},
     {"type": "cta",   "title": "Want your own AI office?", "sub": "Link in bio", "dur": 2.6}
-  ]
+  ],
+  "theme": 0                      # optional: 0 blush, 1 mint, 2 sunset, 3 lilac; default rotates with the seed
 }
 Keep text inside the safe zone: nothing in the top 220 px, the bottom 420 px or the right 140 px.
 """
@@ -38,6 +40,13 @@ BLUE = (221, 233, 255); PINK = (255, 214, 231); POWDER = (248, 243, 247)
 AGENT_COLORS = {'planner': (159, 208, 255), 'content': (166, 238, 240), 'analyst': (217, 194, 255), 'research': (170, 184, 255),
                 'builder': (255, 179, 209), 'chief': (255, 158, 196), 'finance': (255, 224, 138), 'sales': (255, 201, 168)}
 SAFE_L, SAFE_R, SAFE_T, SAFE_B = 80, W - 140, 220, H - 420
+# Light pastel palettes (top-left colour, bottom-right colour, accent). The look rotates day to day so the
+# account doesn't read as one repeated template; white text on every accent stays readable (contrast 3.5:1 or more).
+THEMES = [((221, 233, 255), (255, 214, 231), (255, 46, 136)),   # 0 blush, the brand look
+          ((214, 245, 236), (226, 232, 255), (0, 128, 110)),    # 1 mint
+          ((255, 236, 214), (255, 214, 231), (226, 84, 30)),    # 2 sunset
+          ((234, 226, 255), (214, 236, 255), (110, 72, 230))]   # 3 lilac
+HQ_AGENTS = ('content', 'planner', 'analyst', 'research', 'builder')
 
 
 def font(name, size):
@@ -56,6 +65,12 @@ def pop(t):  # overshoot pop for titles
 
 
 _BG = None
+def set_theme(i):
+    global BLUE, PINK, ACC, _BG
+    BLUE, PINK, ACC = THEMES[int(i) % len(THEMES)]
+    _BG = None
+
+
 def background():
     global _BG
     if _BG is None:
@@ -248,7 +263,38 @@ def scene_cta(sc, t, d):
     return im
 
 
-SCENES = {'hook': scene_hook, 'office': scene_office, 'list': scene_list, 'stat': scene_stat, 'code': scene_code, 'cta': scene_cta}
+def scene_chat(sc, t, d):
+    """The agents' group chat. items: [[agent, text], ...]; the lines come from that day's real reports."""
+    im = background(); dr = ImageDraw.Draw(im, 'RGBA')
+    y = text_block(dr, sc.get('title', ''), F_TITLE(84), SAFE_L, 270, SAFE_R - SAFE_L, INK) if sc.get('title') else 300
+    items = [it for it in (sc.get('items') or []) if isinstance(it, (list, tuple, str))][:6]
+    step = (d - 0.8) / max(1, len(items))
+    y += 40
+    f_name = F_BOLD(36); f_msg = F_TEXT(46)
+    maxw = int((SAFE_R - SAFE_L - 80) * 0.95)
+    for i, it in enumerate(items):
+        who, what = ((tuple(it) + ('', ''))[:2]) if isinstance(it, (list, tuple)) else ('', it)
+        who, what = str(who)[:24], str(what)[:200]
+        tt = t - 0.25 - i * step
+        if tt <= 0: break
+        a = int(255 * ease(tt / 0.3)); dy = int(30 * (1 - ease(tt / 0.3)))
+        lines = wrap(dr, what, f_msg, maxw - 60)[:4]
+        bw = min(maxw, max([dr.textlength(l, font=f_msg) for l in lines] + [dr.textlength(who, font=f_name)]) + 60)
+        bh = 64 + len(lines) * 56 + 22
+        if y + bh > SAFE_B: break
+        x0 = SAFE_L + 80
+        col = AGENT_COLORS.get(who.lower(), (255, 158, 196))
+        dr.ellipse((SAFE_L, y + dy + 4, SAFE_L + 60, y + dy + 64), fill=col + (a,))
+        dr.rounded_rectangle((x0, y + dy, x0 + bw, y + dy + bh), radius=34, fill=(255, 255, 255, int(a * 0.95)))
+        dr.text((x0 + 30, y + dy + 16), who, font=f_name, fill=MUTE + (a,))
+        for j, ln in enumerate(lines):
+            dr.text((x0 + 30, y + dy + 62 + j * 56), ln, font=f_msg, fill=INK + (a,))
+        y += bh + 26
+    return im
+
+
+SCENES = {'hook': scene_hook, 'office': scene_office, 'list': scene_list, 'stat': scene_stat, 'code': scene_code,
+          'chat': scene_chat, 'cta': scene_cta}
 
 
 # ---------------- music ----------------
@@ -308,6 +354,7 @@ def music(path, seconds, seed=0):
 
 def render(spec, out):
     scenes = spec['scenes']
+    set_theme(spec['theme'] if isinstance(spec.get('theme'), int) else int(spec.get('seed', 1)) - 1)
     total = sum(float(s.get('dur', 3)) for s in scenes)
     wav = out + '.music.wav'
     music(wav, total, int(spec.get('seed', 0)))

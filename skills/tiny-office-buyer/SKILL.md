@@ -36,6 +36,7 @@ The common ones and their honest answers: references/objections.md. Answer one o
 ## Price and offer (facts)
 - $19, fixed. Keep the 9-ending (field experiments: it raised demand, especially for new products). Don't use "pay what you want" with a higher suggested price: in real payments high suggestions mostly don't raise what people pay, and naming a price can make some people not buy.
 - One product, one call to action per piece.
+- Never suggest a price under $9: below $6.61 no sale can reach the 300% markup target (tiny-office-hq, Money).
 - Net per direct sale is about $15.75 after Gumroad's fee and card processing (tiny-office-funnel, scripts/funnel.py).
 - Refunds: lenient refund terms raise purchases more than returns in retail studies, but every refund is a manual click for Kevin. So copy never promises a guarantee or "risk-free".
 - Price and page changes are Kevin's actions. Suggest at most one a month, in a report, under "Идея (необязательно):", and only when tiny-office-funnel says the leak is the offer (views fine, sales clearly below goal).

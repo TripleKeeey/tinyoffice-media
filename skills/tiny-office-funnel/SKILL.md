@@ -31,7 +31,9 @@ Run the script; never estimate in your head.
 python3 scripts/funnel.py net   --price 19                    # net per sale: 15.75 direct, 13.30 via Discover
 python3 scripts/funnel.py need  --goal 100 --price 19 --views 20000
 python3 scripts/funnel.py check --views 42000 --sales 3 --days 7 --goal 100 --price 19
+python3 scripts/funnel.py margin --price 19 --sales 40 --days 7 --fixed-month 100
 ```
+- `margin`: the business math. Revenue, fees, the plan's share, profit, margin and markup against the 300% target (a 75% margin), the sales the target needs, and the lowest price that can still reach it ($6.61 at a 300% target).
 - `need`: sales a day for the goal (about 6.35 at $19), and the sales per 1,000 views the goal needs at today's traffic. Without --views it prints a table for 1,000 to 250,000 views a day.
 - `check`: our sales per 1,000 views with a 95% range, what the goal needs, the chance of so few sales if we were on goal, and a verdict:
   - **below goal: clear** → find the leaking stage (next section)
@@ -55,5 +57,5 @@ Go top-down and stop at the first failing stage.
 - Write every change into the report ("изменили: ..., с даты ...") so the Analyst can compare before and after.
 
 ## Files
-- scripts/funnel.py: fees, goal math and the verdict (standard library, JSON out).
+- scripts/funnel.py: fees, goal math, the verdict and the margin math (standard library, JSON out).
 - references/evidence.md: sources for every fact above.

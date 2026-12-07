@@ -9,6 +9,13 @@
   funnel.py check --views 42000 --sales 3 --days 7 --goal 100 --price 19
       Observed sales per 1,000 views with a 95% range (exact Poisson), the rate the
       goal needs at this traffic, and a verdict that separates a real gap from noise.
+  funnel.py margin --price 19 --sales 40 --days 7 --fixed-month 100 [--discover-sales 2] [--target 300]
+      Business math for a period: revenue, Gumroad and card fees, the period's share of
+      fixed costs (the Claude plan), profit, margin and markup against the target, the
+      sales the target needs, and the lowest price that can still reach it.
+
+Margin = profit / revenue (never above 100%). Markup = profit / all costs. A 300% markup
+(profit three times the costs) is the same as a 75% margin.
 
 Fees (Gumroad help center and pricing, checked December 2026):
   direct sale (profile or own link): 10% + $0.50, plus card processing 2.9% + $0.30
@@ -74,6 +81,54 @@ def poisson_ci(k, alpha=0.05):
         lower = _solve(lambda lam: poisson_cdf(k - 1, lam), 1 - alpha / 2, 0.0, hi_bound)
     upper = _solve(lambda lam: poisson_cdf(k, lam), alpha / 2, 0.0, hi_bound)
     return lower, upper
+
+
+def per_sale_cost(price, channel='direct'):
+    """Variable cost of one sale: Gumroad's cut plus card processing (Discover: 30% flat)."""
+    if channel == 'discover':
+        return price * DISCOVER_RATE
+    return price * (DIRECT_RATE + CARD_RATE) + DIRECT_FIXED + CARD_FIXED
+
+
+def margin(price, sales, days, fixed_month, discover_sales=0, target_pct=300.0):
+    if price <= 0 or days <= 0 or fixed_month < 0:
+        raise ValueError('price and days must be positive, fixed costs not negative')
+    if sales < 0 or discover_sales < 0 or discover_sales > sales:
+        raise ValueError('sales must be >= discover sales >= 0')
+    m = target_pct / 100
+    fixed = fixed_month * days / 30.4375
+    v = per_sale_cost(price)
+    revenue = sales * price
+    variable = (sales - discover_sales) * v + discover_sales * per_sale_cost(price, 'discover')
+    costs = variable + fixed
+    profit = revenue - costs
+    denom = price - (1 + m) * v
+    need = (1 + m) * fixed / denom if denom > 0 else None
+    rate = DIRECT_RATE + CARD_RATE
+    floor = (1 + m) * (DIRECT_FIXED + CARD_FIXED) / (1 - (1 + m) * rate) if (1 + m) * rate < 1 else None
+    out = {
+        'days': days, 'price': price, 'sales': sales, 'discover_sales': discover_sales,
+        'revenue': round(revenue, 2), 'fees': round(variable, 2), 'fixed_costs': round(fixed, 2),
+        'costs': round(costs, 2), 'profit': round(profit, 2),
+        'margin_pct': round(profit / revenue * 100, 1) if revenue > 0 else None,
+        'markup_pct': round(profit / costs * 100, 1) if costs > 0 else None,
+        'target_markup_pct': target_pct,
+        'target_as_margin_pct': round(m / (1 + m) * 100, 1),
+        'sales_needed_for_target': math.ceil(need - 1e-9) if need is not None else None,
+        'sales_per_day_needed_for_target': round(need / days, 2) if need is not None else None,
+        'markup_per_direct_sale_pct': round((price - v) / v * 100, 1),
+        'markup_per_discover_sale_pct': round((1 - DISCOVER_RATE) / DISCOVER_RATE * 100, 1),
+        'lowest_price_for_target': round(floor, 2) if floor is not None else None,
+    }
+    if out['markup_pct'] is None:
+        out['verdict'] = 'no costs and no sales in this period'
+    elif out['markup_pct'] >= target_pct:
+        out['verdict'] = 'at or above target'
+    elif need is None:
+        out['verdict'] = 'below target: impossible at this price, raise the price'
+    else:
+        out['verdict'] = f"below target: needs {out['sales_needed_for_target']} sales in {days:g} days"
+    return out
 
 
 def need(goal, price, views=None, channel='direct'):
@@ -146,12 +201,19 @@ def main(argv=None):
     c.add_argument('--sales', type=int, required=True); c.add_argument('--days', type=float, default=7)
     c.add_argument('--goal', type=float, default=100); c.add_argument('--price', type=float, required=True)
     c.add_argument('--channel', choices=['direct', 'discover'], default='direct')
+    d = sub.add_parser('margin'); d.add_argument('--price', type=float, required=True)
+    d.add_argument('--sales', type=int, required=True); d.add_argument('--days', type=float, default=30.4375)
+    d.add_argument('--fixed-month', type=float, required=True, help='monthly fixed costs, e.g. the Claude plan')
+    d.add_argument('--discover-sales', type=int, default=0); d.add_argument('--target', type=float, default=300.0,
+                   help='target markup in percent (300 = profit three times the costs)')
     args = p.parse_args(argv)
     try:
         if args.cmd == 'net':
             out = {'price': args.price, 'channel': args.channel, 'net_per_sale': net(args.price, args.channel)}
         elif args.cmd == 'need':
             out = need(args.goal, args.price, args.views, args.channel)
+        elif args.cmd == 'margin':
+            out = margin(args.price, args.sales, args.days, args.fixed_month, args.discover_sales, args.target)
         else:
             if args.sales < 0:
                 raise ValueError('sales cannot be negative')

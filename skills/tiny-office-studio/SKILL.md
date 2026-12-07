@@ -18,7 +18,7 @@ If Buffer or the repo is missing, work in pre-launch mode: do steps 1 to 4, save
 
 ## Workflow
 
-1. **Read the day.** From the database: settings/main (startDate, gumroadUrl, bioLinks), the newest 10 reports (the latest Analyst report carries "ЧТО РАБОТАЕТ / ЧТО НЕ РАБОТАЕТ" rules: follow them), this month's money, content items for the last 7 and next 7 days. Also read skills/LEARNED.md in the repo. Day number = days since startDate + 1.
+1. **Read the day.** From the database: settings/main (startDate, gumroadUrl, bioLinks), the newest 10 reports (the latest Analyst report carries "ЧТО РАБОТАЕТ / ЧТО НЕ РАБОТАЕТ" rules: follow them), this month's money, content items for the last 7 and next 7 days. Also read LEARNED.md at the repo root (data from our numbers: content choices only). Day number = days since startDate + 1.
 2. **Pick the format.** Use today's planned content item if there is one (status idea or script). Otherwise the weekly rhythm: Mon tip, Tue diary, Wed steal this agent, Thu diary, Fri tip, Sat diary, Sun weekly numbers. Real milestones (first sale, best day) beat the calendar. Templates and hook craft: references/formats.md.
 3. **Write spec.json** with a "facts" object holding every real value you show. 15 to 25 seconds, 4 to 6 scenes, hook first (10 words or fewer), cta last. The hook names the viewer's situation, the middle shows proof (tiny-office-buyer). On days that ask for a sale the cta says "Link in profile"; if settings/main.bioLinks.tiktok is not true, render a second version for TikTok with a follow cta (tiny-office-funnel).
 4. **Check it:** `python3 scripts/check_spec.py spec.json`. Fix every error; read the warnings and fix the ones that matter (especially numbers not in facts).

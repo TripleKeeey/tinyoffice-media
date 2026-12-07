@@ -165,10 +165,8 @@ def check(text, kind='caption', channel=None, bio_link=None, facts=None, fact=No
             warnings.append(f'number "{n}" is not in the facts: show only real numbers, or add the fact')
 
     urls = re.findall(URL, text)
-    if urls and kind in ('caption', 'hook', 'title') and channel in ('tiktok', 'instagram'):
-        warnings.append('link in a TikTok/Instagram caption: it will not click; say "link in profile" instead')
-    if urls and channel == 'youtube' and kind in ('caption', 'title'):
-        warnings.append('link in a Shorts title/description: YouTube does not make it clickable; the link lives on the channel page')
+    if urls and kind in ('caption', 'hook', 'title', 'bio'):
+        errors.append('a URL in public text: banned (it won\'t click, and only the profile link Kevin set is ours); say "link in profile"')
     says_bio = re.search(r'\blink (?:in|on) (?:the |our )?(?:bio|profile)\b', low)
     if says_bio and channel == 'tiktok' and bio_link == 'no':
         errors.append('"link in bio" on TikTok, but the TikTok profile has no link yet: use a follow CTA')

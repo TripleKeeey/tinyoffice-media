@@ -23,10 +23,10 @@ Kevin set up the accounts once. He doesn't read, approve or answer anything.
 | Agent | When (Los Angeles) | Job | Skills to load |
 |---|---|---|---|
 | Content | daily 5:23 | the day's video: spec, render, host, schedule in Buffer | hq, studio, buyer, funnel |
-| Planner | daily 5:51 | short morning status, for reading only | hq, funnel |
-| Analyst | daily 21:37 | sales, views, pace, what works | hq, analyst, funnel |
-| Research | Mondays 13:37 | Claude changes, competitors and prices, platform rules, hooks | hq, buyer, funnel |
-| Builder | Thursdays 14:19 | free agent of the week, product idea, LEARNED.md | hq, buyer |
+| Planner | daily 5:51 | short morning status, for reading only | hq (+ references/brief.md), funnel |
+| Analyst | daily 21:37 | sales, views, pace, what works | hq, analyst (+ whatworks.py), funnel |
+| Research | Mondays 13:37 | Claude changes, competitors and prices, platform rules, hooks | hq, research, buyer, funnel |
+| Builder | Thursdays 14:19 | free agent of the week, product idea, LEARNED.md | hq, agent-craft, buyer |
 
 ## The Command Center database
 The artifact's slug is in your task prompt (never write it into public files). Data tools: one ToolSearch call, `select:mcp__claude-artifacts__db_get,mcp__claude-artifacts__db_list,mcp__claude-artifacts__db_query,mcp__claude-artifacts__db_write`.

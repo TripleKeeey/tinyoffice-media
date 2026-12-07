@@ -51,6 +51,9 @@ Video results are heavy-tailed and partly luck: the same video can flop or fly. 
 - a rule needs a clear gap (the better median at least 1.5 times the other) in the last 7 days;
 - one viral video is an outlier: note it, copy what transfers (the hook type, the topic), not the luck;
 - sales "after" a post means within 72 hours. That's a hint, not proof.
+**Run the numbers, don't eyeball them.** Save the last 14 days of posts outside the clone (e.g. /tmp/posts.json): one object per post per channel with date, slot, format, mechanic (from the content item's notes), channel and every metric Buffer gives (views, likes, shares, comments). Then:
+`python3 skills/tiny-office-analyst/scripts/whatworks.py /tmp/posts.json --by slot`, again with `--by format` and `--by mechanic`, and with `--metric shares` when shares exist.
+It compares each group's median with all other posts: the ratio, a 90% bootstrap interval and a Mann-Whitney test (ranks, so one viral video can't fake a win). Use its verdicts as they are: "правило" may go under ЧТО РАБОТАЕТ / ЧТО НЕ РАБОТАЕТ with its n, medians and ratio; "гипотеза" is reported as a hypothesis; "нет разницы" means keep testing. Where Buffer gives shares or likes, compare rates per view too (platforms rank on rates: studio references/platforms.md).
 End every report with "ЧТО РАБОТАЕТ:" and "ЧТО НЕ РАБОТАЕТ:", 1 or 2 rules each, each with its numbers. A rule that held two weeks in a row is marked "(2 недели)": the Builder may move it into LEARNED.md.
 
 ## Alerts (kind "alert", title starting "Нужен Кевин:")

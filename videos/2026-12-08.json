@@ -1,0 +1,220 @@
+{
+ "episode": 3,
+ "hook": "Who gets *fired* on Day 2?",
+ "hook_until": 2.4,
+ "header": "TinyOfficeLab · Day 2 · made by AI agents",
+ "progress": true,
+ "music": "pizzicato",
+ "facts": {
+  "day": 2,
+  "next_day": 3,
+  "price": 19,
+  "agents_in_kit": 12,
+  "jobs_one_owner_does": 5,
+  "sonnet_version_major": 4,
+  "sonnet_version_minor": 6
+ },
+ "end_lines": [
+  "Who gets fired on *Day 3*?",
+  "Comment a name",
+  "12 AI agents for your Claude",
+  "*$19* · needs a paid Claude plan",
+  "Shop: see profile"
+ ],
+ "beats": [
+  {
+   "set": "31_set_boss_office",
+   "cast": [
+    [
+     "boss",
+     2
+    ],
+    [
+     "human",
+     2
+    ]
+   ],
+   "who": "boss",
+   "say": "[dramatic] Someone gets fired today.",
+   "zoom": "slam",
+   "shake": true,
+   "fx": [
+    [
+     0.0,
+     "boom"
+    ]
+   ]
+  },
+  {
+   "who": "human",
+   "say": "Again?! You fired me yesterday!"
+  },
+  {
+   "who": "boss",
+   "say": "Yesterday was practice.",
+   "zoom": "punch",
+   "pad": 0.4
+  },
+  {
+   "set": "34_set_archive",
+   "cast": [
+    [
+     "boss",
+     2
+    ],
+    [
+     "detective",
+     2
+    ]
+   ],
+   "who": "detective",
+   "say": "Claude's changelog: Sonnet 4.6 leaves the model picker today.",
+   "badge": "FINDING · source: Claude's changelog",
+   "fx": [
+    [
+     0.0,
+     "ding"
+    ]
+   ],
+   "lead": 0.4
+  },
+  {
+   "who": "boss",
+   "say": "A model? I can't fire a {fucking} model!",
+   "shake": true,
+   "cast": [
+    [
+     "boss",
+     2
+    ],
+    [
+     "detective",
+     2
+    ],
+    [
+     "human",
+     2
+    ]
+   ]
+  },
+  {
+   "who": "detective",
+   "say": "Not fired. Deprecated.",
+   "zoom": "punch",
+   "pad": 0.4
+  },
+  {
+   "cast": [
+    [
+     "detective",
+     2
+    ],
+    [
+     "human",
+     2
+    ]
+   ],
+   "who": "human",
+   "say": "[angry] Who the {fuck} reads changelogs? I did five jobs alone!",
+   "card": "Then Gary *snapped*",
+   "fx": [
+    [
+     0.0,
+     "record"
+    ]
+   ],
+   "lead": 0.42
+  },
+  {
+   "who": "detective",
+   "say": "I do. It's my only job.",
+   "zoom": "punch",
+   "fx": [
+    [
+     "end",
+     "rimshot"
+    ]
+   ],
+   "pad": 0.85
+  },
+  {
+   "set": "37_set_dashboard",
+   "cast": [
+    [
+     "boss",
+     2
+    ]
+   ],
+   "who": "boss",
+   "say": "By morning: findings with sources. For your Claude. Nineteen bucks.",
+   "badge": "12 AI agents for your Claude · $19",
+   "zoom": "punch",
+   "fx": [
+    [
+     0.0,
+     "whoosh"
+    ],
+    [
+     "end",
+     "cash"
+    ]
+   ],
+   "lead": 0.25,
+   "pad": 0.5
+  },
+  {
+   "cast": [
+    [
+     "boss",
+     2
+    ],
+    [
+     "skeptic",
+     4
+    ]
+   ],
+   "who": "skeptic",
+   "say": "[sarcastic] Fine print: you need a paid Claude plan."
+  },
+  {
+   "who": "boss",
+   "say": "The shop is in our profile."
+  },
+  {
+   "set": "31_set_boss_office",
+   "cast": [
+    [
+     "boss",
+     4
+    ],
+    [
+     "human",
+     2
+    ]
+   ],
+   "who": "boss",
+   "say": "Gary. You're fired. Again.",
+   "stamp": "FIRED",
+   "stamp_at": 0.0,
+   "zoom": "punch",
+   "shake": true,
+   "fx": [
+    [
+     0.0,
+     "boom"
+    ]
+   ],
+   "pad": 0.4
+  },
+  {
+   "endcard": true,
+   "hold": 1.6,
+   "fx": [
+    [
+     0.0,
+     "slam"
+    ]
+   ]
+  }
+ ]
+}

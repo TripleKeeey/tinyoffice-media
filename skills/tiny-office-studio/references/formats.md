@@ -12,7 +12,7 @@
 | Slot | Window | Episode | Goal |
 |---|---|---|---|
 | a | 07:00-08:30 | **Boss's orders**: an absurd memo that hides one real tip | reach and saves |
-| b | 12:00-13:30 | **Spotlight**: one agent introduced like a film hero, ending on its card (Wednesday: the Builder's new free agent) | desire, saves, shares |
+| b | 12:00-13:30 | **Spotlight**: one agent introduced like a film hero, ending on its card (Wednesday: a use case from the Builder) | desire, saves, shares |
 | c | 17:00-19:00 | **Office diary**: the sitcom diary with the real numbers and a cliffhanger (Sunday: the week as a season recap) | story, followers, trust, sales |
 
 Characters, voices, episode numbers, comedy and guardrails: series.md. Pacing and evidence: pacing.md. One post per channel per slot. Content items already planned for today (status idea or script) are made first, in the slot their notes start with ("slot a:", "slot b:", "slot c:"). A real milestone takes slot c that day. The three slots use three different hook mechanics.

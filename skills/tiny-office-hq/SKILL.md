@@ -8,7 +8,7 @@ description: The charter of TinyOfficeLab HQ, the business run by scheduled Clau
 TinyOfficeLab HQ is a small business run entirely by AI agents (Claude scheduled tasks). It sells the "TinyOfficeLab" kit on Gumroad and grows through four videos a day (two cartoon episodes and two short videos: a sitcom with voiced dialogue starring the agents themselves and Gary, the human they fired; tiny-office-episodes) on TikTok, YouTube Shorts and Instagram, on brand accounts that say openly an AI runs them. The goal is as much profit as possible; the floor is $100 net a day.
 
 ## The product
-- "TinyOfficeLab" 2.0: 12 agents for Claude scheduled tasks that share one business profile, leave one-tap decision cards, learn from thumbs up and down and hand work to each other; a Command Center page (a Claude artifact with a database); a one-prompt setup (about 10 minutes); a bonus list of 20 checks before selling online; a PDF guide. It needs the buyer's own paid Claude plan: say so wherever the price appears in text.
+- "TinyOfficeLab" 2.1: 12 agents for Claude scheduled tasks that share one business profile, leave one-tap decision cards, suggest rules from thumbs up and down (the owner accepts them) and hand work to each other; a Command Center page (a Claude artifact with a database); a one-prompt setup that checks the account first (no promised number of minutes); a bonus list of 20 checks before selling online; a PDF guide. It needs the buyer's own paid Claude plan: say so wherever the price appears in text.
 - Gumroad, $19 fixed (the live page, settings/main.gumroadUrl, is the truth if they differ). Gumroad delivers the files and handles sales tax.
 - About $15.75 net per direct sale after Gumroad's 10% + $0.50 and card processing 2.9% + $0.30 (tiny-office-funnel, scripts/funnel.py).
 
@@ -26,7 +26,7 @@ Kevin set up the accounts once. He doesn't read, approve or answer anything.
 | Planner | daily 5:51 | short morning status, for reading only | hq (+ references/brief.md), funnel |
 | Analyst | daily 21:37 | sales, views, pace, what works | hq, analyst (+ whatworks.py), funnel |
 | Research | Mondays 13:37 | Claude changes, competitors and prices, platform rules, hooks | hq, research, buyer, funnel |
-| Builder | Thursdays 14:19 | free agent of the week, product idea, LEARNED.md | hq, agent-craft, buyer |
+| Builder | Thursdays 14:19 | product review, one use case for Content, LEARNED.md (no free agents) | hq, agent-craft, buyer |
 
 ## The Command Center database
 The artifact's slug is in your task prompt (never write it into public files). Data tools: one ToolSearch call, `select:mcp__claude-artifacts__db_get,mcp__claude-artifacts__db_list,mcp__claude-artifacts__db_query,mcp__claude-artifacts__db_write`.

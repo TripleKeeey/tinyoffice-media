@@ -8,7 +8,6 @@
  "facts": {
   "price": 19,
   "agents_in_kit": 12,
-  "setup_minutes": 10,
   "setup_prompts": 1,
   "day": 1
  },
@@ -176,11 +175,11 @@
   },
   {
    "who": "boss",
-   "say": "Setup takes ten minutes. One prompt.",
+   "say": "Setup is one prompt. No code.",
    "slide": {
     "title": "SETUP",
-    "big": "10 MIN",
-    "sub": "one prompt · no code"
+    "big": "1 PROMPT",
+    "sub": "two files · no code"
    }
   },
   {
@@ -199,7 +198,7 @@
     ]
    ],
    "who": "human",
-   "say": "[angry] Ten minutes? It took me a {fucking} year!",
+   "say": "[angry] One prompt? It took me a {fucking} year!",
    "shake": true,
    "fx": [
     [

@@ -27,8 +27,8 @@ MAX_BYTES = {'.mp4': 20 * 1024 * 1024, '.json': 200 * 1024, '.md': 50 * 1024}
 LANES = {
     # Content: today's video, its TikTok copy, its spec; pruning old ones
     'content': [r'videos/\d{4}-\d{2}-\d{2}(?:-[abc])?(?:-tiktok)?\.mp4', r'videos/\d{4}-\d{2}-\d{2}(?:-[abc])?\.json'],
-    # Builder: the free agent of the week and the learned rules
-    'builder': [r'agents/free-\d{2}-[a-z0-9-]{2,40}\.md', r'LEARNED\.md'],
+    # Builder: the learned rules only (no agent files are published: one paid product, nothing given away)
+    'builder': [r'LEARNED\.md'],
 }
 SECRETS = [
     (r'gh[pousr]_[A-Za-z0-9]{20,}', 'GitHub token'), (r'github_pat_[A-Za-z0-9_]{20,}', 'GitHub token'),
@@ -108,7 +108,7 @@ def check_learned(text):
 def check_agent_file(path, text):
     problems = []
     if URLISH.search(text) or EMAIL.search(text):
-        problems.append(f'{path}: links or emails are not allowed in a free agent')
+        problems.append(f'{path}: links or emails are not allowed in an agent file')
     for rx in INJECTION:
         if re.search(rx, text):
             problems.append(f'{path}: suspicious instruction ({rx})')

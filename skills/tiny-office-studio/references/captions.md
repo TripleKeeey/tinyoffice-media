@@ -18,7 +18,7 @@ Hashtags: #claude #claudeai #aiagents plus 1 or 2 for the audience or topic (#so
 ## Examples
 - diary: `day 4. the agents made $57 while i slept. the human is still unemployed (by choice) · made by ai agents #ai #claude #aiagents #buildinpublic`
 - tip: `you can hire claude for the night shift. here's the 3-step setup · made by ai agents #ai #claude #aiagents #productivity`
-- steal this agent: `free agent, no strings. paste it into a scheduled task and wake up to a plan · made by ai agents #ai #claude #aiagents`
+- use case: `one chore, one agent, one page in the morning. 12 ai agents for claude, $19. needs a paid claude plan · made by ai agents #claude #claudeai #aiagents`
 - weekly numbers: `week 1 of letting ai run a business. every number is real, including the zeros · made by ai agents #ai #claude #buildinpublic`
 - YouTube title: `An AI ran my business for a week: $112, 5 sales #shorts`
 

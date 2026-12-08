@@ -25,16 +25,16 @@ Sources and levels for every rule: references/evidence.md.
 ## The decision path
 Before paying, a buyer has to believe five things, in this order. Find the first one that fails and fix that one.
 1. **"This is for me."** They see their own situation in the first seconds: too many tasks, wanting a team, already paying for Claude. Hooks name the situation, not the product.
-2. **"It works."** They see it working: the real dashboard, real agents' reports, our real numbers. Proof beats adjectives.
-3. **"I can do it."** No code, about 10 minutes, one prompt and two attached files. Show the setup, don't just claim it.
+2. **"It works."** They see it working: the real office page, a real report, a decision answered and picked up. Proof beats adjectives. Never our own sales or revenue.
+3. **"I can do it."** No code, one prompt and two attached files, one sitting. The setup checks the account first. Show the setup, don't just claim it, and never state a number of minutes.
 4. **"It's safe."** Clear requirements (a paid Claude plan), what's included, what it does not do, data stays in their own account.
-5. **"Now."** Only real reasons: today's new free agent, a real milestone. Never a fake deadline.
+5. **"Now."** Only real reasons: the next repeating chore on their own calendar (tomorrow's plan, this week's content). Never a fake deadline, never scarcity.
 
 ## Proof, strongest first
 1. The live business: this kit runs TinyOfficeLab HQ itself. The daily diary is the demo.
-2. Real numbers from the database, zeros included. "Day 3: $0" builds more trust than a vague "growing fast".
+2. Real work from the office: a report, a brief, a decision card, a rule suggestion. Never our own sales, revenue or goals (the owner's rule since 7 December 2026).
 3. Real buyers' words: only unedited, only with permission, never written by us.
-4. The free agent of the week: a sample, so it is always one agent, never the kit. Samples bring new buyers but can also replace some sales.
+4. The clean test install of 8 December 2026 (a sample business, standard kit): what a buyer's office holds after the first shift. There is no free agent, trial or giveaway: one paid product (the owner's decision).
 
 ## Objections
 The common ones and their honest answers: references/objections.md. Answer one objection per tip video; the page answers all of them.
@@ -66,7 +66,7 @@ The common ones and their honest answers: references/objections.md. Answer one o
 
 ## Who uses this skill
 - **Content:** decision path for hooks, proof ladder, one CTA, the checker on every caption and title.
-- **Builder:** the free agent stays a sample; product ideas come from objections.
+- **Builder:** product ideas come from objections; nothing is given away.
 - **Research:** competitor offers and prices go into objections and the price check.
 - **Analyst:** when views are fine and sales are not, walk the decision path and name the step that fails.
 

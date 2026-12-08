@@ -36,7 +36,7 @@ Kit agents for spotlights keep their job from kit-agents.md and get a persona: c
 | Slot | Window (LA) | Episode | Shape | Length |
 |---|---|---|---|---|
 | a | 07:00-08:30 | **Boss's orders** | The Boss sends an absurd memo that hides one real tip; someone reacts; the tip shown for real; the offer. | 20-30 s |
-| b | 12:00-13:30 | **Spotlight** | One agent introduced like a film hero (intro, moments, card), a bubble exchange, the offer. Wednesday: the Builder's new free agent. | 20-30 s |
+| b | 12:00-13:30 | **Spotlight** | One agent introduced like a film hero (intro, moments, card), a bubble exchange, the offer. Wednesday: a use case from the Builder (one kind of business, one chore, the deliverable). | 20-30 s |
 | c | 17:00-19:00 | **Office diary** | Cold open, what really happened today (reports), the real numbers, a cliffhanger, the offer. Sunday: the week as a season recap. | 25-35 s |
 
 The pilot (episode 1) introduces the whole team and may run to 45 s.

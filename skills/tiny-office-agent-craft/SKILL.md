@@ -1,6 +1,6 @@
 ---
 name: tiny-office-agent-craft
-description: How to write a Claude scheduled-task agent that works unattended and safely, the way every TinyOfficeLab agent is built - the shift anatomy, the rules that stop the usual failures, how to pick a job worth automating, and a linter that must pass. Use for the Builder's free agent of the week, any new or fixed kit agent, and whenever an agent misbehaves (asks questions, invents numbers, loops, duplicates work).
+description: How to write a Claude scheduled-task agent that works unattended and safely, the way every TinyOfficeLab agent is built - the shift anatomy, the rules that stop the usual failures, how to pick a job worth automating, and a linter that must pass. Use for any new or fixed kit agent, and whenever an agent misbehaves (asks questions, invents numbers, loops, duplicates work).
 ---
 
 # Agent craft
@@ -41,15 +41,16 @@ RULES              ({{LANG}}; never send, post, buy, pay, or delete...; never in
 ```
 Start from a kit agent in the repo's agents/ folder and change the job, not the frame.
 
-## Picking the free agent of the week
+## Picking a job for a new agent
+Agent files are product work: they go into the paid kit or into a report, never into the public repository (one paid product, nothing given away: the owner's decision of 8 December 2026).
 - A job small businesses or creators do every week and dislike: follow-ups, invoices due, review replies to draft, a weekly content recap, a lead list from inbox threads.
 - Works with no connector, or with the common ones (Gmail, Google Calendar, Drive).
 - Its whole output fits in one report.
-- Not one of the kit's 12 (studio references/kit-agents.md) or an earlier free agent.
-- Its value shows in 3 to 6 short lines: that is the spotlight video.
+- Not a copy of one of the kit's 12 (studio references/kit-agents.md).
+- Its value shows in 3 to 6 short lines.
 
 ## Before it ships
-1. `python3 skills/tiny-office-agent-craft/scripts/check_agent.py agents/free-NN-<key>.md` must print "ok": true. Fix its warnings too unless you can say why not.
+1. `python3 skills/tiny-office-agent-craft/scripts/check_agent.py <the agent file, outside the clone>` must print "ok": true. Fix its warnings too unless you can say why not.
 2. Read it as a stranger with no connectors at all: does every step say where its data comes from? What does it write on a quiet day?
 3. Failure table:
 

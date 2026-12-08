@@ -24,6 +24,19 @@ OUR_SALES = [re.compile(x, re.I) for x in (
     r'\$\s*0\b', r'\bzero\s+(dollars|sales|customers|buyers)\b', r'\$\s*\d+\s+a\s+day\b', r'\bgoal\b[^.?!]{0,24}\$',
     r'\b(we|our|us)\b[^.?!]{0,30}\b(sold|earned|revenue|profit)\b', r'\b(sold out|best.?sell)')]
 
+# the audit of 8 December 2026: no promise nobody measured, no absolute promise about an AI, nothing given away,
+# and the kit is never shown doing what only our own custom robots do
+UNPROVEN = [(re.compile(x, re.I), why) for x, why in (
+    (r'\b(set ?-?up|install\w*)\b[^.?!]{0,60}\b(\d+|one|two|three|five|ten|fifteen|twenty|thirty)\s*-?\s*min', 'a setup time in minutes: say "one prompt" or "one sitting"'),
+    (r'\b\d+\s*MIN\b', 'a setup time in minutes on screen: say "1 PROMPT"'),
+    (r'\bnever\s+(forgets?|invents?|makes?\s+up|lies?|hallucinates?|gets?\s+it\s+wrong)\b', 'an absolute promise about an AI: the agents can be wrong, and the kit says so'),
+    (r'\b(always|100\s*%)\s+(right|accurate|correct)\b', 'an absolute promise about an AI'),
+    (r'\blearns?\s+(your\s+taste|from\s+you\w*|on\s+its\s+own|by\s+itself|by\s+themselves)\b', '"learns": an agent suggests a rule and the owner accepts it'),
+    (r'\bfree\s+(agent|trial|tier|version|sample)\b', 'a free agent or trial: there is one paid product'),
+    (r'\b(runs?|running)\s+your\s+(whole\s+)?(business|shop)\s+for\s+you\b', '"runs your business for you": the kit prepares the work, the owner presses the button'),
+    (r'\bguarantee[sd]?\b', 'a guarantee: we promise no result'),
+    (r'\b(the\s+kit|these\s+agents|your\s+agents)\b[^.?!]{0,40}\b(posts?|publish\w*|uploads?)\b[^.?!]{0,30}\b(for\s+you|by\s+(itself|themselves)|automatically)', 'the kit posting by itself: kit agents draft, they never post'))]
+
 
 # acting tags the voice model knows (scripts/voice.py). Anything else in [brackets] would be read aloud.
 TAGS = ['angry', 'fear', 'surprised', 'whispering', 'advertisement', 'dramatic', 'narration', 'crying', 'happy', 'sarcastic',
@@ -139,6 +152,10 @@ def main():
     hit = [rx.search(everything).group(0) for rx in OUR_SALES if rx.search(everything)]
     if hit:
         E(f'the script talks about our sales, revenue or goals ("{hit[0]}"): never mention them, sell with what the kit does')
+    for rx, why in UNPROVEN:
+        m = rx.search(everything)
+        if m:
+            E(f'unproven or misleading claim ("{m.group(0)}"): {why}')
     # one thing at a time in the middle of the screen: text never lies on text
     cur_set, hu = '', S.get('hook_until', 2.6)
     for i, (b, t0) in enumerate(zip(B, times)):

@@ -35,6 +35,10 @@ CHAR = {  # caption colour, display name. The voice is assets/voices/<key>.ogg
     'connector':  ('#B6D064', 'THE CONNECTOR'),
 }
 PINK = '#FF2D8A'
+# the line that closes every video: said by the Boss on the end card, shown above the button
+SLOGAN_SAY = 'Twelve agents. Nineteen bucks. Zero raises. Link in bio.'
+SLOGAN_TEXT = '12 agents. $19. *Zero raises.*'
+BUTTON_TEXT = 'LINK IN BIO'
 
 
 def font(name, size):
@@ -256,8 +260,14 @@ def main():
         b['newscene'] = bool(b.get('set')) or bool(b.get('cast')) or i == 0
         b['whip'] = i > 0 and (bool(b.get('card')) or (bool(b.get('set')) and b['set'] != (beats[-1]['set_'] if beats else None)))
         if b.get('endcard'):
+            # every video ends the same way: the Boss says the slogan, the button says where to buy
             b['audio'], b['words'] = np.zeros(1, np.float32), []
             b['dur'] = b.get('hold', 2.4)
+            if S.get('slogan', True):
+                au, _, rep = V.speak('boss', SLOGAN_SAY if S.get('slogan', True) is True else S['slogan'], os.path.join(voices, 'boss.ogg'), censor)
+                heard.append(dict(beat=i, who='boss', say='(slogan)', **rep))
+                b['audio'], b['lead'] = au, 0.25
+                b['dur'] = max(b['dur'], len(au) / SR + 0.9)
         else:
             au, words, rep = V.speak(b['who'], b['say'], os.path.join(voices, b['who'] + '.ogg'), censor)
             b['audio'], b['words'] = au, words
@@ -376,6 +386,9 @@ def main():
                                         '*$19* · needs a paid Claude plan', 'Shop: see profile']
             spec = [(f_end, '#FFFFFF', 250), (f_end2, '#FFD6E7', 370), (f_end2, '#FFFFFF', 460),
                     (f_end, '#FFFFFF', 590), (f_end2, '#FFD6E7', 700)]
+            slog = S.get('slogan', True)
+            if slog:      # the button replaces the small "see profile" line
+                el = [x for x in el if not re.search(r'profile|bio', x, re.I)][:4]
             for j, (txt, (fnt, col, y)) in enumerate(zip(el, spec)):
                 kk = back((lt - 0.08 * j) / 0.35)
                 if kk <= 0:
@@ -385,6 +398,21 @@ def main():
                     size -= 4
                     fnt = fnt.font_variant(size=size)
                 rich(d, (W / 2, y + (1 - min(1, kk)) * 60), txt, fnt, col, PINK, stroke=8, sfill='#1E1A24')
+            if slog:
+                ys = 250 + 120 * len(el) + (40 if len(el) > 3 else 0)
+                ks = back((lt - 0.35) / 0.35)
+                if ks > 0:
+                    rich(d, (W / 2, ys + (1 - min(1, ks)) * 60), SLOGAN_TEXT, f_end2.font_variant(size=72), '#FFD63C', PINK, stroke=8, sfill='#1E1A24')
+                kb = back((lt - 0.55) / 0.3)
+                if kb > 0:    # a big pink button that keeps pulsing: nobody misses where to buy
+                    pulse = 1 + 0.045 * math.sin(max(0, lt - 0.85) * 9)
+                    bw, bh = int(760 * min(1, kb) * pulse), int(150 * min(1, kb) * pulse)
+                    cy = ys + 170
+                    lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ld = ImageDraw.Draw(lay)
+                    ld.rounded_rectangle((W / 2 - bw / 2 + 8, cy - bh / 2 + 12, W / 2 + bw / 2 + 8, cy + bh / 2 + 12), bh // 2, fill=(30, 26, 36, 190))
+                    ld.rounded_rectangle((W / 2 - bw / 2, cy - bh / 2, W / 2 + bw / 2, cy + bh / 2), bh // 2, fill=PINK, outline='#FFFFFF', width=8)
+                    ld.text((W / 2, cy), BUTTON_TEXT, font=f_end.font_variant(size=max(8, int(96 * min(1, kb) * pulse))), fill='#FFFFFF', anchor='mm')
+                    frame.alpha_composite(lay)
             out = frame.convert('RGB')
         else:
             if b['set_'] not in sets:

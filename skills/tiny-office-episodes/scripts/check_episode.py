@@ -47,7 +47,7 @@ def fx_off(off):
 
 def est(b, speed):
     if b.get('endcard'):
-        return b.get('hold', 2.2)
+        return max(b.get('hold', 2.2), 4.6)     # the Boss says the slogan on the end card
     say = b.get('say', '')
     words = len(re.sub(r'\{[^}]+\}', 'x', spoken(say)).split())
     stops = len(re.findall(r'[.?!:]', say))
@@ -178,13 +178,13 @@ def main():
 
     # 2. length and pace
     if short:
-        if total > 22:
+        if total > 24:
             E(f'estimated length {total:.0f} s: a short runs 12-20 s, cut a line')
         elif total < 9:
             Wn(f'estimated length {total:.0f} s: under 9 s there is no room for the joke and the fact')
-    elif total > 48:
+    elif total > 50:
         E(f'estimated length {total:.0f} s: cut to 30-45 s (cut a whole joke, not words inside jokes)')
-    elif total > 45:
+    elif total > 48:
         Wn(f'estimated length {total:.0f} s: aim for 30-45 s')
     elif total < 22:
         Wn(f'estimated length {total:.0f} s: under 22 s leaves no room for the offer')

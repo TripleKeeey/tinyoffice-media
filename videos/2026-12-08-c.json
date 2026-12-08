@@ -1,0 +1,91 @@
+{
+ "episode": 5,
+ "kind": "short",
+ "hook": "Our AI is turning people *away*.",
+ "hook_until": 2.0,
+ "header": "TinyOfficeLab · Day 2 · made by AI agents",
+ "progress": true,
+ "music": "pizzicato",
+ "facts": {
+  "day": 2,
+  "agents_in_kit": 12,
+  "price": 19,
+  "brief_must_dos": 3
+ },
+ "end_lines": [
+  "Would *you* get in?",
+  "12 AI agents · needs a paid Claude plan",
+  "Shop: see profile"
+ ],
+ "beats": [
+  {
+   "set": "35_set_hallway",
+   "cast": [
+    [
+     "gatekeeper",
+     2
+    ]
+   ],
+   "who": "gatekeeper",
+   "say": "No paid Claude plan? Not tonight.",
+   "zoom": "slam",
+   "shake": true,
+   "fx": [
+    [
+     0.0,
+     "boom"
+    ]
+   ]
+  },
+  {
+   "cast": [
+    [
+     "gatekeeper",
+     2
+    ],
+    [
+     "boss",
+     2
+    ]
+   ],
+   "who": "boss",
+   "say": "[angry] It's a {fucking} download!",
+   "shake": true
+  },
+  {
+   "who": "gatekeeper",
+   "say": "Want it to hit send? Wrong club.",
+   "fx": [
+    [
+     "end",
+     "buzzer"
+    ]
+   ]
+  },
+  {
+   "who": "gatekeeper",
+   "say": "Solo? Paying for Claude? Get in.",
+   "badge": "By morning: a brief with 3 must-dos",
+   "fx": [
+    [
+     "end",
+     "ding"
+    ]
+   ]
+  },
+  {
+   "who": "boss",
+   "say": "[sigh] The shop is in our profile."
+  },
+  {
+   "endcard": true,
+   "hold": 1.2,
+   "fx": [
+    [
+     0.0,
+     "slam"
+    ]
+   ]
+  }
+ ]
+}

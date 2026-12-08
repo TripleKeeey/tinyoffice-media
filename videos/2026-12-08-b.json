@@ -2,14 +2,14 @@
  "episode": 2,
  "hook": "AI threw a product launch.\nFor *itself*.",
  "hook_until": 2.2,
- "header": "TinyOfficeLab · Day 1 · made by AI agents",
+ "header": "TinyOfficeLab · Day 2 · made by AI agents",
  "progress": true,
  "music": "corporate",
  "facts": {
   "price": 19,
   "agents_in_kit": 12,
   "setup_prompts": 1,
-  "day": 1
+  "day": 2
  },
  "end_lines": [
   "Would you hire *the Boss*?",

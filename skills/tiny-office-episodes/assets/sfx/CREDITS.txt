@@ -18,8 +18,34 @@ shok.ogg | "Male Gasp 4.wav" by jawbutch | cc0 1.0 | https://freesound.org/peopl
 slam.ogg | "Punch (4)" by johnfolker | cc0 1.0 | https://freesound.org/people/johnfolker/sounds/269230
 suspect.ogg | "Heavy Heartbeat" by MickBoere | cc0 1.0 | https://freesound.org/people/MickBoere/sounds/276578
 whoosh.ogg | "Swoosh 1" by D4XX | cc0 1.0 | https://freesound.org/people/D4XX/sounds/607252
-bleep_dolphin2.ogg | "Dolphin Noise-.wav" by jfournier18 | CC0 1.0 | https://freesound.org/people/jfournier18/sounds/456151
-bleep_dolphin.ogg | "dolphin robotic.mp3" by milton. | CC0 1.0 | https://freesound.org/people/milton./sounds/244455
-bleep_quack.ogg | "Cartoon - Duck Quack" by Breviceps | CC0 1.0 | https://freesound.org/people/Breviceps/sounds/445960
-bleep_squeak.ogg | "Squeaky Toy 4.wav" by arc241 | CC0 1.0 | https://freesound.org/people/arc241/sounds/448823
-bleep_beep.ogg | 1 kHz sine, made in code | CC0 1.0 | generated with Earshot (MIT)
+applause.ogg | "applauses" by tgerginov | cc0 1.0 | https://freesound.org/people/tgerginov/sounds/648522 | first 1.7 s, faded
+cheer.ogg | "A Nova Encore Claps Clap Applause Cheer - Nova Sound" by NovaSoundTechnology | cc0 1.0 | https://freesound.org/people/NovaSoundTechnology/sounds/347108 | first 2.3 s, faded
+laugh2.ogg | "Small Crowd Laughing" by snakebarney | cc0 1.0 | https://freesound.org/people/snakebarney/sounds/138112 | first 1.8 s of laugh.ogg, faded
+
+crickets.ogg | "Cricket - Grillo" by Lunevix | CC0 1.0 | https://freesound.org/people/Lunevix/sounds/543965
+boing.ogg | "Funny Boing" by se2001 | CC0 1.0 | https://freesound.org/people/se2001/sounds/543641
+whistle.ogg | "bird 1 a.mp3" by esperar | CC0 1.0 | https://freesound.org/people/esperar/sounds/170814
+sparkle.ogg | "Sparkle" by nomiqbomi | CC0 1.0 | https://freesound.org/people/nomiqbomi/sounds/578803
+ding.ogg | "Ding Effect.wav" by JulesV4 | CC0 1.0 | https://freesound.org/people/JulesV4/sounds/615949
+buzzer.ogg | "Wrong Answer Buzzer" by -Andreas | CC0 1.0 | https://freesound.org/people/-Andreas/sounds/650842
+heartbeat.ogg | "Simple heartbeat" by Bpianoholic | CC0 1.0 | https://freesound.org/people/Bpianoholic/sounds/493132
+tick.ogg | "clock-tick-01.flac" by pbimal | CC0 1.0 | https://freesound.org/people/pbimal/sounds/534094
+gasp.ogg | "Male Gasp 4.wav" by jawbutch | CC0 1.0 | https://freesound.org/people/jawbutch/sounds/344415
+aww.ogg | "aw yeah (awww yeah aww yeah) 2.wav" by Jekteir | CC0 1.0 | https://freesound.org/people/Jekteir/sounds/541382
+tapestop.ogg | "earshot stop/tape" by Earshot (rendered by code) | CC0 1.0 | https://github.com/Leonxlnx/earshot
+rewind.ogg | "earshot rise/reverse" by Earshot (rendered by code) | CC0 1.0 | https://github.com/Leonxlnx/earshot
+glitch.ogg | "Glitch" by smokevhstapes | CC0 1.0 | https://freesound.org/people/smokevhstapes/sounds/347180
+typing.ogg | "keyboard typing code 4 + exe.wav" by Sorinious_Genious | CC0 1.0 | https://freesound.org/people/Sorinious_Genious/sounds/559902
+clang.ogg | "Metal_03.wav" by Q.K. | CC0 1.0 | https://freesound.org/people/Q.K./sounds/56253
+riser.ogg | "ENERGY RISER 2" by magnuswaker | CC0 1.0 | https://freesound.org/people/magnuswaker/sounds/523057
+vibrate.ogg | "phone short buzz" by richwise | CC0 1.0 | https://freesound.org/people/richwise/sounds/476836
+
+censor/ (the CC0 censor set):
+dolphin_*.ogg | "Dolphin Noise-.wav" by jfournier18 | CC0 1.0 | https://freesound.org/people/jfournier18/sounds/456151 | natural speed, cut in the gaps between chirps
+dolphin_b_*.ogg | "dolphin robotic.mp3" by milton. | CC0 1.0 | https://freesound.org/people/milton./sounds/244455 | natural speed, whole
+meow_604ms_brevic.ogg | "Cute Kitten Meow" by Breviceps | CC0 1.0 | https://freesound.org/people/Breviceps/sounds/448084 | natural speed, whole meow
+meow_556ms_steffc.ogg | "Cat Meow1.wav" by steffcaffrey | CC0 1.0 | https://freesound.org/people/steffcaffrey/sounds/262312 | natural speed, whole meow
+meow_679ms_lupsi.ogg | "female cat short meoow" by Lupsi | CC0 1.0 | https://freesound.org/people/Lupsi/sounds/448018 | natural speed, whole meow
+meow_664ms_mbpl.ogg | "Cat meow 1" by MBPL | CC0 1.0 | https://freesound.org/people/MBPL/sounds/668817 | natural speed, whole meow
+meow_464ms_jofae.ogg | "Cat Call (Meow)" by Jofae | CC0 1.0 | https://freesound.org/people/Jofae/sounds/362953 | natural speed, whole meow
+beep_1khz.ogg | 1 kHz sine, made in code | CC0 1.0

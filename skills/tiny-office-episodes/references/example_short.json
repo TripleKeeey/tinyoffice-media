@@ -1,0 +1,76 @@
+{
+ "episode": 3,
+ "kind": "short",
+ "hook": "My job? Your inbox.\n*Pray.*",
+ "hook_until": 2.0,
+ "header": "TinyOfficeLab · Day 1 · made by AI agents",
+ "progress": true,
+ "music": "pizzicato",
+ "facts": {
+  "agents_in_kit": 12
+ },
+ "end_lines": [
+  "Would you hire *her*?",
+  "Comment yes or no",
+  "Shop: see profile"
+ ],
+ "beats": [
+  {
+   "set": "30_set_openspace",
+   "cast": [
+    [
+     "gatekeeper",
+     2
+    ]
+   ],
+   "who": "gatekeeper",
+   "say": "I sort your inbox.",
+   "zoom": "slam",
+   "fx": [
+    [
+     0.0,
+     "boom"
+    ]
+   ]
+  },
+  {
+   "who": "gatekeeper",
+   "say": "Most of it is {shit}. [sigh] I checked.",
+   "fx": [
+    [
+     "end",
+     "rimshot"
+    ]
+   ],
+   "pad": 0.5
+  },
+  {
+   "who": "gatekeeper",
+   "say": "I draft the replies. I never send."
+  },
+  {
+   "cast": [
+    [
+     "gatekeeper",
+     2
+    ],
+    [
+     "boss",
+     2
+    ]
+   ],
+   "who": "boss",
+   "say": "The shop is in our profile."
+  },
+  {
+   "endcard": true,
+   "hold": 1.2,
+   "fx": [
+    [
+     0.0,
+     "slam"
+    ]
+   ]
+  }
+ ]
+}

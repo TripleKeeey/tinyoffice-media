@@ -1,0 +1,18 @@
+Reference voices for the cast. Each is a 10 second clip a volunteer donated to the Unmute Voice Donation Project (Kyutai), licensed CC0:
+https://huggingface.co/kyutai/tts-voices (folder voice-donations, the "_enhanced" files). The donors agreed to voice cloning.
+The voice model keeps the timbre of the clip and acts the lines itself. Nothing is pitch-shifted.
+
+boss.ogg | voice-donations/8935_enhanced.wav | CC0 1.0
+skeptic.ogg | voice-donations/Lara_enhanced.wav | CC0 1.0
+influencer.ogg | voice-donations/Haku_enhanced.wav | CC0 1.0
+detective.ogg | voice-donations/Bobby_McFern_enhanced.wav | CC0 1.0
+engineer.ogg | voice-donations/ClassicWizard_enhanced.wav | CC0 1.0
+human.ogg | voice-donations/oldNerd3_enhanced.wav | CC0 1.0
+chief.ogg | voice-donations/Eshan_enhanced.wav | CC0 1.0
+gatekeeper.ogg | voice-donations/4b70_enhanced.wav | CC0 1.0
+closer.ogg | voice-donations/Jay_enhanced.wav | CC0 1.0
+hype.ogg | voice-donations/3973_enhanced.wav | CC0 1.0
+accountant.ogg | voice-donations/AmitNag_enhanced.wav | CC0 1.0
+fixer.ogg | voice-donations/Titorium_enhanced.wav | CC0 1.0
+coach.ogg | voice-donations/Lake_enhanced.wav | CC0 1.0
+connector.ogg | voice-donations/9a66_enhanced.wav | CC0 1.0

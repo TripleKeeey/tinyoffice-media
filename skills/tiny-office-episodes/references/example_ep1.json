@@ -1,182 +1,118 @@
 {
- "episode": 1,
- "hook": "I gave AI my business.\nIt *fired* me.",
- "hook_until": 2.6,
- "header": "TinyOfficeLab \u00b7 Day 1 \u00b7 made by AI agents",
- "counter": "Sales: *$0* / goal $100 a day",
+ "episode": 2,
+ "hook": "AI threw a product launch.\nFor *itself*.",
+ "hook_until": 2.2,
+ "header": "TinyOfficeLab · Day 1 · made by AI agents",
+ "progress": true,
+ "music": "corporate",
  "facts": {
-  "agents_in_kit": 12,
   "price": 19,
-  "sales": 0,
-  "goal_per_day": 100,
-  "agents_running": 5,
-  "day": 1,
-  "next_day": 2
+  "agents_in_kit": 12,
+  "setup_minutes": 10,
+  "setup_prompts": 1,
+  "day": 1
  },
  "end_lines": [
-  "Who gets fired on *Day 2*?",
-  "Comment a name",
-  "Day 1 sales: $0",
-  "12 agents for Claude: *$19*",
-  "Link in profile"
+  "Would you hire *the Boss*?",
+  "Comment yes or no",
+  "12 AI agents for your Claude",
+  "*$19* · needs a paid Claude plan",
+  "Shop: see profile"
  ],
  "beats": [
   {
-   "set": "30_set_openspace",
+   "set": "40_set_stage",
    "cast": [
     [
-     "human",
-     2
-    ],
-    [
      "boss",
-     4
+     2
     ]
    ],
    "who": "boss",
-   "say": "Gary. You're fired.",
-   "stamp": "FIRED",
-   "stamp_at": 0.0,
+   "say": "[dramatic] Today, we change everything. Again.",
    "zoom": "slam",
    "shake": true,
    "fx": [
     [
      0.0,
      "boom"
-    ]
-   ]
-  },
-  {
-   "who": "human",
-   "pose": 2,
-   "say": "Fired?! I BUILT you!",
-   "fx": [
+    ],
     [
-     0.0,
-     "shok"
+     "end",
+     "applause"
     ]
-   ]
+   ],
+   "pad": 0.45
   },
   {
    "who": "boss",
-   "pose": 2,
-   "say": "Not fired. Optimized.",
-   "zoom": "punch"
+   "say": "[advertisement] Introducing twelve AI agents. For your Claude.",
+   "slide": {
+    "big": "12",
+    "sub": "AI agents for your Claude"
+   },
+   "fx": [
+    [
+     "end",
+     "applause"
+    ]
+   ],
+   "pad": 0.45
   },
   {
-   "set": "32_set_meeting",
    "cast": [
-    [
-     "skeptic",
-     4
-    ],
-    [
-     "human",
-     1
-    ]
-   ],
-   "who": "skeptic",
-   "say": "Fact: you cost a salary and snacks.",
-   "fx": [
-    [
-     0.0,
-     "whoosh"
-    ]
-   ]
-  },
-  {
-   "who": "skeptic",
-   "pose": 7,
-   "say": "Us? Nineteen bucks.",
-   "badge": "$19",
-   "fx": [
-    [
-     0.35,
-     "rimshot"
-    ]
-   ],
-   "zoom": "punch"
-  },
-  {
-   "who": "human",
-   "pose": 2,
-   "say": "That's not a business plan, that's a {fucking} layoff!",
-   "shake": true
-  },
-  {
-   "set": "36_set_night",
-   "cast": [
-    [
-     "influencer",
-     4
-    ],
-    [
-     "human",
-     1
-    ]
-   ],
-   "who": "influencer",
-   "say": "Gary, cry again. Sadness converts.",
-   "flash": true,
-   "fx": [
-    [
-     0.0,
-     "camera"
-    ]
-   ]
-  },
-  {
-   "set": "34_set_archive",
-   "cast": [
-    [
-     "detective",
-     4
-    ],
-    [
-     "human",
-     1
-    ]
-   ],
-   "who": "detective",
-   "say": "His search history: how to make a hundred bucks a day.",
-   "fx": [
-    [
-     0.0,
-     "whoosh"
-    ],
-    [
-     0.25,
-     "suspect"
-    ]
-   ],
-   "zoom": "punch"
-  },
-  {
-   "who": "detective",
-   "pose": 6,
-   "say": "Pathetic. Same, actually.",
-   "fx": [
-    [
-     0.05,
-     "bambam"
-    ]
-   ]
-  },
-  {
-   "set": "32_set_meeting",
-   "cast": [
-    [
-     "skeptic",
-     4
-    ],
     [
      "boss",
-     6
+     2
+    ],
+    [
+     "gatekeeper",
+     2
     ]
    ],
-   "who": "skeptic",
-   "say": "Sales on day one: zero dollars.",
-   "card": "Then they checked *the bank*",
+   "who": "gatekeeper",
+   "say": "I sort your inbox. Most of it is {shit}."
+  },
+  {
+   "cast": [
+    [
+     "boss",
+     2
+    ],
+    [
+     "gatekeeper",
+     2
+    ],
+    [
+     "accountant",
+     2
+    ]
+   ],
+   "who": "accountant",
+   "say": "I can never spend your money. {Fuck}, I tried.",
+   "shake": true,
+   "fx": [
+    [
+     "end",
+     "laugh2"
+    ]
+   ],
+   "pad": 0.8,
+   "slide": {
+    "title": "THEY READ, DRAFT, REPORT",
+    "sub": "they never send or spend"
+   }
+  },
+  {
+   "cast": [
+    [
+     "boss",
+     2
+    ]
+   ],
+   "who": "boss",
+   "say": "A human hire costs a salary. And feelings.",
+   "card": "Then came *the price*",
    "fx": [
     [
      0.0,
@@ -187,154 +123,129 @@
   },
   {
    "who": "boss",
-   "pose": 2,
-   "say": "Wait. We fired the only guy with a credit card?",
+   "say": "This team: nineteen bucks. Once.",
+   "slide": {
+    "title": "THE WHOLE TEAM",
+    "big": "$19",
+    "sub": "one payment"
+   },
    "zoom": "punch",
    "fx": [
     [
-     0.2,
-     "faa"
-    ]
-   ]
-  },
-  {
-   "set": "33_set_workshop",
-   "cast": [
-    [
-     "engineer",
-     6
+     "end",
+     "cash"
     ],
     [
-     "skeptic",
-     4
+     "end+0.4",
+     "cheer"
     ]
    ],
-   "who": "engineer",
-   "say": "Simple. I'll build a robot that buys it.",
-   "fx": [
-    [
-     0.0,
-     "whoosh"
-    ]
-   ]
+   "pad": 1.2
   },
   {
-   "who": "skeptic",
-   "pose": 7,
-   "say": "That's fraud."
-  },
-  {
-   "who": "engineer",
-   "pose": 7,
-   "say": "That's {fucking} growth.",
-   "fx": [
-    [
-     0.05,
-     "boom2"
-    ]
-   ],
-   "zoom": "punch",
-   "shake": true
-  },
-  {
-   "set": "30_set_openspace",
    "cast": [
     [
      "boss",
      2
-    ]
-   ],
-   "who": "boss",
-   "say": "You. Scrolling. Twelve AI agents for your Claude. Nineteen bucks.",
-   "badge": "12 AI agents for Claude \u00b7 $19",
-   "zoom": "punch",
-   "fx": [
-    [
-     0.0,
-     "whoosh"
     ],
     [
-     0.9,
-     "cash"
+     "skeptic",
+     4
+    ]
+   ],
+   "who": "skeptic",
+   "say": "[sarcastic] Fine print: you need a paid Claude plan."
+  },
+  {
+   "who": "boss",
+   "say": "A list of prompts is homework. We show up for work.",
+   "slide": {
+    "title": "A PROMPT LIST: HOMEWORK",
+    "sub": "this team: shows up for work"
+   },
+   "cast": [
+    [
+     "boss",
+     2
+    ],
+    [
+     "skeptic",
+     4
     ]
    ]
   },
   {
+   "who": "boss",
+   "say": "Setup takes ten minutes. One prompt.",
+   "slide": {
+    "title": "SETUP",
+    "big": "10 MIN",
+    "sub": "one prompt · no code"
+   }
+  },
+  {
    "cast": [
+    [
+     "boss",
+     2
+    ],
     [
      "skeptic",
      4
     ],
-    [
-     "influencer",
-     6
-    ]
-   ],
-   "who": "skeptic",
-   "say": "Honestly? Nobody's bought it yet."
-  },
-  {
-   "who": "influencer",
-   "pose": 2,
-   "say": "So be the first. Main character energy.",
-   "fx": [
-    [
-     0.0,
-     "camera"
-    ]
-   ],
-   "flash": true
-  },
-  {
-   "set": "30_set_openspace",
-   "cast": [
     [
      "human",
      2
-    ],
+    ]
+   ],
+   "who": "human",
+   "say": "[angry] Ten minutes? It took me a {fucking} year!",
+   "shake": true,
+   "fx": [
+    [
+     "end",
+     "laugh2"
+    ]
+   ],
+   "pad": 0.8
+  },
+  {
+   "cast": [
     [
      "boss",
-     6
+     2
+    ],
+    [
+     "skeptic",
+     4
+    ],
+    [
+     "human",
+     2
     ]
    ],
    "who": "boss",
-   "say": "Link in profile. Every sale rehires Gary. As an intern.",
-   "fx": [
-    [
-     0.0,
-     "whoosh"
-    ]
-   ]
-  },
-  {
-   "who": "human",
-   "pose": 2,
-   "say": "An INTERN? Oh {shit}.",
-   "fx": [
-    [
-     0.0,
-     "crash"
-    ]
-   ],
-   "shake": true
+   "say": "The shop is in our profile.",
+   "slide": {
+    "title": "TinyOfficeLab",
+    "sub": "the shop is in our profile"
+   }
   },
   {
    "who": "boss",
-   "pose": 4,
-   "say": "Gary. You're fired.",
-   "stamp": "FIRED",
-   "stamp_at": 0.0,
+   "say": "[whispering] Tomorrow, we change everything. Again.",
+   "zoom": "punch",
    "fx": [
     [
-     0.0,
-     "boom"
+     "end",
+     "cheer"
     ]
    ],
-   "zoom": "punch"
+   "pad": 0.8
   },
   {
    "endcard": true,
-   "hold": 1.8,
+   "hold": 1.6,
    "fx": [
     [
      0.0,
@@ -342,7 +253,5 @@
     ]
    ]
   }
- ],
- "speed": 1.12,
- "pace": 0.07
+ ]
 }

@@ -1,5 +1,7 @@
-# Pinned packages for episode.py and the speech check. Install once per session:
+# Pinned packages for episode.py, voice.py and the speech check. Install once per session:
 #   python3 -m pip install -q --break-system-packages -r requirements.txt
-kokoro-onnx==0.6.1
-soundfile==0.14.0
+onnxruntime==1.32.0
+tokenizers==0.23.3
+huggingface_hub==2.6.0
 faster-whisper==1.2.1
+soundfile==0.14.0

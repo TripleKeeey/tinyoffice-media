@@ -17,7 +17,13 @@
    ],
    "feet_y_in_sheet": 471,
    "pieces": 4,
-   "cut_by_sheet_edge": false
+   "cut_by_sheet_edge": false,
+   "in_strip": [
+    4,
+    4,
+    337,
+    405
+   ]
   },
   {
    "file": "influencer_2.png",
@@ -30,7 +36,13 @@
    ],
    "feet_y_in_sheet": 455,
    "pieces": 3,
-   "cut_by_sheet_edge": false
+   "cut_by_sheet_edge": false,
+   "in_strip": [
+    341,
+    4,
+    707,
+    387
+   ]
   },
   {
    "file": "influencer_3.png",
@@ -43,7 +55,13 @@
    ],
    "feet_y_in_sheet": 455,
    "pieces": 3,
-   "cut_by_sheet_edge": false
+   "cut_by_sheet_edge": false,
+   "in_strip": [
+    711,
+    4,
+    1077,
+    387
+   ]
   },
   {
    "file": "influencer_4.png",
@@ -56,7 +74,13 @@
    ],
    "feet_y_in_sheet": 456,
    "pieces": 1,
-   "cut_by_sheet_edge": false
+   "cut_by_sheet_edge": false,
+   "in_strip": [
+    1081,
+    4,
+    1438,
+    382
+   ]
   },
   {
    "file": "influencer_5.png",
@@ -69,7 +93,13 @@
    ],
    "feet_y_in_sheet": 937,
    "pieces": 3,
-   "cut_by_sheet_edge": false
+   "cut_by_sheet_edge": false,
+   "in_strip": [
+    1442,
+    4,
+    1802,
+    406
+   ]
   },
   {
    "file": "influencer_6.png",
@@ -82,7 +112,13 @@
    ],
    "feet_y_in_sheet": 929,
    "pieces": 1,
-   "cut_by_sheet_edge": false
+   "cut_by_sheet_edge": false,
+   "in_strip": [
+    1806,
+    4,
+    2161,
+    355
+   ]
   },
   {
    "file": "influencer_7.png",
@@ -95,7 +131,13 @@
    ],
    "feet_y_in_sheet": 941,
    "pieces": 3,
-   "cut_by_sheet_edge": false
+   "cut_by_sheet_edge": false,
+   "in_strip": [
+    2165,
+    4,
+    2534,
+    391
+   ]
   },
   {
    "file": "influencer_8.png",
@@ -108,7 +150,14 @@
    ],
    "feet_y_in_sheet": 937,
    "pieces": 5,
-   "cut_by_sheet_edge": false
+   "cut_by_sheet_edge": false,
+   "in_strip": [
+    2538,
+    4,
+    2925,
+    401
+   ]
   }
- ]
+ ],
+ "strip": "influencer.webp"
 }

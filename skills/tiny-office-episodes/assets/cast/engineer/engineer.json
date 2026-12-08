@@ -17,7 +17,13 @@
    ],
    "feet_y_in_sheet": 485,
    "pieces": 1,
-   "cut_by_sheet_edge": false
+   "cut_by_sheet_edge": false,
+   "in_strip": [
+    4,
+    4,
+    388,
+    421
+   ]
   },
   {
    "file": "engineer_2.png",
@@ -30,7 +36,13 @@
    ],
    "feet_y_in_sheet": 483,
    "pieces": 1,
-   "cut_by_sheet_edge": false
+   "cut_by_sheet_edge": false,
+   "in_strip": [
+    392,
+    4,
+    778,
+    415
+   ]
   },
   {
    "file": "engineer_3.png",
@@ -43,7 +55,13 @@
    ],
    "feet_y_in_sheet": 482,
    "pieces": 4,
-   "cut_by_sheet_edge": false
+   "cut_by_sheet_edge": false,
+   "in_strip": [
+    782,
+    4,
+    1166,
+    411
+   ]
   },
   {
    "file": "engineer_4.png",
@@ -56,7 +74,13 @@
    ],
    "feet_y_in_sheet": 506,
    "pieces": 10,
-   "cut_by_sheet_edge": false
+   "cut_by_sheet_edge": false,
+   "in_strip": [
+    1170,
+    4,
+    1575,
+    438
+   ]
   },
   {
    "file": "engineer_5.png",
@@ -69,7 +93,13 @@
    ],
    "feet_y_in_sheet": 955,
    "pieces": 4,
-   "cut_by_sheet_edge": false
+   "cut_by_sheet_edge": false,
+   "in_strip": [
+    1579,
+    4,
+    1986,
+    437
+   ]
   },
   {
    "file": "engineer_6.png",
@@ -82,7 +112,13 @@
    ],
    "feet_y_in_sheet": 944,
    "pieces": 4,
-   "cut_by_sheet_edge": false
+   "cut_by_sheet_edge": false,
+   "in_strip": [
+    1990,
+    4,
+    2372,
+    391
+   ]
   },
   {
    "file": "engineer_7.png",
@@ -95,7 +131,13 @@
    ],
    "feet_y_in_sheet": 944,
    "pieces": 2,
-   "cut_by_sheet_edge": false
+   "cut_by_sheet_edge": false,
+   "in_strip": [
+    2376,
+    4,
+    2759,
+    389
+   ]
   },
   {
    "file": "engineer_8.png",
@@ -108,7 +150,14 @@
    ],
    "feet_y_in_sheet": 931,
    "pieces": 5,
-   "cut_by_sheet_edge": false
+   "cut_by_sheet_edge": false,
+   "in_strip": [
+    2763,
+    4,
+    3187,
+    416
+   ]
   }
- ]
+ ],
+ "strip": "engineer.webp"
 }

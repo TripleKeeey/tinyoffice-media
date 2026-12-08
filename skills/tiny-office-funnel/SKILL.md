@@ -19,11 +19,11 @@ We see the top and the bottom, not the middle. Never ask Kevin for app screensho
 ## Where the link works (checked December 2026, details in references/evidence.md)
 | Channel | Clickable path to Gumroad | CTA to use |
 |---|---|---|
-| Instagram | up to 5 links in the bio, for every account; caption links don't click | "link in profile" |
+| Instagram | up to 5 links in the bio, set only in the mobile app; caption links don't click; until then the bio shows the shop address as text | "the shop is in our profile" |
 | YouTube Shorts | Shorts descriptions and comments don't click; channel profile links do | "link on our channel page" |
-| TikTok | Website field only with 1,000+ followers or a business account | "link in profile" only if settings/main.bioLinks.tiktok is true; otherwise a follow CTA |
+| TikTok | Website field only with 1,000+ followers or a registered business account; until then the bio shows the shop address as text | "the shop is in our profile" |
 
-So the video's last scene says "link in profile" on days that ask for a sale, and the TikTok copy switches to a follow CTA while TikTok has no link. If one video can't fit all channels, render a second version for the odd one out (tiny-office-studio). Never put a URL in a TikTok or Instagram caption or a Shorts description: it won't click.
+So every video has one version for all channels, and its call to action is "The shop is in our profile." It is true everywhere: a clickable link on the YouTube channel page, the shop address as text in the TikTok and Instagram bios until they get links.
 
 ## The math
 Run the script; never estimate in your head.

@@ -17,7 +17,13 @@
    ],
    "feet_y_in_sheet": 443,
    "pieces": 1,
-   "cut_by_sheet_edge": false
+   "cut_by_sheet_edge": false,
+   "in_strip": [
+    4,
+    4,
+    274,
+    348
+   ]
   },
   {
    "file": "skeptic_2.png",
@@ -30,7 +36,13 @@
    ],
    "feet_y_in_sheet": 443,
    "pieces": 1,
-   "cut_by_sheet_edge": false
+   "cut_by_sheet_edge": false,
+   "in_strip": [
+    278,
+    4,
+    671,
+    371
+   ]
   },
   {
    "file": "skeptic_3.png",
@@ -43,7 +55,13 @@
    ],
    "feet_y_in_sheet": 443,
    "pieces": 1,
-   "cut_by_sheet_edge": false
+   "cut_by_sheet_edge": false,
+   "in_strip": [
+    675,
+    4,
+    1066,
+    371
+   ]
   },
   {
    "file": "skeptic_4.png",
@@ -56,7 +74,13 @@
    ],
    "feet_y_in_sheet": 443,
    "pieces": 4,
-   "cut_by_sheet_edge": false
+   "cut_by_sheet_edge": false,
+   "in_strip": [
+    1070,
+    4,
+    1422,
+    377
+   ]
   },
   {
    "file": "skeptic_5.png",
@@ -69,7 +93,13 @@
    ],
    "feet_y_in_sheet": 965,
    "pieces": 1,
-   "cut_by_sheet_edge": false
+   "cut_by_sheet_edge": false,
+   "in_strip": [
+    1426,
+    4,
+    1788,
+    360
+   ]
   },
   {
    "file": "skeptic_6.png",
@@ -82,7 +112,13 @@
    ],
    "feet_y_in_sheet": 947,
    "pieces": 2,
-   "cut_by_sheet_edge": false
+   "cut_by_sheet_edge": false,
+   "in_strip": [
+    1792,
+    4,
+    2105,
+    413
+   ]
   },
   {
    "file": "skeptic_7.png",
@@ -95,7 +131,13 @@
    ],
    "feet_y_in_sheet": 946,
    "pieces": 1,
-   "cut_by_sheet_edge": false
+   "cut_by_sheet_edge": false,
+   "in_strip": [
+    2109,
+    4,
+    2508,
+    368
+   ]
   },
   {
    "file": "skeptic_8.png",
@@ -108,7 +150,14 @@
    ],
    "feet_y_in_sheet": 951,
    "pieces": 8,
-   "cut_by_sheet_edge": false
+   "cut_by_sheet_edge": false,
+   "in_strip": [
+    2512,
+    4,
+    2871,
+    359
+   ]
   }
- ]
+ ],
+ "strip": "skeptic.webp"
 }

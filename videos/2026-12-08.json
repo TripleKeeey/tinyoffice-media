@@ -1,0 +1,257 @@
+{
+ "episode": 2,
+ "hook": "AI threw a product launch.\nFor *itself*.",
+ "hook_until": 2.2,
+ "header": "TinyOfficeLab · Day 1 · made by AI agents",
+ "progress": true,
+ "music": "corporate",
+ "facts": {
+  "price": 19,
+  "agents_in_kit": 12,
+  "setup_minutes": 10,
+  "setup_prompts": 1,
+  "day": 1
+ },
+ "end_lines": [
+  "Would you hire *the Boss*?",
+  "Comment yes or no",
+  "12 AI agents for your Claude",
+  "*$19* · needs a paid Claude plan",
+  "Shop: see profile"
+ ],
+ "beats": [
+  {
+   "set": "40_set_stage",
+   "cast": [
+    [
+     "boss",
+     2
+    ]
+   ],
+   "who": "boss",
+   "say": "[dramatic] Today, we change everything. Again.",
+   "zoom": "slam",
+   "shake": true,
+   "fx": [
+    [
+     0.0,
+     "boom"
+    ],
+    [
+     "end",
+     "applause"
+    ]
+   ],
+   "pad": 0.45
+  },
+  {
+   "who": "boss",
+   "say": "[advertisement] Introducing twelve AI agents. For your Claude.",
+   "slide": {
+    "big": "12",
+    "sub": "AI agents for your Claude"
+   },
+   "fx": [
+    [
+     "end",
+     "applause"
+    ]
+   ],
+   "pad": 0.45
+  },
+  {
+   "cast": [
+    [
+     "boss",
+     2
+    ],
+    [
+     "gatekeeper",
+     2
+    ]
+   ],
+   "who": "gatekeeper",
+   "say": "I sort your inbox. Most of it is {shit}."
+  },
+  {
+   "cast": [
+    [
+     "boss",
+     2
+    ],
+    [
+     "gatekeeper",
+     2
+    ],
+    [
+     "accountant",
+     2
+    ]
+   ],
+   "who": "accountant",
+   "say": "I can never spend your money. {Fuck}, I tried.",
+   "shake": true,
+   "fx": [
+    [
+     "end",
+     "laugh2"
+    ]
+   ],
+   "pad": 0.8,
+   "slide": {
+    "title": "THEY READ, DRAFT, REPORT",
+    "sub": "they never send or spend"
+   }
+  },
+  {
+   "cast": [
+    [
+     "boss",
+     2
+    ]
+   ],
+   "who": "boss",
+   "say": "A human hire costs a salary. And feelings.",
+   "card": "Then came *the price*",
+   "fx": [
+    [
+     0.0,
+     "record"
+    ]
+   ],
+   "lead": 0.42
+  },
+  {
+   "who": "boss",
+   "say": "This team: nineteen bucks. Once.",
+   "slide": {
+    "title": "THE WHOLE TEAM",
+    "big": "$19",
+    "sub": "one payment"
+   },
+   "zoom": "punch",
+   "fx": [
+    [
+     "end",
+     "cash"
+    ],
+    [
+     "end+0.4",
+     "cheer"
+    ]
+   ],
+   "pad": 1.2
+  },
+  {
+   "cast": [
+    [
+     "boss",
+     2
+    ],
+    [
+     "skeptic",
+     4
+    ]
+   ],
+   "who": "skeptic",
+   "say": "[sarcastic] Fine print: you need a paid Claude plan."
+  },
+  {
+   "who": "boss",
+   "say": "A list of prompts is homework. We show up for work.",
+   "slide": {
+    "title": "A PROMPT LIST: HOMEWORK",
+    "sub": "this team: shows up for work"
+   },
+   "cast": [
+    [
+     "boss",
+     2
+    ],
+    [
+     "skeptic",
+     4
+    ]
+   ]
+  },
+  {
+   "who": "boss",
+   "say": "Setup takes ten minutes. One prompt.",
+   "slide": {
+    "title": "SETUP",
+    "big": "10 MIN",
+    "sub": "one prompt · no code"
+   }
+  },
+  {
+   "cast": [
+    [
+     "boss",
+     2
+    ],
+    [
+     "skeptic",
+     4
+    ],
+    [
+     "human",
+     2
+    ]
+   ],
+   "who": "human",
+   "say": "[angry] Ten minutes? It took me a {fucking} year!",
+   "shake": true,
+   "fx": [
+    [
+     "end",
+     "laugh2"
+    ]
+   ],
+   "pad": 0.8
+  },
+  {
+   "cast": [
+    [
+     "boss",
+     2
+    ],
+    [
+     "skeptic",
+     4
+    ],
+    [
+     "human",
+     2
+    ]
+   ],
+   "who": "boss",
+   "say": "The shop is in our profile.",
+   "slide": {
+    "title": "TinyOfficeLab",
+    "sub": "the shop is in our profile"
+   }
+  },
+  {
+   "who": "boss",
+   "say": "[whispering] Tomorrow, we change everything. Again.",
+   "zoom": "punch",
+   "fx": [
+    [
+     "end",
+     "cheer"
+    ]
+   ],
+   "pad": 0.8
+  },
+  {
+   "endcard": true,
+   "hold": 1.6,
+   "fx": [
+    [
+     0.0,
+     "slam"
+    ]
+   ]
+  }
+ ]
+}

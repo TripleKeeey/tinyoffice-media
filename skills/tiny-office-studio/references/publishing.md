@@ -34,14 +34,13 @@ Buffer has no upload endpoint: a video must sit at a public URL that Buffer can 
 
 1. Load the Buffer tools: ToolSearch with query "buffer". Read each tool's input schema before the first call: field names and enums matter and can change.
 2. List the channels and map them by service: tiktok, youtube, instagram. Free plan: 3 channels, at most 10 scheduled posts per channel at a time.
-3. Up to 3 posts per channel per day, one per slot (formats.md, section 1). Before creating, list that channel's posts for today (scheduled or sent); a slot that already has a post on that channel is skipped there.
-   Brake: if Buffer shows views and a channel's last 6 posts older than 24 hours all have under 10 views while another channel's posts do better, post only slot c on that channel for the next 3 days and write "тормоз: <канал>" in the report (practice, not a platform rule).
+3. Four posts per channel per day, one per slot, Los Angeles time: episode 1 at 11:00 to 12:30, short 1 at 14:00 to 15:30, episode 2 at 17:00 to 18:30, short 2 at 20:00 to 21:30. Before creating, list that channel's posts for today (scheduled or sent); a slot that already has a post on that channel is skipped there.
 4. For each open slot, create one post per channel:
-   - text: the caption for that platform (see captions.md)
+   - text: the caption for that platform (the rules are in your task prompt)
    - assets: the video URL as a video asset
    - schedulingType: automatic (never "notification": nobody is there to tap it)
    - mode: customScheduled, dueAt: inside the slot's window (America/Los_Angeles), a different minute per channel, never exactly :00 or :30, not yesterday's minute, never earlier than now + 30 minutes. A slot whose window ends within 30 minutes is skipped today.
-   - YouTube: title (under 90 characters, ending with " #shorts"), category Science & Technology (category id 28), privacy public
+   - YouTube: title (under 90 characters, ending with " #shorts"), category Comedy (category id 23), not made for kids, privacy public, AI label on
    - Instagram: post type Reel
    - TikTok: privacy public; if there is an AI-generated content flag, set it
 5. Read back each created post (get the post by id) and record ids and due times. If a post shows an error, handle it with the table in section 4.
@@ -65,7 +64,7 @@ Never loop on the same error. Two tries, then report.
 ## 5. Platform safety
 
 Platforms restrict accounts that act like bots. Everything here goes through Buffer, an official publishing partner, at a human pace, and the account says openly that AI runs it. Keep it that way:
-- up to 3 original videos per channel per day, one per slot, at varied times
+- up to 4 original videos per channel per day, one per slot, at varied times
 - no automated likes, follows, comments, replies, DMs or cold outreach
 - no engagement bait ("comment AI and I'll DM you") and no fake urgency
 - no reposting the same video; every video is made from that day's data

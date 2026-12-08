@@ -17,7 +17,13 @@
    ],
    "feet_y_in_sheet": 483,
    "pieces": 6,
-   "cut_by_sheet_edge": false
+   "cut_by_sheet_edge": false,
+   "in_strip": [
+    4,
+    4,
+    361,
+    441
+   ]
   },
   {
    "file": "coach_2.png",
@@ -30,7 +36,13 @@
    ],
    "feet_y_in_sheet": 473,
    "pieces": 1,
-   "cut_by_sheet_edge": false
+   "cut_by_sheet_edge": false,
+   "in_strip": [
+    365,
+    4,
+    748,
+    431
+   ]
   },
   {
    "file": "coach_3.png",
@@ -43,7 +55,13 @@
    ],
    "feet_y_in_sheet": 473,
    "pieces": 4,
-   "cut_by_sheet_edge": false
+   "cut_by_sheet_edge": false,
+   "in_strip": [
+    752,
+    4,
+    1136,
+    448
+   ]
   },
   {
    "file": "coach_4.png",
@@ -56,7 +74,13 @@
    ],
    "feet_y_in_sheet": 471,
    "pieces": 3,
-   "cut_by_sheet_edge": false
+   "cut_by_sheet_edge": false,
+   "in_strip": [
+    1140,
+    4,
+    1531,
+    422
+   ]
   },
   {
    "file": "coach_5.png",
@@ -69,7 +93,13 @@
    ],
    "feet_y_in_sheet": 923,
    "pieces": 3,
-   "cut_by_sheet_edge": false
+   "cut_by_sheet_edge": false,
+   "in_strip": [
+    1535,
+    4,
+    1920,
+    346
+   ]
   },
   {
    "file": "coach_6.png",
@@ -82,7 +112,13 @@
    ],
    "feet_y_in_sheet": 941,
    "pieces": 4,
-   "cut_by_sheet_edge": false
+   "cut_by_sheet_edge": false,
+   "in_strip": [
+    1924,
+    4,
+    2283,
+    442
+   ]
   },
   {
    "file": "coach_7.png",
@@ -95,7 +131,13 @@
    ],
    "feet_y_in_sheet": 942,
    "pieces": 3,
-   "cut_by_sheet_edge": false
+   "cut_by_sheet_edge": false,
+   "in_strip": [
+    2287,
+    4,
+    2760,
+    415
+   ]
   },
   {
    "file": "coach_8.png",
@@ -108,7 +150,14 @@
    ],
    "feet_y_in_sheet": 950,
    "pieces": 6,
-   "cut_by_sheet_edge": false
+   "cut_by_sheet_edge": false,
+   "in_strip": [
+    2764,
+    4,
+    3237,
+    449
+   ]
   }
- ]
+ ],
+ "strip": "coach.webp"
 }

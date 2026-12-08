@@ -1,0 +1,20 @@
+{
+ "corporate": {
+  "file": "corporate.ogg",
+  "seconds": 37.6,
+  "title": "Tropicorp Advertisement",
+  "by": "code_box",
+  "license": "CC0 1.0",
+  "source": "https://freesound.org/people/code_box/sounds/561190",
+  "use": "upbeat jingle written for a fictional corporation: the theme of the show"
+ },
+ "pizzicato": {
+  "file": "pizzicato.ogg",
+  "seconds": 50.7,
+  "title": "Short Pizzicato Song",
+  "by": "DanJFilms",
+  "license": "CC0 1.0",
+  "source": "https://freesound.org/people/DanJFilms/sounds/529008",
+  "use": "mischievous plucked strings: schemes, plots, the Detective"
+ }
+}

@@ -17,7 +17,13 @@
    ],
    "feet_y_in_sheet": 488,
    "pieces": 1,
-   "cut_by_sheet_edge": false
+   "cut_by_sheet_edge": false,
+   "in_strip": [
+    4,
+    4,
+    363,
+    442
+   ]
   },
   {
    "file": "detective_2.png",
@@ -30,7 +36,13 @@
    ],
    "feet_y_in_sheet": 488,
    "pieces": 4,
-   "cut_by_sheet_edge": false
+   "cut_by_sheet_edge": false,
+   "in_strip": [
+    367,
+    4,
+    751,
+    443
+   ]
   },
   {
    "file": "detective_3.png",
@@ -43,7 +55,13 @@
    ],
    "feet_y_in_sheet": 488,
    "pieces": 4,
-   "cut_by_sheet_edge": false
+   "cut_by_sheet_edge": false,
+   "in_strip": [
+    755,
+    4,
+    1139,
+    444
+   ]
   },
   {
    "file": "detective_4.png",
@@ -56,7 +74,13 @@
    ],
    "feet_y_in_sheet": 487,
    "pieces": 1,
-   "cut_by_sheet_edge": false
+   "cut_by_sheet_edge": false,
+   "in_strip": [
+    1143,
+    4,
+    1501,
+    441
+   ]
   },
   {
    "file": "detective_5.png",
@@ -69,7 +93,13 @@
    ],
    "feet_y_in_sheet": 955,
    "pieces": 3,
-   "cut_by_sheet_edge": false
+   "cut_by_sheet_edge": false,
+   "in_strip": [
+    1505,
+    4,
+    1885,
+    406
+   ]
   },
   {
    "file": "detective_6.png",
@@ -82,7 +112,13 @@
    ],
    "feet_y_in_sheet": 962,
    "pieces": 1,
-   "cut_by_sheet_edge": false
+   "cut_by_sheet_edge": false,
+   "in_strip": [
+    1889,
+    4,
+    2220,
+    421
+   ]
   },
   {
    "file": "detective_7.png",
@@ -95,7 +131,13 @@
    ],
    "feet_y_in_sheet": 953,
    "pieces": 1,
-   "cut_by_sheet_edge": false
+   "cut_by_sheet_edge": false,
+   "in_strip": [
+    2224,
+    4,
+    2703,
+    415
+   ]
   },
   {
    "file": "detective_8.png",
@@ -108,7 +150,14 @@
    ],
    "feet_y_in_sheet": 951,
    "pieces": 4,
-   "cut_by_sheet_edge": false
+   "cut_by_sheet_edge": false,
+   "in_strip": [
+    2707,
+    4,
+    3114,
+    402
+   ]
   }
- ]
+ ],
+ "strip": "detective.webp"
 }

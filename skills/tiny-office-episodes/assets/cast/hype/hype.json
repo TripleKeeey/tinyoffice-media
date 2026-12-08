@@ -17,7 +17,13 @@
    ],
    "feet_y_in_sheet": 424,
    "pieces": 4,
-   "cut_by_sheet_edge": false
+   "cut_by_sheet_edge": false,
+   "in_strip": [
+    4,
+    4,
+    373,
+    392
+   ]
   },
   {
    "file": "hype_2.png",
@@ -30,7 +36,13 @@
    ],
    "feet_y_in_sheet": 424,
    "pieces": 1,
-   "cut_by_sheet_edge": false
+   "cut_by_sheet_edge": false,
+   "in_strip": [
+    377,
+    4,
+    732,
+    352
+   ]
   },
   {
    "file": "hype_3.png",
@@ -43,7 +55,13 @@
    ],
    "feet_y_in_sheet": 424,
    "pieces": 4,
-   "cut_by_sheet_edge": false
+   "cut_by_sheet_edge": false,
+   "in_strip": [
+    736,
+    4,
+    1115,
+    355
+   ]
   },
   {
    "file": "hype_4.png",
@@ -56,7 +74,13 @@
    ],
    "feet_y_in_sheet": 423,
    "pieces": 11,
-   "cut_by_sheet_edge": false
+   "cut_by_sheet_edge": false,
+   "in_strip": [
+    1119,
+    4,
+    1517,
+    413
+   ]
   },
   {
    "file": "hype_5.png",
@@ -69,7 +93,13 @@
    ],
    "feet_y_in_sheet": 944,
    "pieces": 2,
-   "cut_by_sheet_edge": false
+   "cut_by_sheet_edge": false,
+   "in_strip": [
+    1521,
+    4,
+    1926,
+    387
+   ]
   },
   {
    "file": "hype_6.png",
@@ -82,7 +112,13 @@
    ],
    "feet_y_in_sheet": 938,
    "pieces": 8,
-   "cut_by_sheet_edge": false
+   "cut_by_sheet_edge": false,
+   "in_strip": [
+    1930,
+    4,
+    2262,
+    461
+   ]
   },
   {
    "file": "hype_7.png",
@@ -95,7 +131,13 @@
    ],
    "feet_y_in_sheet": 963,
    "pieces": 7,
-   "cut_by_sheet_edge": false
+   "cut_by_sheet_edge": false,
+   "in_strip": [
+    2266,
+    4,
+    2758,
+    383
+   ]
   },
   {
    "file": "hype_8.png",
@@ -108,7 +150,14 @@
    ],
    "feet_y_in_sheet": 949,
    "pieces": 4,
-   "cut_by_sheet_edge": false
+   "cut_by_sheet_edge": false,
+   "in_strip": [
+    2762,
+    4,
+    3188,
+    498
+   ]
   }
- ]
+ ],
+ "strip": "hype.webp"
 }

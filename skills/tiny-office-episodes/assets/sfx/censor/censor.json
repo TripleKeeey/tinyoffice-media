@@ -1,0 +1,20 @@
+{
+ "dolphin": {
+  "dolphin_580ms.ogg": 0.58,
+  "dolphin_740ms.ogg": 0.74,
+  "dolphin_920ms.ogg": 0.92,
+  "dolphin_1270ms.ogg": 1.27,
+  "dolphin_1780ms.ogg": 1.78,
+  "dolphin_b_864ms.ogg": 0.865
+ },
+ "kitten": {
+  "meow_604ms_brevic.ogg": 0.604,
+  "meow_556ms_steffc.ogg": 0.557,
+  "meow_679ms_lupsi.ogg": 0.68,
+  "meow_664ms_mbpl.ogg": 0.665,
+  "meow_464ms_jofae.ogg": 0.465
+ },
+ "beep": {
+  "beep_1khz.ogg": 0.6
+ }
+}

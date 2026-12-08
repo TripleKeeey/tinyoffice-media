@@ -1,0 +1,52 @@
+{
+ "episode": 4,
+ "kind": "short",
+ "hook": "Freelancer? Your client *ghosted* you.",
+ "hook_until": 2.0,
+ "header": "TinyOfficeLab · Day 2 · made by AI agents",
+ "progress": true,
+ "music": "corporate",
+ "facts": {
+  "day": 2,
+  "agents_in_kit": 12
+ },
+ "end_lines": [
+  "Would you hire *the Closer*?",
+  "12 AI agents · needs a paid Claude plan",
+  "Shop: see profile"
+ ],
+ "beats": [
+  {
+   "set": "36_set_night",
+   "cast": [["closer", 2]],
+   "who": "closer",
+   "say": "Your client ghosted you. Again.",
+   "zoom": "slam",
+   "shake": true,
+   "fx": [[0.0, "boom"]]
+  },
+  {
+   "who": "closer",
+   "say": "Tomorrow morning? Your follow-up, drafted.",
+   "badge": "“What will I have tomorrow morning?”"
+  },
+  {
+   "who": "closer",
+   "pose": 4,
+   "say": "[crying] And I can't {fucking} send it.",
+   "shake": true,
+   "fx": [["end", "buzzer"]],
+   "pad": 0.6
+  },
+  {
+   "cast": [["closer", 4], ["boss", 2]],
+   "who": "boss",
+   "say": "You press send. The shop is in our profile."
+  },
+  {
+   "endcard": true,
+   "hold": 1.2,
+   "fx": [[0.0, "slam"]]
+  }
+ ]
+}

@@ -1,0 +1,114 @@
+{
+ "sheet": "21_gatekeeper_poses.png",
+ "grid": "4x2",
+ "size": [
+  1536,
+  1024
+ ],
+ "poses": [
+  {
+   "file": "gatekeeper_1.png",
+   "cell": 1,
+   "box_in_sheet": [
+    42,
+    80,
+    369,
+    473
+   ],
+   "feet_y_in_sheet": 460,
+   "pieces": 1,
+   "cut_by_sheet_edge": false
+  },
+  {
+   "file": "gatekeeper_2.png",
+   "cell": 2,
+   "box_in_sheet": [
+    396,
+    82,
+    755,
+    473
+   ],
+   "feet_y_in_sheet": 460,
+   "pieces": 1,
+   "cut_by_sheet_edge": false
+  },
+  {
+   "file": "gatekeeper_3.png",
+   "cell": 3,
+   "box_in_sheet": [
+    775,
+    82,
+    1135,
+    473
+   ],
+   "feet_y_in_sheet": 460,
+   "pieces": 1,
+   "cut_by_sheet_edge": false
+  },
+  {
+   "file": "gatekeeper_4.png",
+   "cell": 4,
+   "box_in_sheet": [
+    1131,
+    87,
+    1536,
+    469
+   ],
+   "feet_y_in_sheet": 456,
+   "pieces": 1,
+   "cut_by_sheet_edge": false
+  },
+  {
+   "file": "gatekeeper_5.png",
+   "cell": 5,
+   "box_in_sheet": [
+    0,
+    579,
+    378,
+    952
+   ],
+   "feet_y_in_sheet": 939,
+   "pieces": 1,
+   "cut_by_sheet_edge": false
+  },
+  {
+   "file": "gatekeeper_6.png",
+   "cell": 6,
+   "box_in_sheet": [
+    396,
+    548,
+    763,
+    954
+   ],
+   "feet_y_in_sheet": 941,
+   "pieces": 4,
+   "cut_by_sheet_edge": false
+  },
+  {
+   "file": "gatekeeper_7.png",
+   "cell": 7,
+   "box_in_sheet": [
+    763,
+    578,
+    1118,
+    956
+   ],
+   "feet_y_in_sheet": 943,
+   "pieces": 3,
+   "cut_by_sheet_edge": false
+  },
+  {
+   "file": "gatekeeper_8.png",
+   "cell": 8,
+   "box_in_sheet": [
+    1099,
+    586,
+    1534,
+    952
+   ],
+   "feet_y_in_sheet": 939,
+   "pieces": 1,
+   "cut_by_sheet_edge": false
+  }
+ ]
+}

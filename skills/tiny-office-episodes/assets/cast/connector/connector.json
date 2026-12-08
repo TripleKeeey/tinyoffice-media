@@ -1,0 +1,114 @@
+{
+ "sheet": "27_connector_poses.png",
+ "grid": "4x2",
+ "size": [
+  1536,
+  1024
+ ],
+ "poses": [
+  {
+   "file": "connector_1.png",
+   "cell": 1,
+   "box_in_sheet": [
+    24,
+    49,
+    383,
+    475
+   ],
+   "feet_y_in_sheet": 462,
+   "pieces": 4,
+   "cut_by_sheet_edge": false
+  },
+  {
+   "file": "connector_2.png",
+   "cell": 2,
+   "box_in_sheet": [
+    397,
+    86,
+    749,
+    476
+   ],
+   "feet_y_in_sheet": 463,
+   "pieces": 1,
+   "cut_by_sheet_edge": false
+  },
+  {
+   "file": "connector_3.png",
+   "cell": 3,
+   "box_in_sheet": [
+    763,
+    72,
+    1117,
+    476
+   ],
+   "feet_y_in_sheet": 463,
+   "pieces": 4,
+   "cut_by_sheet_edge": false
+  },
+  {
+   "file": "connector_4.png",
+   "cell": 4,
+   "box_in_sheet": [
+    1131,
+    85,
+    1535,
+    478
+   ],
+   "feet_y_in_sheet": 465,
+   "pieces": 1,
+   "cut_by_sheet_edge": false
+  },
+  {
+   "file": "connector_5.png",
+   "cell": 5,
+   "box_in_sheet": [
+    11,
+    572,
+    398,
+    968
+   ],
+   "feet_y_in_sheet": 955,
+   "pieces": 3,
+   "cut_by_sheet_edge": false
+  },
+  {
+   "file": "connector_6.png",
+   "cell": 6,
+   "box_in_sheet": [
+    373,
+    492,
+    738,
+    968
+   ],
+   "feet_y_in_sheet": 955,
+   "pieces": 1,
+   "cut_by_sheet_edge": false
+  },
+  {
+   "file": "connector_7.png",
+   "cell": 7,
+   "box_in_sheet": [
+    725,
+    550,
+    1150,
+    968
+   ],
+   "feet_y_in_sheet": 955,
+   "pieces": 4,
+   "cut_by_sheet_edge": false
+  },
+  {
+   "file": "connector_8.png",
+   "cell": 8,
+   "box_in_sheet": [
+    1112,
+    476,
+    1515,
+    956
+   ],
+   "feet_y_in_sheet": 943,
+   "pieces": 4,
+   "cut_by_sheet_edge": false
+  }
+ ]
+}

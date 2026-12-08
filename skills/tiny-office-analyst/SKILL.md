@@ -46,13 +46,13 @@ Report revenue, fees, the plan's share, profit, margin and markup against the 30
 
 ## What works: rules for Content, with guardrails
 Video results are heavy-tailed and partly luck: the same video can flop or fly. So:
-- compare **medians**, not averages, and name the group sizes ("n=6"); group by slot (a Boss's orders, b Spotlight, c Office diary), show, opening character and hook mechanic. With 3 videos a day a group reaches 5 videos in 2 days;
+- compare **medians**, not averages, and name the group sizes ("n=6"); group by episode type (story, proof, offer), opening character and hook mechanic. With one episode a day on 3 channels a group reaches 5 posts in 2 days;
 - a group needs **at least 5 videos** before it becomes a rule; with fewer, write it as "гипотеза";
 - a rule needs a clear gap (the better median at least 1.5 times the other) in the last 7 days;
 - one viral video is an outlier: note it, copy what transfers (the hook type, the topic), not the luck;
 - sales "after" a post means within 72 hours. That's a hint, not proof.
-**Run the numbers, don't eyeball them.** Save the last 14 days of posts outside the clone (e.g. /tmp/posts.json): one object per post per channel with date, slot, format, mechanic (from the content item's notes), channel and every metric Buffer gives (views, likes, shares, comments). Then:
-`python3 skills/tiny-office-analyst/scripts/whatworks.py /tmp/posts.json --by slot`, again with `--by format` and `--by mechanic`, and with `--metric shares` when shares exist.
+**Run the numbers, don't eyeball them.** Save the last 14 days of posts outside the clone (e.g. /tmp/posts.json): one object per post per channel with date, type, mechanic (from the content item's notes), channel and every metric Buffer gives (views, likes, shares, comments). Then:
+`python3 skills/tiny-office-analyst/scripts/whatworks.py /tmp/posts.json --by type`, again with `--by mechanic` and `--by channel`, and with `--metric shares` when shares exist.
 It compares each group's median with all other posts: the ratio, a 90% bootstrap interval and a Mann-Whitney test (ranks, so one viral video can't fake a win). Use its verdicts as they are: "правило" may go under ЧТО РАБОТАЕТ / ЧТО НЕ РАБОТАЕТ with its n, medians and ratio; "гипотеза" is reported as a hypothesis; "нет разницы" means keep testing. Where Buffer gives shares or likes, compare rates per view too (platforms rank on rates: studio references/platforms.md).
 End every report with "ЧТО РАБОТАЕТ:" and "ЧТО НЕ РАБОТАЕТ:", 1 or 2 rules each, each with its numbers. A rule that held two weeks in a row is marked "(2 недели)": the Builder may move it into LEARNED.md.
 

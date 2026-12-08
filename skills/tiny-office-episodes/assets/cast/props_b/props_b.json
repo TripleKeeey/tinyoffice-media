@@ -1,0 +1,166 @@
+{
+ "sheet": "41_props_b.png",
+ "grid": "4x3",
+ "size": [
+  1536,
+  1024
+ ],
+ "poses": [
+  {
+   "file": "props_b_1.png",
+   "cell": 1,
+   "box_in_sheet": [
+    23,
+    47,
+    389,
+    334
+   ],
+   "feet_y_in_sheet": 321,
+   "pieces": 1,
+   "cut_by_sheet_edge": false
+  },
+  {
+   "file": "props_b_2.png",
+   "cell": 2,
+   "box_in_sheet": [
+    491,
+    13,
+    688,
+    338
+   ],
+   "feet_y_in_sheet": 325,
+   "pieces": 1,
+   "cut_by_sheet_edge": false
+  },
+  {
+   "file": "props_b_3.png",
+   "cell": 3,
+   "box_in_sheet": [
+    804,
+    73,
+    1119,
+    295
+   ],
+   "feet_y_in_sheet": 282,
+   "pieces": 1,
+   "cut_by_sheet_edge": false
+  },
+  {
+   "file": "props_b_4.png",
+   "cell": 4,
+   "box_in_sheet": [
+    1163,
+    28,
+    1524,
+    338
+   ],
+   "feet_y_in_sheet": 325,
+   "pieces": 4,
+   "cut_by_sheet_edge": false
+  },
+  {
+   "file": "props_b_5.png",
+   "cell": 5,
+   "box_in_sheet": [
+    47,
+    381,
+    361,
+    655
+   ],
+   "feet_y_in_sheet": 642,
+   "pieces": 1,
+   "cut_by_sheet_edge": false
+  },
+  {
+   "file": "props_b_6.png",
+   "cell": 6,
+   "box_in_sheet": [
+    447,
+    343,
+    720,
+    681
+   ],
+   "feet_y_in_sheet": 668,
+   "pieces": 1,
+   "cut_by_sheet_edge": false
+  },
+  {
+   "file": "props_b_7.png",
+   "cell": 7,
+   "box_in_sheet": [
+    808,
+    360,
+    1095,
+    648
+   ],
+   "feet_y_in_sheet": 635,
+   "pieces": 1,
+   "cut_by_sheet_edge": false
+  },
+  {
+   "file": "props_b_8.png",
+   "cell": 8,
+   "box_in_sheet": [
+    1167,
+    382,
+    1514,
+    636
+   ],
+   "feet_y_in_sheet": 623,
+   "pieces": 1,
+   "cut_by_sheet_edge": false
+  },
+  {
+   "file": "props_b_9.png",
+   "cell": 9,
+   "box_in_sheet": [
+    33,
+    686,
+    356,
+    998
+   ],
+   "feet_y_in_sheet": 985,
+   "pieces": 14,
+   "cut_by_sheet_edge": false
+  },
+  {
+   "file": "props_b_10.png",
+   "cell": 10,
+   "box_in_sheet": [
+    421,
+    682,
+    731,
+    1013
+   ],
+   "feet_y_in_sheet": 1000,
+   "pieces": 1,
+   "cut_by_sheet_edge": false
+  },
+  {
+   "file": "props_b_11.png",
+   "cell": 11,
+   "box_in_sheet": [
+    827,
+    661,
+    1104,
+    1006
+   ],
+   "feet_y_in_sheet": 993,
+   "pieces": 1,
+   "cut_by_sheet_edge": false
+  },
+  {
+   "file": "props_b_12.png",
+   "cell": 12,
+   "box_in_sheet": [
+    1181,
+    682,
+    1505,
+    1010
+   ],
+   "feet_y_in_sheet": 997,
+   "pieces": 1,
+   "cut_by_sheet_edge": false
+  }
+ ]
+}

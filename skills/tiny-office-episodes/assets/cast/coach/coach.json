@@ -1,0 +1,114 @@
+{
+ "sheet": "26_coach_poses.png",
+ "grid": "4x2",
+ "size": [
+  1536,
+  1024
+ ],
+ "poses": [
+  {
+   "file": "coach_1.png",
+   "cell": 1,
+   "box_in_sheet": [
+    20,
+    59,
+    377,
+    496
+   ],
+   "feet_y_in_sheet": 483,
+   "pieces": 6,
+   "cut_by_sheet_edge": false
+  },
+  {
+   "file": "coach_2.png",
+   "cell": 2,
+   "box_in_sheet": [
+    383,
+    59,
+    766,
+    486
+   ],
+   "feet_y_in_sheet": 473,
+   "pieces": 1,
+   "cut_by_sheet_edge": false
+  },
+  {
+   "file": "coach_3.png",
+   "cell": 3,
+   "box_in_sheet": [
+    765,
+    42,
+    1149,
+    486
+   ],
+   "feet_y_in_sheet": 473,
+   "pieces": 4,
+   "cut_by_sheet_edge": false
+  },
+  {
+   "file": "coach_4.png",
+   "cell": 4,
+   "box_in_sheet": [
+    1141,
+    66,
+    1532,
+    484
+   ],
+   "feet_y_in_sheet": 471,
+   "pieces": 3,
+   "cut_by_sheet_edge": false
+  },
+  {
+   "file": "coach_5.png",
+   "cell": 5,
+   "box_in_sheet": [
+    0,
+    594,
+    385,
+    936
+   ],
+   "feet_y_in_sheet": 923,
+   "pieces": 3,
+   "cut_by_sheet_edge": false
+  },
+  {
+   "file": "coach_6.png",
+   "cell": 6,
+   "box_in_sheet": [
+    379,
+    516,
+    738,
+    954
+   ],
+   "feet_y_in_sheet": 941,
+   "pieces": 4,
+   "cut_by_sheet_edge": false
+  },
+  {
+   "file": "coach_7.png",
+   "cell": 7,
+   "box_in_sheet": [
+    729,
+    544,
+    1202,
+    955
+   ],
+   "feet_y_in_sheet": 942,
+   "pieces": 3,
+   "cut_by_sheet_edge": false
+  },
+  {
+   "file": "coach_8.png",
+   "cell": 8,
+   "box_in_sheet": [
+    1063,
+    518,
+    1536,
+    963
+   ],
+   "feet_y_in_sheet": 950,
+   "pieces": 6,
+   "cut_by_sheet_edge": false
+  }
+ ]
+}

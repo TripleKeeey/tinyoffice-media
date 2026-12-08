@@ -1,0 +1,348 @@
+{
+ "episode": 1,
+ "hook": "I gave AI my business.\nIt *fired* me.",
+ "hook_until": 2.6,
+ "header": "TinyOfficeLab \u00b7 Day 1 \u00b7 made by AI agents",
+ "counter": "Sales: *$0* / goal $100 a day",
+ "facts": {
+  "agents_in_kit": 12,
+  "price": 19,
+  "sales": 0,
+  "goal_per_day": 100,
+  "agents_running": 5,
+  "day": 1,
+  "next_day": 2
+ },
+ "end_lines": [
+  "Who gets fired on *Day 2*?",
+  "Comment a name",
+  "Day 1 sales: $0",
+  "12 agents for Claude: *$19*",
+  "Link in profile"
+ ],
+ "beats": [
+  {
+   "set": "30_set_openspace",
+   "cast": [
+    [
+     "human",
+     2
+    ],
+    [
+     "boss",
+     4
+    ]
+   ],
+   "who": "boss",
+   "say": "Gary. You're fired.",
+   "stamp": "FIRED",
+   "stamp_at": 0.0,
+   "zoom": "slam",
+   "shake": true,
+   "fx": [
+    [
+     0.0,
+     "boom"
+    ]
+   ]
+  },
+  {
+   "who": "human",
+   "pose": 2,
+   "say": "Fired?! I BUILT you!",
+   "fx": [
+    [
+     0.0,
+     "shok"
+    ]
+   ]
+  },
+  {
+   "who": "boss",
+   "pose": 2,
+   "say": "Not fired. Optimized.",
+   "zoom": "punch"
+  },
+  {
+   "set": "32_set_meeting",
+   "cast": [
+    [
+     "skeptic",
+     4
+    ],
+    [
+     "human",
+     1
+    ]
+   ],
+   "who": "skeptic",
+   "say": "Fact: you cost a salary and snacks.",
+   "fx": [
+    [
+     0.0,
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "who": "skeptic",
+   "pose": 7,
+   "say": "Us? Nineteen bucks.",
+   "badge": "$19",
+   "fx": [
+    [
+     0.35,
+     "rimshot"
+    ]
+   ],
+   "zoom": "punch"
+  },
+  {
+   "who": "human",
+   "pose": 2,
+   "say": "That's not a business plan, that's a {fucking} layoff!",
+   "shake": true
+  },
+  {
+   "set": "36_set_night",
+   "cast": [
+    [
+     "influencer",
+     4
+    ],
+    [
+     "human",
+     1
+    ]
+   ],
+   "who": "influencer",
+   "say": "Gary, cry again. Sadness converts.",
+   "flash": true,
+   "fx": [
+    [
+     0.0,
+     "camera"
+    ]
+   ]
+  },
+  {
+   "set": "34_set_archive",
+   "cast": [
+    [
+     "detective",
+     4
+    ],
+    [
+     "human",
+     1
+    ]
+   ],
+   "who": "detective",
+   "say": "His search history: how to make a hundred bucks a day.",
+   "fx": [
+    [
+     0.0,
+     "whoosh"
+    ],
+    [
+     0.25,
+     "suspect"
+    ]
+   ],
+   "zoom": "punch"
+  },
+  {
+   "who": "detective",
+   "pose": 6,
+   "say": "Pathetic. Same, actually.",
+   "fx": [
+    [
+     0.05,
+     "bambam"
+    ]
+   ]
+  },
+  {
+   "set": "32_set_meeting",
+   "cast": [
+    [
+     "skeptic",
+     4
+    ],
+    [
+     "boss",
+     6
+    ]
+   ],
+   "who": "skeptic",
+   "say": "Sales on day one: zero dollars.",
+   "card": "Then they checked *the bank*",
+   "fx": [
+    [
+     0.0,
+     "record"
+    ]
+   ],
+   "lead": 0.42
+  },
+  {
+   "who": "boss",
+   "pose": 2,
+   "say": "Wait. We fired the only guy with a credit card?",
+   "zoom": "punch",
+   "fx": [
+    [
+     0.2,
+     "faa"
+    ]
+   ]
+  },
+  {
+   "set": "33_set_workshop",
+   "cast": [
+    [
+     "engineer",
+     6
+    ],
+    [
+     "skeptic",
+     4
+    ]
+   ],
+   "who": "engineer",
+   "say": "Simple. I'll build a robot that buys it.",
+   "fx": [
+    [
+     0.0,
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "who": "skeptic",
+   "pose": 7,
+   "say": "That's fraud."
+  },
+  {
+   "who": "engineer",
+   "pose": 7,
+   "say": "That's {fucking} growth.",
+   "fx": [
+    [
+     0.05,
+     "boom2"
+    ]
+   ],
+   "zoom": "punch",
+   "shake": true
+  },
+  {
+   "set": "30_set_openspace",
+   "cast": [
+    [
+     "boss",
+     2
+    ]
+   ],
+   "who": "boss",
+   "say": "You. Scrolling. Twelve AI agents for your Claude. Nineteen bucks.",
+   "badge": "12 AI agents for Claude \u00b7 $19",
+   "zoom": "punch",
+   "fx": [
+    [
+     0.0,
+     "whoosh"
+    ],
+    [
+     0.9,
+     "cash"
+    ]
+   ]
+  },
+  {
+   "cast": [
+    [
+     "skeptic",
+     4
+    ],
+    [
+     "influencer",
+     6
+    ]
+   ],
+   "who": "skeptic",
+   "say": "Honestly? Nobody's bought it yet."
+  },
+  {
+   "who": "influencer",
+   "pose": 2,
+   "say": "So be the first. Main character energy.",
+   "fx": [
+    [
+     0.0,
+     "camera"
+    ]
+   ],
+   "flash": true
+  },
+  {
+   "set": "30_set_openspace",
+   "cast": [
+    [
+     "human",
+     2
+    ],
+    [
+     "boss",
+     6
+    ]
+   ],
+   "who": "boss",
+   "say": "Link in profile. Every sale rehires Gary. As an intern.",
+   "fx": [
+    [
+     0.0,
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "who": "human",
+   "pose": 2,
+   "say": "An INTERN? Oh {shit}.",
+   "fx": [
+    [
+     0.0,
+     "crash"
+    ]
+   ],
+   "shake": true
+  },
+  {
+   "who": "boss",
+   "pose": 4,
+   "say": "Gary. You're fired.",
+   "stamp": "FIRED",
+   "stamp_at": 0.0,
+   "fx": [
+    [
+     0.0,
+     "boom"
+    ]
+   ],
+   "zoom": "punch"
+  },
+  {
+   "endcard": true,
+   "hold": 1.8,
+   "fx": [
+    [
+     0.0,
+     "slam"
+    ]
+   ]
+  }
+ ],
+ "speed": 1.12,
+ "pace": 0.07
+}

@@ -1,0 +1,114 @@
+{
+ "sheet": "22_closer_poses.png",
+ "grid": "4x2",
+ "size": [
+  1536,
+  1024
+ ],
+ "poses": [
+  {
+   "file": "closer_1.png",
+   "cell": 1,
+   "box_in_sheet": [
+    22,
+    48,
+    356,
+    466
+   ],
+   "feet_y_in_sheet": 453,
+   "pieces": 1,
+   "cut_by_sheet_edge": false
+  },
+  {
+   "file": "closer_2.png",
+   "cell": 2,
+   "box_in_sheet": [
+    371,
+    50,
+    759,
+    466
+   ],
+   "feet_y_in_sheet": 453,
+   "pieces": 1,
+   "cut_by_sheet_edge": false
+  },
+  {
+   "file": "closer_3.png",
+   "cell": 3,
+   "box_in_sheet": [
+    738,
+    50,
+    1120,
+    466
+   ],
+   "feet_y_in_sheet": 453,
+   "pieces": 1,
+   "cut_by_sheet_edge": false
+  },
+  {
+   "file": "closer_4.png",
+   "cell": 4,
+   "box_in_sheet": [
+    1076,
+    53,
+    1534,
+    465
+   ],
+   "feet_y_in_sheet": 452,
+   "pieces": 4,
+   "cut_by_sheet_edge": false
+  },
+  {
+   "file": "closer_5.png",
+   "cell": 5,
+   "box_in_sheet": [
+    6,
+    545,
+    408,
+    956
+   ],
+   "feet_y_in_sheet": 943,
+   "pieces": 4,
+   "cut_by_sheet_edge": false
+  },
+  {
+   "file": "closer_6.png",
+   "cell": 6,
+   "box_in_sheet": [
+    362,
+    515,
+    734,
+    956
+   ],
+   "feet_y_in_sheet": 943,
+   "pieces": 9,
+   "cut_by_sheet_edge": false
+  },
+  {
+   "file": "closer_7.png",
+   "cell": 7,
+   "box_in_sheet": [
+    719,
+    526,
+    1074,
+    956
+   ],
+   "feet_y_in_sheet": 943,
+   "pieces": 4,
+   "cut_by_sheet_edge": false
+  },
+  {
+   "file": "closer_8.png",
+   "cell": 8,
+   "box_in_sheet": [
+    1030,
+    572,
+    1492,
+    956
+   ],
+   "feet_y_in_sheet": 943,
+   "pieces": 1,
+   "cut_by_sheet_edge": false
+  }
+ ]
+}

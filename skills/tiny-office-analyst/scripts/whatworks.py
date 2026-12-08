@@ -4,9 +4,9 @@
 Usage:
     python3 whatworks.py posts.json --by mechanic [--metric views] [--min-n 5]
 posts.json: a list of objects, one per post, e.g.
-    {"id": "...", "date": "2026-12-08", "slot": "a", "format": "tip", "mechanic": "number first",
+    {"id": "...", "date": "2026-12-08", "type": "story", "mechanic": "number first",
      "channel": "tiktok", "views": 812, "sends": 3}
---by: the field to group by (slot, format, mechanic, channel, or any other field).
+--by: the field to group by (type, mechanic, channel, or any other field).
 
 For each group: n, median, and a comparison with all other posts:
   - ratio of medians, with a 90% bootstrap interval (2,000 resamples, fixed seed);

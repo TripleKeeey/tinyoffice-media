@@ -1,0 +1,114 @@
+{
+ "sheet": "13_detective_poses_d.png",
+ "grid": "4x2",
+ "size": [
+  1536,
+  1024
+ ],
+ "poses": [
+  {
+   "file": "detective_1.png",
+   "cell": 1,
+   "box_in_sheet": [
+    22,
+    63,
+    381,
+    501
+   ],
+   "feet_y_in_sheet": 488,
+   "pieces": 1,
+   "cut_by_sheet_edge": false
+  },
+  {
+   "file": "detective_2.png",
+   "cell": 2,
+   "box_in_sheet": [
+    378,
+    62,
+    762,
+    501
+   ],
+   "feet_y_in_sheet": 488,
+   "pieces": 4,
+   "cut_by_sheet_edge": false
+  },
+  {
+   "file": "detective_3.png",
+   "cell": 3,
+   "box_in_sheet": [
+    764,
+    61,
+    1148,
+    501
+   ],
+   "feet_y_in_sheet": 488,
+   "pieces": 4,
+   "cut_by_sheet_edge": false
+  },
+  {
+   "file": "detective_4.png",
+   "cell": 4,
+   "box_in_sheet": [
+    1150,
+    63,
+    1508,
+    500
+   ],
+   "feet_y_in_sheet": 487,
+   "pieces": 1,
+   "cut_by_sheet_edge": false
+  },
+  {
+   "file": "detective_5.png",
+   "cell": 5,
+   "box_in_sheet": [
+    2,
+    566,
+    382,
+    968
+   ],
+   "feet_y_in_sheet": 955,
+   "pieces": 3,
+   "cut_by_sheet_edge": false
+  },
+  {
+   "file": "detective_6.png",
+   "cell": 6,
+   "box_in_sheet": [
+    368,
+    558,
+    699,
+    975
+   ],
+   "feet_y_in_sheet": 962,
+   "pieces": 1,
+   "cut_by_sheet_edge": false
+  },
+  {
+   "file": "detective_7.png",
+   "cell": 7,
+   "box_in_sheet": [
+    671,
+    555,
+    1150,
+    966
+   ],
+   "feet_y_in_sheet": 953,
+   "pieces": 1,
+   "cut_by_sheet_edge": false
+  },
+  {
+   "file": "detective_8.png",
+   "cell": 8,
+   "box_in_sheet": [
+    1129,
+    566,
+    1536,
+    964
+   ],
+   "feet_y_in_sheet": 951,
+   "pieces": 4,
+   "cut_by_sheet_edge": false
+  }
+ ]
+}

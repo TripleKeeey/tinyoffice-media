@@ -26,7 +26,7 @@ Sources and levels for every rule: references/evidence.md.
 Before paying, a buyer has to believe five things, in this order. Find the first one that fails and fix that one.
 1. **"This is for me."** They see their own situation in the first seconds: too many tasks, wanting a team, already paying for Claude. Hooks name the situation, not the product.
 2. **"It works."** They see it working: the real dashboard, real agents' reports, our real numbers. Proof beats adjectives.
-3. **"I can do it."** No code, about 15 minutes, paste two prompts. Show the setup, don't just claim it.
+3. **"I can do it."** No code, about 10 minutes, one prompt and two attached files. Show the setup, don't just claim it.
 4. **"It's safe."** Clear requirements (a paid Claude plan), what's included, what it does not do, data stays in their own account.
 5. **"Now."** Only real reasons: today's new free agent, a real milestone. Never a fake deadline.
 

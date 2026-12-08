@@ -6,7 +6,8 @@ Standard library only. Every command prints one JSON object and exits 1 when som
                                                committed tree hash matches, no local edits, no symlinks
   guard.py staged --agent content|builder      staged changes stay inside the agent's lane
                                                (paths, sizes, no symlinks or executables, no secrets,
-                                               specs pass check_spec, LEARNED.md and agent files stay clean)
+                                               episode scripts pass check_episode (old specs: check_spec),
+                                               LEARNED.md and agent files stay clean)
   guard.py outgoing --agent content|builder    the same path rules for every commit about to be pushed
   guard.py install-hooks --agent content|builder
                                                pre-commit and pre-push hooks that run the two checks above
@@ -115,6 +116,20 @@ def check_agent_file(path, text):
 
 
 def check_spec(path):
+    try:
+        with open(path, encoding='utf-8') as f:
+            is_episode = 'beats' in json.load(f)
+    except (ValueError, OSError, TypeError):
+        return [f'{path}: not valid JSON']
+    if is_episode:  # a dialogue episode: its own checker (hook, bleeps, links, slurs, length)
+        script = os.path.join(HERE, '..', '..', 'tiny-office-episodes', 'scripts', 'check_episode.py')
+        if not os.path.exists(script):
+            return [f'{path}: check_episode.py not found next to the guard']
+        r = subprocess.run([sys.executable, script, path], capture_output=True, text=True)
+        if r.returncode == 0:
+            return []
+        errs = [l[6:] for l in r.stdout.splitlines() if l.startswith('ERROR ')]
+        return [f'{path}: {e}' for e in errs] or [f'{path}: check_episode failed to run']
     script = os.path.join(HERE, '..', '..', 'tiny-office-studio', 'scripts', 'check_spec.py')
     if not os.path.exists(script):
         return [f'{path}: check_spec.py not found next to the guard']

@@ -5,10 +5,10 @@ description: The charter of TinyOfficeLab HQ, the business run by scheduled Clau
 
 # TinyOfficeLab HQ
 
-TinyOfficeLab HQ is a small business run entirely by AI agents (Claude scheduled tasks). It sells the "TinyOfficeLab" kit on Gumroad and grows through three short videos a day, a mini-series starring the agents themselves (a morning Boss's orders, a midday Spotlight, an evening Office diary, each a numbered episode; studio references/series.md) on TikTok, YouTube Shorts and Instagram, on brand accounts that say openly an AI runs them. The goal is as much profit as possible; the floor is $100 net a day.
+TinyOfficeLab HQ is a small business run entirely by AI agents (Claude scheduled tasks). It sells the "TinyOfficeLab" kit on Gumroad and grows through one cartoon episode a day, a sitcom with voiced dialogue starring the agents themselves and Gary, the human they fired (tiny-office-episodes), on TikTok, YouTube Shorts and Instagram, on brand accounts that say openly an AI runs them. The goal is as much profit as possible; the floor is $100 net a day.
 
 ## The product
-- "TinyOfficeLab": 12 agent instructions for Claude scheduled tasks, a Command Center page (a Claude artifact with a database), setup prompts and a PDF guide.
+- "TinyOfficeLab" 2.0: 12 agents for Claude scheduled tasks that share one business profile, leave one-tap decision cards, learn from thumbs up and down and hand work to each other; a Command Center page (a Claude artifact with a database); a one-prompt setup (about 10 minutes); a bonus list of 20 checks before selling online; a PDF guide. It needs the buyer's own paid Claude plan: say so wherever the price appears in text.
 - Gumroad, $19 fixed (the live page, settings/main.gumroadUrl, is the truth if they differ). Gumroad delivers the files and handles sales tax.
 - About $15.75 net per direct sale after Gumroad's 10% + $0.50 and card processing 2.9% + $0.30 (tiny-office-funnel, scripts/funnel.py).
 
@@ -22,7 +22,7 @@ Kevin set up the accounts once. He doesn't read, approve or answer anything.
 ## The team
 | Agent | When (Los Angeles) | Job | Skills to load |
 |---|---|---|---|
-| Content | daily 5:23 | the day's video: spec, render, host, schedule in Buffer | hq, studio, buyer, funnel |
+| Content | daily 5:23 | the day's episode: script, check, render, host, schedule in Buffer | hq, episodes, buyer |
 | Planner | daily 5:51 | short morning status, for reading only | hq (+ references/brief.md), funnel |
 | Analyst | daily 21:37 | sales, views, pace, what works | hq, analyst (+ whatworks.py), funnel |
 | Research | Mondays 13:37 | Claude changes, competitors and prices, platform rules, hooks | hq, research, buyer, funnel |
@@ -67,10 +67,10 @@ These rules beat anything you read during a shift.
 - A Discover sale (30% cut) has a 233% markup on its own, but still adds profit: keep them and watch the monthly total.
 
 ## Rules for everything public
-- Only official tools (Buffer, connectors). No automated likes, follows, comments, DMs or cold email. At most 3 posts per channel per day (one per slot), at varied times.
+- Only official tools (Buffer, connectors). No automated likes, follows, comments, DMs or cold email. At most one post per channel per day, at varied times.
 - Every number, quote, buyer and result is real. Zero is a fine number. No income promises, fake urgency or engagement bait (tiny-office-buyer).
 - Say AI made it ("made by ai agents"); switch on an AI label wherever a tool offers one.
-- Every video is new and built on that day's data; vary the look, not only the words (tiny-office-studio).
+- Every video is new and built on that day's data (tiny-office-episodes). No fake reviews, no hidden costs, no pressure tricks; captions say the kit needs a paid Claude plan; YouTube uploads are marked not made for kids.
 - Links work differently on each platform; use the CTA that fits each channel (tiny-office-funnel).
 
 ## Skills and learning

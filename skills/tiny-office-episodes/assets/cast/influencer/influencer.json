@@ -1,0 +1,114 @@
+{
+ "sheet": "12_influencer_poses_b.png",
+ "grid": "4x2",
+ "size": [
+  1536,
+  1024
+ ],
+ "poses": [
+  {
+   "file": "influencer_1.png",
+   "cell": 1,
+   "box_in_sheet": [
+    29,
+    83,
+    362,
+    484
+   ],
+   "feet_y_in_sheet": 471,
+   "pieces": 4,
+   "cut_by_sheet_edge": false
+  },
+  {
+   "file": "influencer_2.png",
+   "cell": 2,
+   "box_in_sheet": [
+    369,
+    85,
+    735,
+    468
+   ],
+   "feet_y_in_sheet": 455,
+   "pieces": 3,
+   "cut_by_sheet_edge": false
+  },
+  {
+   "file": "influencer_3.png",
+   "cell": 3,
+   "box_in_sheet": [
+    757,
+    85,
+    1123,
+    468
+   ],
+   "feet_y_in_sheet": 455,
+   "pieces": 3,
+   "cut_by_sheet_edge": false
+  },
+  {
+   "file": "influencer_4.png",
+   "cell": 4,
+   "box_in_sheet": [
+    1152,
+    91,
+    1509,
+    469
+   ],
+   "feet_y_in_sheet": 456,
+   "pieces": 1,
+   "cut_by_sheet_edge": false
+  },
+  {
+   "file": "influencer_5.png",
+   "cell": 5,
+   "box_in_sheet": [
+    18,
+    548,
+    378,
+    950
+   ],
+   "feet_y_in_sheet": 937,
+   "pieces": 3,
+   "cut_by_sheet_edge": false
+  },
+  {
+   "file": "influencer_6.png",
+   "cell": 6,
+   "box_in_sheet": [
+    409,
+    591,
+    764,
+    942
+   ],
+   "feet_y_in_sheet": 929,
+   "pieces": 1,
+   "cut_by_sheet_edge": false
+  },
+  {
+   "file": "influencer_7.png",
+   "cell": 7,
+   "box_in_sheet": [
+    764,
+    567,
+    1133,
+    954
+   ],
+   "feet_y_in_sheet": 941,
+   "pieces": 3,
+   "cut_by_sheet_edge": false
+  },
+  {
+   "file": "influencer_8.png",
+   "cell": 8,
+   "box_in_sheet": [
+    1139,
+    553,
+    1526,
+    950
+   ],
+   "feet_y_in_sheet": 937,
+   "pieces": 5,
+   "cut_by_sheet_edge": false
+  }
+ ]
+}

@@ -1,0 +1,114 @@
+{
+ "sheet": "20_chief_poses.png",
+ "grid": "4x2",
+ "size": [
+  1536,
+  1024
+ ],
+ "poses": [
+  {
+   "file": "chief_1.png",
+   "cell": 1,
+   "box_in_sheet": [
+    33,
+    23,
+    382,
+    475
+   ],
+   "feet_y_in_sheet": 462,
+   "pieces": 1,
+   "cut_by_sheet_edge": false
+  },
+  {
+   "file": "chief_2.png",
+   "cell": 2,
+   "box_in_sheet": [
+    394,
+    29,
+    753,
+    479
+   ],
+   "feet_y_in_sheet": 466,
+   "pieces": 1,
+   "cut_by_sheet_edge": false
+  },
+  {
+   "file": "chief_3.png",
+   "cell": 3,
+   "box_in_sheet": [
+    759,
+    24,
+    1106,
+    478
+   ],
+   "feet_y_in_sheet": 465,
+   "pieces": 1,
+   "cut_by_sheet_edge": false
+  },
+  {
+   "file": "chief_4.png",
+   "cell": 4,
+   "box_in_sheet": [
+    1113,
+    25,
+    1526,
+    485
+   ],
+   "feet_y_in_sheet": 472,
+   "pieces": 2,
+   "cut_by_sheet_edge": false
+  },
+  {
+   "file": "chief_5.png",
+   "cell": 5,
+   "box_in_sheet": [
+    36,
+    527,
+    400,
+    980
+   ],
+   "feet_y_in_sheet": 967,
+   "pieces": 3,
+   "cut_by_sheet_edge": false
+  },
+  {
+   "file": "chief_6.png",
+   "cell": 6,
+   "box_in_sheet": [
+    432,
+    530,
+    766,
+    978
+   ],
+   "feet_y_in_sheet": 965,
+   "pieces": 1,
+   "cut_by_sheet_edge": false
+  },
+  {
+   "file": "chief_7.png",
+   "cell": 7,
+   "box_in_sheet": [
+    805,
+    527,
+    1123,
+    976
+   ],
+   "feet_y_in_sheet": 963,
+   "pieces": 1,
+   "cut_by_sheet_edge": false
+  },
+  {
+   "file": "chief_8.png",
+   "cell": 8,
+   "box_in_sheet": [
+    1127,
+    521,
+    1522,
+    976
+   ],
+   "feet_y_in_sheet": 963,
+   "pieces": 6,
+   "cut_by_sheet_edge": false
+  }
+ ]
+}

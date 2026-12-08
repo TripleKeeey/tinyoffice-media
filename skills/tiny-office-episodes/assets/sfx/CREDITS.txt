@@ -1,0 +1,25 @@
+Sound effects in this folder. All are CC0 1.0 (public domain dedication) or made in code by us: free for any use, no credit required.
+We list the sources anyway.
+
+airhorn.ogg | "Bicycle air horn 001 (1).wav" by ristooooo1 | cc0 1.0 | https://freesound.org/people/ristooooo1/sounds/539145
+bambam.ogg | "Metal_03.wav" by Q.K. | cc0 1.0 | https://freesound.org/people/Q.K./sounds/56253
+boom.ogg | "Boom 1" by greenvwbeetle | cc0 1.0 | https://freesound.org/people/greenvwbeetle/sounds/343451
+boom2.ogg | "BOOM IMPACT 2" by XHALE303 | cc0 1.0 | https://freesound.org/people/XHALE303/sounds/535592
+camera.ogg | "1/100 second camera shutter" by FenrirFangs | cc0 1.0 | https://freesound.org/people/FenrirFangs/sounds/213180
+cash.ogg | "16. Cash-register_closing.wav" by 13GPanska_Jirova_Tereza | cc0 1.0 | https://freesound.org/people/13GPanska_Jirova_Tereza/sounds/378269
+crash.ogg | "earshot stop/tape" by Earshot (rendered by code) | free to use (Earshot output, MIT code) | https://github.com/Leonxlnx/earshot
+faa.ogg | "Wrong Answer Buzzer" by -Andreas | cc0 1.0 | https://freesound.org/people/-Andreas/sounds/650842
+laugh.ogg | "Small Crowd Laughing" by snakebarney | cc0 1.0 | https://freesound.org/people/snakebarney/sounds/138112
+pop.ogg | "Pop 2" by greenvwbeetle | cc0 1.0 | https://freesound.org/people/greenvwbeetle/sounds/244654
+record.ogg | "record_scratch.wav" by ludvique | cc0 1.0 | https://freesound.org/people/ludvique/sounds/71853
+rimshot.ogg | "RimShot-f.wav" by gnuoctathorpe | cc0 1.0 | https://freesound.org/people/gnuoctathorpe/sounds/404858
+scratch.ogg | "Scratch1.wav" by klangkonserve | cc0 1.0 | https://freesound.org/people/klangkonserve/sounds/205984
+shok.ogg | "Male Gasp 4.wav" by jawbutch | cc0 1.0 | https://freesound.org/people/jawbutch/sounds/344415
+slam.ogg | "Punch (4)" by johnfolker | cc0 1.0 | https://freesound.org/people/johnfolker/sounds/269230
+suspect.ogg | "Heavy Heartbeat" by MickBoere | cc0 1.0 | https://freesound.org/people/MickBoere/sounds/276578
+whoosh.ogg | "Swoosh 1" by D4XX | cc0 1.0 | https://freesound.org/people/D4XX/sounds/607252
+bleep_dolphin2.ogg | "Dolphin Noise-.wav" by jfournier18 | CC0 1.0 | https://freesound.org/people/jfournier18/sounds/456151
+bleep_dolphin.ogg | "dolphin robotic.mp3" by milton. | CC0 1.0 | https://freesound.org/people/milton./sounds/244455
+bleep_quack.ogg | "Cartoon - Duck Quack" by Breviceps | CC0 1.0 | https://freesound.org/people/Breviceps/sounds/445960
+bleep_squeak.ogg | "Squeaky Toy 4.wav" by arc241 | CC0 1.0 | https://freesound.org/people/arc241/sounds/448823
+bleep_beep.ogg | 1 kHz sine, made in code | CC0 1.0 | generated with Earshot (MIT)

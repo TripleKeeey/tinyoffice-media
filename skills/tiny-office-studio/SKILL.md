@@ -3,6 +3,8 @@ name: tiny-office-studio
 description: Make and publish TinyOfficeLab HQ's three daily episodes, a character-led mini-series (the Boss, the Skeptic, the Influencer, the Detective, the Engineer and the fired human) with one narrator, speech bubbles, film-style character intros and the offer in every episode. Writes each spec from real dashboard numbers, renders 1080x1920 MP4s, checks them, hosts them on GitHub and schedules them to TikTok, YouTube Shorts and Instagram Reels through Buffer. Use for any TinyOfficeLab video, episode, reel, short, caption, hook, content-calendar or posting task, even when only one step is asked for.
 ---
 
+> LEGACY. The daily episodes are made with skills/tiny-office-episodes. From this folder the agents still use only scripts/prune_videos.py, references/publishing.md and references/kit-agents.md. Do not render videos with make_video.py.
+
 # TinyOfficeLab Studio
 
 TinyOfficeLab HQ is a small business run by AI agents. It sells the "TinyOfficeLab" kit on Gumroad and grows only through short videos on brand accounts that say openly an AI runs them. This skill is how an episode gets from the dashboard's numbers to three platforms, three times a day, with nobody watching. The owner, Kevin, is not involved: never ask him anything.

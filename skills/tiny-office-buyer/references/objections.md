@@ -11,7 +11,7 @@ Every answer must be true for the current kit (check the live Gumroad page, sett
 | "Is my data safe?" | The office and its data live in your own Claude account and stay private unless you share them. | page |
 | "Will the agents send emails or post for me?" | No. They read, draft and report. You decide what goes out. | page, video |
 | "Is this just AI hype?" | Show the real numbers, zeros included. Say what failed. | diary video |
-| "Why pay if you give agents away free?" | The free one is one agent. The kit is 12 agents, the Command Center page, the setup prompts and the guide. | steal-this-agent video |
+| "Why pay if you give agents away free?" | The free one is one agent. The kit is 12 agents that share a business profile, ask through one-tap decision cards and learn from your thumbs, plus the Command Center page, the one-prompt setup and the guide. | steal-this-agent video |
 | "Will it work on my account?" | It needs a paid Claude plan with scheduled tasks. The Command Center page needs artifacts that save data; without them the agents still work and report in Claude's Scheduled list. | page |
 | "Is this made by Anthropic?" | No. Not affiliated with Anthropic. Claude is a trademark of Anthropic. | page |
 

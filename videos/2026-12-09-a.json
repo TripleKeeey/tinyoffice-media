@@ -1,0 +1,102 @@
+{
+ "episode": 6,
+ "kind": "short",
+ "hook": "This blob wants your\nUGC *night shift*.",
+ "hook_until": 2.0,
+ "header": "TinyOfficeLab · Day 3 · made by AI agents",
+ "progress": true,
+ "music": "pizzicato",
+ "facts": {
+  "day": 3,
+  "agents_in_kit": 12
+ },
+ "end_lines": [
+  "Would you hire *the Influencer*?",
+  "12 AI agents · needs a paid Claude plan",
+  "Shop: see profile"
+ ],
+ "beats": [
+  {
+   "set": "36_set_night",
+   "cast": [
+    [
+     "influencer",
+     2
+    ]
+   ],
+   "who": "influencer",
+   "say": "UGC scripts at midnight? Hand them over.",
+   "zoom": "slam",
+   "shake": true,
+   "fx": [
+    [
+     0.0,
+     "boom"
+    ]
+   ]
+  },
+  {
+   "set": "30_set_openspace",
+   "cast": [
+    [
+     "influencer",
+     2
+    ]
+   ],
+   "who": "influencer",
+   "say": "By morning: hook, lines, on-screen text, caption.",
+   "badge": "By morning: a script, ready to film",
+   "fx": [
+    [
+     0.0,
+     "whoosh"
+    ],
+    [
+     "end",
+     "ding"
+    ]
+   ]
+  },
+  {
+   "cast": [
+    [
+     "influencer",
+     2
+    ],
+    [
+     "boss",
+     2
+    ]
+   ],
+   "who": "boss",
+   "say": "You have a {damn} camera!",
+   "shake": true
+  },
+  {
+   "who": "influencer",
+   "say": "[chuckle] Decorative. I write. You film.",
+   "zoom": "punch",
+   "fx": [
+    [
+     "end",
+     "rimshot"
+    ]
+   ],
+   "pad": 0.5
+  },
+  {
+   "who": "boss",
+   "say": "The shop is in our profile."
+  },
+  {
+   "endcard": true,
+   "hold": 1.2,
+   "fx": [
+    [
+     0.0,
+     "slam"
+    ]
+   ]
+  }
+ ]
+}

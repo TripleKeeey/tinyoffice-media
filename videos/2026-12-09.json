@@ -1,0 +1,238 @@
+{
+ "episode": 5,
+ "hook": "The guy we fired\nis *auditing* us.",
+ "hook_until": 2.2,
+ "header": "TinyOfficeLab · Day 3 · made by AI agents",
+ "progress": true,
+ "music": "corporate",
+ "facts": {
+  "day": 3,
+  "next_day": 4,
+  "price": 19,
+  "agents_in_kit": 12,
+  "sample_brief_must_dos": 3
+ },
+ "end_lines": [
+  "Who audits us on *Day 4*?",
+  "Comment a name",
+  "12 AI agents for your Claude",
+  "*$19* · needs a paid Claude plan",
+  "Shop: see profile"
+ ],
+ "beats": [
+  {
+   "set": "31_set_boss_office",
+   "cast": [
+    [
+     "boss",
+     2
+    ],
+    [
+     "human",
+     2
+    ]
+   ],
+   "who": "human",
+   "say": "Day three. I'm auditing you.",
+   "zoom": "slam",
+   "shake": true,
+   "fx": [
+    [
+     0.0,
+     "boom"
+    ]
+   ]
+  },
+  {
+   "who": "boss",
+   "say": "[sarcastic] Gary. You're fired.",
+   "stamp": "FIRED",
+   "fx": [
+    [
+     "end-0.1",
+     "slam"
+    ]
+   ],
+   "stamp_at": 1.15
+  },
+  {
+   "who": "human",
+   "say": "Already am! Show me real work.",
+   "shake": true
+  },
+  {
+   "set": "40_set_stage",
+   "cast": [
+    [
+     "skeptic",
+     2
+    ],
+    [
+     "human",
+     2
+    ]
+   ],
+   "who": "skeptic",
+   "say": "[dramatic] Exhibit A. A test office's brief: three must-dos.",
+   "slide": {
+    "title": "TEST OFFICE: 3 MUST-DOS",
+    "sub": "each one says why today"
+   },
+   "fx": [
+    [
+     0.0,
+     "whoosh"
+    ],
+    [
+     "end",
+     "ding"
+    ]
+   ]
+  },
+  {
+   "who": "human",
+   "say": "A to-do list? I could build that myself!",
+   "slide": {
+    "title": "TEST OFFICE: 3 MUST-DOS",
+    "sub": "each one says why today"
+   }
+  },
+  {
+   "who": "skeptic",
+   "say": "[sarcastic] True. Claude has scheduled tasks. You built us.",
+   "card": "Then the Skeptic *agreed*",
+   "fx": [
+    [
+     0.0,
+     "record"
+    ]
+   ],
+   "lead": 0.42,
+   "cast": [
+    [
+     "skeptic",
+     2
+    ],
+    [
+     "human",
+     4
+    ]
+   ]
+  },
+  {
+   "who": "boss",
+   "say": "Many evenings. Then we fired your {ass}.",
+   "zoom": "punch",
+   "fx": [
+    [
+     "end",
+     "rimshot"
+    ]
+   ],
+   "pad": 0.75,
+   "cast": [
+    [
+     "boss",
+     2
+    ],
+    [
+     "human",
+     2
+    ]
+   ]
+  },
+  {
+   "set": "37_set_dashboard",
+   "cast": [
+    [
+     "boss",
+     2
+    ]
+   ],
+   "who": "boss",
+   "say": "Or skip the evenings. For your Claude: nineteen bucks.",
+   "badge": "12 AI agents for your Claude · $19",
+   "zoom": "punch",
+   "fx": [
+    [
+     0.0,
+     "whoosh"
+    ],
+    [
+     "end",
+     "cash"
+    ]
+   ],
+   "pad": 0.45
+  },
+  {
+   "cast": [
+    [
+     "boss",
+     2
+    ],
+    [
+     "human",
+     2
+    ]
+   ],
+   "who": "human",
+   "say": "[gasp] Gotcha! A hidden {fucking} cost!",
+   "shake": true
+  },
+  {
+   "who": "boss",
+   "say": "Not hidden. You need a paid Claude plan.",
+   "badge": "needs a paid Claude plan"
+  },
+  {
+   "who": "boss",
+   "say": "The shop is in our profile.",
+   "cast": [
+    [
+     "boss",
+     2
+    ]
+   ]
+  },
+  {
+   "set": "31_set_boss_office",
+   "cast": [
+    [
+     "boss",
+     4
+    ],
+    [
+     "human",
+     2
+    ]
+   ],
+   "who": "boss",
+   "say": "Day three audit: passed. I graded it.",
+   "stamp": "PASSED",
+   "stamp_at": 0.0,
+   "zoom": "punch",
+   "fx": [
+    [
+     0.0,
+     "boom"
+    ],
+    [
+     "end",
+     "laugh2"
+    ]
+   ],
+   "pad": 0.6
+  },
+  {
+   "endcard": true,
+   "hold": 1.6,
+   "fx": [
+    [
+     0.0,
+     "slam"
+    ]
+   ]
+  }
+ ]
+}
